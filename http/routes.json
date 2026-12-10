@@ -24,6 +24,54 @@
     "sessions:read"
   ],
   [
+    "/api/v2/computers",
+    "get",
+    "listComputers",
+    null,
+    "ComputerList",
+    "sessions:read"
+  ],
+  [
+    "/api/v2/computers",
+    "post",
+    "connectComputer",
+    "ComputerConnect",
+    "ComputerView",
+    "sessions:write"
+  ],
+  [
+    "/api/v2/computers/{computerId}",
+    "delete",
+    "deleteComputer",
+    null,
+    null,
+    "sessions:write"
+  ],
+  [
+    "/api/v2/computers/{computerId}/folders",
+    "post",
+    "openFolder",
+    "FolderOpen",
+    "Folder",
+    "sessions:write"
+  ],
+  [
+    "/api/v2/computers/{computerId}/calls",
+    "get",
+    "computerCalls",
+    null,
+    "SSE",
+    "sessions:write"
+  ],
+  [
+    "/api/v2/computers/{computerId}/calls/{callId}/reply",
+    "post",
+    "replyComputerCall",
+    "ComputerReply",
+    null,
+    "sessions:write"
+  ],
+  [
     "/api/v2/workspaces/{workspaceId}/worktrees",
     "get",
     "listWorktrees",

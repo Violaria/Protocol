@@ -258,5 +258,9 @@
   {
     "feature": "workflowSubmissionPreview",
     "when": "always"
+  },
+  {
+    "feature": "folderWorkspaces",
+    "when": "always"
   }
 ]

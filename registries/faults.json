@@ -423,6 +423,24 @@
         "hook.failed",
         "hook.invalidOutput"
       ]
+    },
+    {
+      "class": "unavailable",
+      "codes": [
+        "workspace.offline"
+      ]
+    },
+    {
+      "class": "conflict",
+      "codes": [
+        "computer.callEnded"
+      ]
+    },
+    {
+      "class": "unsupported",
+      "codes": [
+        "workspace.folder"
+      ]
     }
   ],
   "default": "invalid",
