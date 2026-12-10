@@ -1,4 +1,4 @@
-use armillaryProtocol::{GatewayCallOwner, GatewayTargetRef, SessionSnapshot, validate};
+use ArmillaryProtocol::{GatewayCallOwner, GatewayTargetRef, SessionSnapshot, ValidateDocument};
 use serde_json::{Value, json};
 
 #[test]
@@ -8,7 +8,7 @@ fn oldSnapshotRoundTripDoesNotAcquireARoutePool() {
         .iter()
         .find(|v| v["name"] == "gateway old exact-binding snapshot has no routing")
         .unwrap()["value"];
-    validate("SessionSnapshot", old).unwrap();
+    ValidateDocument("SessionSnapshot", old).unwrap();
     let snapshot: SessionSnapshot = serde_json::from_value(old.clone()).unwrap();
     assert!(snapshot.gatewayRoutes.is_none());
     let encoded = serde_json::to_value(snapshot).unwrap();
@@ -20,7 +20,7 @@ fn oldSnapshotRoundTripDoesNotAcquireARoutePool() {
 #[test]
 fn hostSpaceJobsHaveNoSessionIdentity() {
     let value = json!({"kind":"spaceJob","authority":"host","spaceId":"project","jobId":"index-1"});
-    validate("GatewayCallOwner", &value).unwrap();
+    ValidateDocument("GatewayCallOwner", &value).unwrap();
     let owner: GatewayCallOwner = serde_json::from_value(value.clone()).unwrap();
     assert!(matches!(owner, GatewayCallOwner::SpaceJob(_)));
     assert_eq!(serde_json::to_value(owner).unwrap(), value);
@@ -29,7 +29,7 @@ fn hostSpaceJobsHaveNoSessionIdentity() {
 #[test]
 fn capabilityTargetPreservesItsDiscriminatorAndCapability() {
     let value = json!({"kind":"capability","reference":{"id":"embed","revision":1},"capability":{"id":"text.embedding","revision":1}});
-    validate("GatewayTargetRef", &value).unwrap();
+    ValidateDocument("GatewayTargetRef", &value).unwrap();
     let target: GatewayTargetRef = serde_json::from_value(value.clone()).unwrap();
     assert!(matches!(target, GatewayTargetRef::Capability(_)));
     assert_eq!(serde_json::to_value(target).unwrap(), value);
@@ -44,7 +44,7 @@ fn capabilityTargetPreservesItsDiscriminatorAndCapability() {
 
 #[test]
 fn sharedUnionFixturesRoundTripThroughRustDtos() {
-    use armillaryProtocol::*;
+    use ArmillaryProtocol::*;
     let fixtures: Vec<Value> = serde_json::from_str(include_str!("../fixtures.json")).unwrap();
     macro_rules! check {
         ($value:expr, $($name:ident),+) => {
@@ -77,7 +77,7 @@ fn sharedUnionFixturesRoundTripThroughRustDtos() {
 
 #[test]
 fn faultCodesTakeTheFirstMatchingRegistryClass() {
-    use armillaryProtocol::{FaultClass, faultClass, faultRetryable, faultStatus};
+    use ArmillaryProtocol::{FaultClass, ClassifyFault, IsFaultRetryable, FaultHttpStatus};
     for (code, class, status) in [
         ("auth.required", FaultClass::Unauthorized, 401),
         ("auth.csrf", FaultClass::Forbidden, 403),
@@ -93,9 +93,9 @@ fn faultCodesTakeTheFirstMatchingRegistryClass() {
         ("request.timeout", FaultClass::Timeout, 504),
         ("workflow.invalidNode", FaultClass::Invalid, 400),
     ] {
-        assert_eq!(faultClass(code), class, "{code}");
-        assert_eq!(faultStatus(&class), status, "{code}");
+        assert_eq!(ClassifyFault(code), class, "{code}");
+        assert_eq!(FaultHttpStatus(&class), status, "{code}");
     }
-    assert!(faultRetryable("server.stopping"));
-    assert!(!faultRetryable("session.notFound"));
+    assert!(IsFaultRetryable("server.stopping"));
+    assert!(!IsFaultRetryable("session.notFound"));
 }

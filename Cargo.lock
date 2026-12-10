@@ -26,7 +26,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "armillaryProtocol"
+name = "ArmillaryProtocol"
 version = "0.1.0"
 dependencies = [
  "jsonschema",

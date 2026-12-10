@@ -1,6 +1,6 @@
 use crate::SkillInvocation;
 /// Parse a session skill alias and its optional argument string.
-pub fn parseSkillCommand(input: &str) -> Option<SkillInvocation> {
+pub fn ParseSkillCommand(input: &str) -> Option<SkillInvocation> {
     let input =
         input.trim_matches(|c: char| (c.is_whitespace() && c != '\u{0085}') || c == '\u{feff}');
     let tail = input.strip_prefix('/')?;
@@ -22,14 +22,14 @@ pub fn parseSkillCommand(input: &str) -> Option<SkillInvocation> {
     })
 }
 #[cfg(test)]
-mod tests {
+mod Tests {
     #[test]
     fn skillAliasExamples() {
         let cases: serde_json::Value =
             serde_json::from_str(include_str!("../commands.json")).unwrap();
         for case in cases["cases"].as_array().unwrap() {
             assert_eq!(
-                serde_json::to_value(super::parseSkillCommand(case["input"].as_str().unwrap()))
+                serde_json::to_value(super::ParseSkillCommand(case["input"].as_str().unwrap()))
                     .unwrap(),
                 case["expected"],
                 "{case}"
