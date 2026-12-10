@@ -1,0 +1,96 @@
+{
+  "id": "audio.synthesize",
+  "revision": 2,
+  "version": "2.0.0",
+  "streaming": false,
+  "sideEffect": "none",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "language": {
+        "enum": [
+          "zh",
+          "en",
+          "ja",
+          "ko",
+          "auto"
+        ]
+      },
+      "voice": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+      },
+      "style": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      }
+    },
+    "required": [
+      "text"
+    ],
+    "additionalProperties": false
+  },
+  "parametersSchema": {
+    "type": "object",
+    "properties": {
+      "voice": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+      },
+      "style": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      },
+      "referenceAudio": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "referenceText": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "referenceLanguage": {
+        "enum": [
+          "zh",
+          "en",
+          "ja",
+          "ko",
+          "auto"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "audioArtifactId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "durationSeconds": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "required": [
+      "audioArtifactId"
+    ],
+    "additionalProperties": false
+  }
+}

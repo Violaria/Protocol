@@ -1,0 +1,242 @@
+[
+  {
+    "feature": "jobNotices",
+    "when": "always"
+  },
+  {
+    "feature": "workspaceLanguage",
+    "when": "always"
+  },
+  {
+    "feature": "sessionBranch",
+    "when": "always"
+  },
+  {
+    "feature": "sessionHistory",
+    "when": "always"
+  },
+  {
+    "feature": "durableSse",
+    "when": "always"
+  },
+  {
+    "feature": "sessionAgents",
+    "when": "always"
+  },
+  {
+    "feature": "serverPrompts",
+    "when": "always"
+  },
+  {
+    "feature": "nativeModelRecipes",
+    "when": "always"
+  },
+  {
+    "feature": "modelCandidateSelection",
+    "when": "always"
+  },
+  {
+    "feature": "candidateRunRecovery",
+    "when": "always"
+  },
+  {
+    "feature": "modelGatewayManagement",
+    "when": "always"
+  },
+  {
+    "feature": "managedModelCredentials",
+    "when": "always"
+  },
+  {
+    "feature": "sessionModelRoutes",
+    "when": "always"
+  },
+  {
+    "feature": "versionedInlineSkills",
+    "when": "always"
+  },
+  {
+    "feature": "explicitSkillInput",
+    "when": "always"
+  },
+  {
+    "feature": "contextMetering",
+    "when": "always"
+  },
+  {
+    "feature": "contextCompaction",
+    "when": "always"
+  },
+  {
+    "feature": "automaticContextCompaction",
+    "when": "always"
+  },
+  {
+    "feature": "chunkedContextCompaction",
+    "when": "always"
+  },
+  {
+    "feature": "durableMemorySpaces",
+    "when": "always"
+  },
+  {
+    "feature": "sourceBackedMemory",
+    "when": "always"
+  },
+  {
+    "feature": "sourceMemoryFederation",
+    "when": "always"
+  },
+  {
+    "feature": "stdioWorkers",
+    "when": "always"
+  },
+  {
+    "feature": "mcpTools",
+    "when": "always"
+  },
+  {
+    "feature": "researchProviders",
+    "when": "always"
+  },
+  {
+    "feature": "researchCollection",
+    "when": "always"
+  },
+  {
+    "feature": "preparedFileChanges",
+    "when": "always"
+  },
+  {
+    "feature": "workspaceSearch",
+    "when": "always"
+  },
+  {
+    "feature": "isolatedCommands",
+    "when": "always"
+  },
+  {
+    "feature": "sessionOwnedJobs",
+    "when": "always"
+  },
+  {
+    "feature": "versionedCapabilityBindings",
+    "when": "always"
+  },
+  {
+    "feature": "escapementDag",
+    "when": "always"
+  },
+  {
+    "feature": "workflowComposition",
+    "when": "always"
+  },
+  {
+    "feature": "workflowAgents",
+    "when": "always"
+  },
+  {
+    "feature": "workflowEffects",
+    "when": "always"
+  },
+  {
+    "feature": "workflowWaits",
+    "when": "always"
+  },
+  {
+    "feature": "sessionInputQueue",
+    "when": "always"
+  },
+  {
+    "feature": "sessionCronTools",
+    "when": "sessionCron"
+  },
+  {
+    "feature": "serviceTriggers",
+    "when": "triggers"
+  },
+  {
+    "feature": "scopedKeys",
+    "when": "always"
+  },
+  {
+    "feature": "modelCalls",
+    "when": "always"
+  },
+  {
+    "feature": "recipeCatalog",
+    "when": "always"
+  },
+  {
+    "feature": "attentionView",
+    "when": "always"
+  },
+  {
+    "feature": "terminalJobs",
+    "when": "terminalJobs"
+  },
+  {
+    "feature": "stageSettings",
+    "when": "always"
+  },
+  {
+    "feature": "sessionArchive",
+    "when": "always"
+  },
+  {
+    "feature": "workflowDraftCheck",
+    "when": "always"
+  },
+  {
+    "feature": "workflowTrials",
+    "when": "always"
+  },
+  {
+    "feature": "namedRecipeBranches",
+    "when": "always"
+  },
+  {
+    "feature": "passwordLogin",
+    "when": "always"
+  },
+  {
+    "feature": "recipeRename",
+    "when": "always"
+  },
+  {
+    "feature": "configDeletion",
+    "when": "always"
+  },
+  {
+    "feature": "compactionSettings",
+    "when": "always"
+  },
+  {
+    "feature": "sessionSettings",
+    "when": "always"
+  },
+  {
+    "feature": "approvalModes",
+    "when": "always"
+  },
+  {
+    "feature": "agentHooks",
+    "when": "always"
+  },
+  {
+    "feature": "anonymousSessions",
+    "when": "always"
+  },
+  {
+    "feature": "runResolution",
+    "when": "always"
+  },
+  {
+    "feature": "permissionRules",
+    "when": "always"
+  },
+  {
+    "feature": "promptLanguageVariants",
+    "when": "always"
+  }
+]

@@ -1,0 +1,72 @@
+{
+  "id": "image.render",
+  "revision": 1,
+  "version": "1.0.0",
+  "streaming": false,
+  "sideEffect": "reconcile",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "prompt": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      }
+    },
+    "required": [
+      "prompt"
+    ],
+    "additionalProperties": false
+  },
+  "parametersSchema": {
+    "type": "object",
+    "properties": {
+      "graph": {
+        "type": "object",
+        "minProperties": 1,
+        "maxProperties": 200
+      },
+      "promptNode": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "outputNode": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      }
+    },
+    "required": [
+      "graph",
+      "promptNode",
+      "outputNode"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "remoteId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "images": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 4,
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    "required": [
+      "remoteId",
+      "images"
+    ],
+    "additionalProperties": false
+  }
+}

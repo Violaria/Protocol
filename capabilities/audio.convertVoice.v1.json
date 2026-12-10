@@ -1,0 +1,75 @@
+{
+  "id": "audio.convertVoice",
+  "revision": 1,
+  "version": "1.0.0",
+  "streaming": false,
+  "sideEffect": "none",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "artifactId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      }
+    },
+    "required": [
+      "artifactId"
+    ],
+    "additionalProperties": false
+  },
+  "parametersSchema": {
+    "type": "object",
+    "properties": {
+      "voice": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "pitch": {
+        "type": "integer",
+        "minimum": -24,
+        "maximum": 24
+      }
+    },
+    "required": [
+      "voice",
+      "pitch"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "audioArtifactId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "source": {
+        "type": "object",
+        "properties": {
+          "artifactId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "artifactId",
+          "sha256"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "audioArtifactId",
+      "source"
+    ],
+    "additionalProperties": false
+  }
+}

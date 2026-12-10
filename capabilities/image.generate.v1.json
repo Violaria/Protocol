@@ -1,0 +1,110 @@
+{
+  "id": "image.generate",
+  "revision": 1,
+  "version": "1.0.0",
+  "streaming": false,
+  "sideEffect": "none",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "prompt": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32000
+      },
+      "size": {
+        "type": "string",
+        "pattern": "^(auto|[1-9][0-9]{2,3}x[1-9][0-9]{2,3})$"
+      },
+      "quality": {
+        "enum": [
+          "auto",
+          "low",
+          "medium",
+          "high"
+        ]
+      },
+      "count": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 4
+      },
+      "references": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "minItems": 1,
+        "maxItems": 14,
+        "uniqueItems": true
+      },
+      "background": {
+        "enum": [
+          "auto",
+          "opaque",
+          "transparent"
+        ]
+      },
+      "format": {
+        "enum": [
+          "png",
+          "jpeg"
+        ]
+      }
+    },
+    "required": [
+      "prompt"
+    ],
+    "additionalProperties": false
+  },
+  "parametersSchema": {
+    "type": "object",
+    "properties": {
+      "size": {
+        "type": "string",
+        "pattern": "^(auto|[1-9][0-9]{2,3}x[1-9][0-9]{2,3})$"
+      },
+      "quality": {
+        "enum": [
+          "auto",
+          "low",
+          "medium",
+          "high"
+        ]
+      },
+      "format": {
+        "enum": [
+          "png",
+          "jpeg"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "images": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "minItems": 1,
+        "maxItems": 4
+      },
+      "revisedPrompt": {
+        "type": "string",
+        "maxLength": 32000
+      }
+    },
+    "required": [
+      "images"
+    ],
+    "additionalProperties": false
+  }
+}

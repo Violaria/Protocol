@@ -1,0 +1,65 @@
+[
+  {
+    "scope": "models:read"
+  },
+  {
+    "scope": "calls:read"
+  },
+  {
+    "scope": "calls:write"
+  },
+  {
+    "scope": "recipes:read"
+  },
+  {
+    "scope": "sessions:read"
+  },
+  {
+    "scope": "sessions:write"
+  },
+  {
+    "scope": "approvals:write"
+  },
+  {
+    "scope": "approvals:auto"
+  },
+  {
+    "scope": "memory:read"
+  },
+  {
+    "scope": "memory:write"
+  },
+  {
+    "scope": "triggers:read"
+  },
+  {
+    "scope": "triggers:write"
+  },
+  {
+    "scope": "research:write"
+  },
+  {
+    "scope": "configuration:read"
+  },
+  {
+    "scope": "configuration:write"
+  },
+  {
+    "scope": "gateway:read"
+  },
+  {
+    "scope": "providerCredentials:write"
+  },
+  {
+    "scope": "principals:read"
+  },
+  {
+    "scope": "principals:write"
+  },
+  {
+    "scope": "jobs:interact"
+  },
+  {
+    "scope": "executions:run"
+  }
+]

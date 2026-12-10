@@ -1,0 +1,75 @@
+{
+  "id": "audio.synthesize",
+  "revision": 1,
+  "version": "1.0.0",
+  "streaming": false,
+  "sideEffect": "none",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "language": {
+        "enum": [
+          "zh",
+          "en",
+          "ja",
+          "ko",
+          "auto"
+        ]
+      }
+    },
+    "required": [
+      "text",
+      "language"
+    ],
+    "additionalProperties": false
+  },
+  "parametersSchema": {
+    "type": "object",
+    "properties": {
+      "referenceAudio": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "referenceText": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "referenceLanguage": {
+        "enum": [
+          "zh",
+          "en",
+          "ja",
+          "ko",
+          "auto"
+        ]
+      }
+    },
+    "required": [
+      "referenceAudio",
+      "referenceText",
+      "referenceLanguage"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "audioArtifactId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      }
+    },
+    "required": [
+      "audioArtifactId"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "vision.ocr",
+  "revision": 1,
+  "version": "1.0.0",
+  "streaming": false,
+  "sideEffect": "none",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "artifactId": {"type": "string", "minLength": 1, "maxLength": 128}
+    },
+    "required": ["artifactId"],
+    "additionalProperties": false
+  },
+  "parametersSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "text": {"type": "string"},
+      "source": {
+        "type": "object",
+        "properties": {
+          "artifactId": {"type": "string", "minLength": 1, "maxLength": 128},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+        },
+        "required": ["artifactId", "sha256"],
+        "additionalProperties": false
+      }
+    },
+    "required": ["text", "source"],
+    "additionalProperties": false
+  }
+}

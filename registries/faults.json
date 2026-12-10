@@ -1,0 +1,425 @@
+{
+  "classes": [
+    {
+      "class": "invalid",
+      "status": 400
+    },
+    {
+      "class": "unauthorized",
+      "status": 401
+    },
+    {
+      "class": "forbidden",
+      "status": 403
+    },
+    {
+      "class": "notFound",
+      "status": 404
+    },
+    {
+      "class": "conflict",
+      "status": 409
+    },
+    {
+      "class": "limit",
+      "status": 413
+    },
+    {
+      "class": "internal",
+      "status": 500
+    },
+    {
+      "class": "unsupported",
+      "status": 501
+    },
+    {
+      "class": "upstream",
+      "status": 502
+    },
+    {
+      "class": "unavailable",
+      "status": 503
+    },
+    {
+      "class": "timeout",
+      "status": 504
+    }
+  ],
+  "rules": [
+    {
+      "class": "limit",
+      "codes": [
+        "attachment.limit"
+      ]
+    },
+    {
+      "class": "conflict",
+      "codes": [
+        "job.bindingConflict",
+        "job.interactionConflict",
+        "job.interactionPending",
+        "job.bindingMissing",
+        "job.adoption",
+        "job.detached",
+        "job.interactionUnknown",
+        "pty.expired"
+      ]
+    },
+    {
+      "class": "invalid",
+      "codes": [
+        "pty.request",
+        "pty.identity",
+        "pty.cursor",
+        "pty.config",
+        "pty.size"
+      ]
+    },
+    {
+      "class": "conflict",
+      "codes": [
+        "pty.sequence",
+        "pty.ended",
+        "pty.previewChanged",
+        "pty.endpoint",
+        "pty.holderChanged"
+      ]
+    },
+    {
+      "class": "limit",
+      "codes": [
+        "pty.frame",
+        "pty.inputLimit",
+        "pty.capacity"
+      ]
+    },
+    {
+      "class": "timeout",
+      "codes": [
+        "pty.timeout"
+      ]
+    },
+    {
+      "class": "unavailable",
+      "codes": [
+        "pty.transport",
+        "pty.io",
+        "pty.spawn",
+        "pty.inputUnknown",
+        "pty.output",
+        "pty.task",
+        "pty.supervisor"
+      ]
+    },
+    {
+      "class": "limit",
+      "codes": [
+        "workflow.valueLimit",
+        "workflow.expressionLimit",
+        "workflow.expansionLimit",
+        "workflow.budget",
+        "workflow.attempts"
+      ]
+    },
+    {
+      "class": "timeout",
+      "codes": [
+        "workflow.timeout"
+      ]
+    },
+    {
+      "class": "conflict",
+      "codes": [
+        "workflow.iterationConflict",
+        "workflow.retryConflict",
+        "workflow.unknownOutcome"
+      ]
+    },
+    {
+      "class": "unauthorized",
+      "codes": [
+        "auth.required",
+        "auth.keyInvalid",
+        "auth.keyExpired",
+        "auth.keyRevoked",
+        "auth.principalDisabled",
+        "auth.passwordInvalid"
+      ]
+    },
+    {
+      "class": "unavailable",
+      "codes": [
+        "auth.loginThrottled"
+      ]
+    },
+    {
+      "class": "forbidden",
+      "prefixes": [
+        "auth."
+      ],
+      "codes": [
+        "workspace.notAuthorized",
+        "memory.workspace",
+        "memory.authority"
+      ]
+    },
+    {
+      "class": "notFound",
+      "suffixes": [
+        ".notFound",
+        "NotFound"
+      ],
+      "codes": [
+        "config.missing",
+        "gateway.configMissing",
+        "gateway.targetMissing",
+        "mcp.unknown",
+        "call.expired"
+      ]
+    },
+    {
+      "class": "conflict",
+      "containing": [
+        "conflict",
+        "Conflict"
+      ],
+      "codes": [
+        "run.active",
+        "gateway.owner",
+        "job.reconcileRequired",
+        "job.reconcileState",
+        "job.capacity",
+        "mcp.capacity",
+        "session.notActive",
+        "session.invalidTransition",
+        "run.invalidTransition",
+        "approval.expired",
+        "events.resetRequired",
+        "trigger.busy",
+        "trigger.capacity",
+        "input.capacity",
+        "input.notEditable",
+        "cron.capacity",
+        "cron.expired",
+        "cron.ownerInactive",
+        "trigger.expired",
+        "trigger.exhausted",
+        "trigger.dependencyChanged",
+        "trigger.timezoneChanged",
+        "workflow.attemptSelector",
+        "agent.busy",
+        "agent.capacity",
+        "agent.state",
+        "agent.reconcileRequired",
+        "agent.inboxFull",
+        "memory.indexStale",
+        "memory.queryStale",
+        "memory.captureStale",
+        "config.inUse"
+      ]
+    },
+    {
+      "class": "limit",
+      "codes": [
+        "request.tooLarge"
+      ]
+    },
+    {
+      "class": "unsupported",
+      "codes": [
+        "trigger.unavailable",
+        "cron.unavailable",
+        "session.anonymous",
+        "protocol.unsupportedVersion"
+      ]
+    },
+    {
+      "class": "unavailable",
+      "codes": [
+        "attachment.busy",
+        "server.stopping",
+        "model.unavailable",
+        "call.continuationUnavailable"
+      ]
+    },
+    {
+      "class": "internal",
+      "prefixes": [
+        "storage.",
+        "task."
+      ],
+      "codes": [
+        "secret.storage",
+        "attachment.decodeFailed",
+        "server.panic",
+        "artifact.missing",
+        "artifact.corrupt"
+      ]
+    },
+    {
+      "class": "timeout",
+      "codes": [
+        "request.timeout"
+      ]
+    },
+    {
+      "class": "invalid",
+      "codes": [
+        "model.profileUnsupported",
+        "model.recipeInvalid",
+        "model.recipeIdentity",
+        "model.recipeRequired",
+        "model.recipeUnsupported",
+        "model.recipeLimit",
+        "model.parameter",
+        "model.parameterObject",
+        "model.parameterType",
+        "model.parameterPointer",
+        "model.parameterRemove",
+        "model.parameterOwned",
+        "model.catalogRevision",
+        "model.requestHeader",
+        "model.requestHeaderRemove",
+        "model.requestSecret",
+        "model.overrideForbidden",
+        "model.toolAuthority"
+      ]
+    },
+    {
+      "class": "upstream",
+      "prefixes": [
+        "model."
+      ]
+    },
+    {
+      "class": "invalid",
+      "codes": [
+        "worktree.notRepository",
+        "worktree.name"
+      ]
+    },
+    {
+      "class": "unsupported",
+      "codes": [
+        "worktree.unavailable",
+        "worktree.unsupportedRepository"
+      ]
+    },
+    {
+      "class": "unsupported",
+      "prefixes": [
+        "platform."
+      ]
+    },
+    {
+      "class": "conflict",
+      "codes": [
+        "worktree.branchExists",
+        "worktree.busy",
+        "worktree.changes",
+        "worktree.missing",
+        "worktree.state"
+      ]
+    },
+    {
+      "class": "limit",
+      "codes": [
+        "worktree.limit"
+      ]
+    },
+    {
+      "class": "notFound",
+      "codes": [
+        "worktree.notFound"
+      ]
+    },
+    {
+      "class": "upstream",
+      "codes": [
+        "worktree.git"
+      ]
+    },
+    {
+      "class": "notFound",
+      "codes": [
+        "execution.notFound"
+      ]
+    },
+    {
+      "class": "forbidden",
+      "codes": [
+        "execution.denied"
+      ]
+    },
+    {
+      "class": "conflict",
+      "codes": [
+        "execution.conflict",
+        "execution.identity",
+        "execution.unresolved",
+        "execution.interrupted"
+      ]
+    },
+    {
+      "class": "limit",
+      "codes": [
+        "execution.capacity",
+        "execution.limit"
+      ]
+    },
+    {
+      "class": "unavailable",
+      "codes": [
+        "execution.unavailable"
+      ]
+    },
+    {
+      "class": "upstream",
+      "codes": [
+        "execution.response"
+      ]
+    },
+    {
+      "class": "unsupported",
+      "codes": [
+        "execution.disabled"
+      ]
+    },
+    {
+      "class": "timeout",
+      "codes": [
+        "execution.expired"
+      ]
+    },
+    {
+      "class": "forbidden",
+      "codes": [
+        "hook.denied"
+      ]
+    },
+    {
+      "class": "unavailable",
+      "codes": [
+        "hook.unavailable"
+      ]
+    },
+    {
+      "class": "timeout",
+      "codes": [
+        "hook.timeout"
+      ]
+    },
+    {
+      "class": "upstream",
+      "codes": [
+        "hook.failed",
+        "hook.invalidOutput"
+      ]
+    }
+  ],
+  "default": "invalid",
+  "retryable": [
+    "trigger.busy",
+    "server.stopping"
+  ]
+}

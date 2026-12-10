@@ -1,0 +1,30 @@
+[
+  {
+    "name": "protocol",
+    "header": "Armillary-Protocol"
+  },
+  {
+    "name": "idempotencyKey",
+    "header": "Idempotency-Key"
+  },
+  {
+    "name": "ifMatch",
+    "header": "If-Match"
+  },
+  {
+    "name": "lastEventId",
+    "header": "Last-Event-ID"
+  },
+  {
+    "name": "contentSha256",
+    "header": "X-Content-SHA256"
+  },
+  {
+    "name": "artifactSession",
+    "header": "X-Artifact-Session"
+  },
+  {
+    "name": "csrfToken",
+    "header": "X-CSRF-Token"
+  }
+]

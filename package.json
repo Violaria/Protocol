@@ -1,0 +1,14 @@
+{
+  "name": "armillary-protocol-contracts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-strip-types --test tools/*.test.mjs"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "kind": "instances",
+    "type": "BackendInstance"
+  },
+  {
+    "kind": "bindings",
+    "type": "ModelBinding"
+  },
+  {
+    "kind": "capabilities",
+    "type": "CapabilityDefinition"
+  },
+  {
+    "kind": "capabilityBindings",
+    "type": "CapabilityBinding"
+  },
+  {
+    "kind": "recipes",
+    "type": "AgentRecipe"
+  },
+  {
+    "kind": "workflows",
+    "type": "WorkflowDefinition"
+  },
+  {
+    "kind": "prompts",
+    "type": "PromptDefinition"
+  },
+  {
+    "kind": "skills",
+    "type": "SkillDefinition"
+  },
+  {
+    "kind": "agents",
+    "type": "AgentDefinition"
+  },
+  {
+    "kind": "memorySpaces",
+    "type": "MemorySpaceDefinition"
+  },
+  {
+    "kind": "memoryArchives",
+    "type": "MemoryArchiveDefinition"
+  },
+  {
+    "kind": "researchScopes",
+    "type": "ResearchScope"
+  },
+  {
+    "kind": "searchInstances",
+    "type": "WebSearchInstance"
+  },
+  {
+    "kind": "searchRecipes",
+    "type": "WebSearchRecipe"
+  },
+  {
+    "kind": "recipeFamilies",
+    "type": "RecipeFamily"
+  }
+]

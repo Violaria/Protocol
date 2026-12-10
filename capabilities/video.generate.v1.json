@@ -1,0 +1,104 @@
+{
+  "id": "video.generate",
+  "revision": 1,
+  "version": "1.0.0",
+  "streaming": false,
+  "sideEffect": "none",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "prompt": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32000
+      },
+      "durationSeconds": {
+        "type": "integer",
+        "minimum": 3,
+        "maximum": 15
+      },
+      "resolution": {
+        "enum": [
+          "360p",
+          "720p",
+          "1080p",
+          "4k"
+        ]
+      },
+      "aspectRatio": {
+        "enum": [
+          "16:9",
+          "9:16"
+        ]
+      },
+      "references": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "minItems": 1,
+        "maxItems": 6
+      },
+      "firstFrame": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "lastFrame": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      }
+    },
+    "required": [
+      "prompt"
+    ],
+    "additionalProperties": false
+  },
+  "parametersSchema": {
+    "type": "object",
+    "properties": {
+      "durationSeconds": {
+        "type": "integer",
+        "minimum": 3,
+        "maximum": 15
+      },
+      "resolution": {
+        "enum": [
+          "360p",
+          "720p",
+          "1080p",
+          "4k"
+        ]
+      },
+      "aspectRatio": {
+        "enum": [
+          "16:9",
+          "9:16"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "videoArtifactId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "durationSeconds": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "required": [
+      "videoArtifactId"
+    ],
+    "additionalProperties": false
+  }
+}

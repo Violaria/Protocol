@@ -1,0 +1,26 @@
+[
+  {
+    "kind": "routes",
+    "type": "GatewayRoute"
+  },
+  {
+    "kind": "policies",
+    "type": "GatewayPolicy"
+  },
+  {
+    "kind": "consumers",
+    "type": "GatewayConsumerBinding"
+  },
+  {
+    "kind": "quotas",
+    "type": "GatewayQuotaGroup"
+  },
+  {
+    "kind": "instancePolicies",
+    "type": "GatewayInstancePolicy"
+  },
+  {
+    "kind": "prices",
+    "type": "GatewayPrice"
+  }
+]
