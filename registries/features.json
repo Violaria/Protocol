@@ -236,7 +236,27 @@
     "when": "always"
   },
   {
+    "feature": "sessionLabels",
+    "when": "always"
+  },
+  {
+    "feature": "sessionMoves",
+    "when": "always"
+  },
+  {
+    "feature": "agentTeams",
+    "when": "always"
+  },
+  {
+    "feature": "deferredTools",
+    "when": "always"
+  },
+  {
     "feature": "promptLanguageVariants",
+    "when": "always"
+  },
+  {
+    "feature": "workflowSubmissionPreview",
     "when": "always"
   }
 ]

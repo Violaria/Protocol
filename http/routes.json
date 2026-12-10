@@ -88,6 +88,14 @@
     "sessions:read"
   ],
   [
+    "/api/v2/sessions/{sessionId}/workflowPreview",
+    "post",
+    "previewWorkflowSubmission",
+    "WorkflowRunInput",
+    "WorkflowSubmissionPreview",
+    "sessions:write"
+  ],
+  [
     "/api/v2/sessions/{sessionId}/runs",
     "post",
     "createRun",
@@ -144,6 +152,22 @@
     "sessions:write"
   ],
   [
+    "/api/v2/sessions/{sessionId}/labels",
+    "post",
+    "labelSession",
+    "SessionLabels",
+    "SessionView",
+    "sessions:write"
+  ],
+  [
+    "/api/v2/sessions/{sessionId}/worktree",
+    "post",
+    "moveSession",
+    "SessionMove",
+    "SessionView",
+    "sessions:write"
+  ],
+  [
     "/api/v2/sessions/{sessionId}",
     "delete",
     "deleteSession",
@@ -157,6 +181,14 @@
     "getRun",
     null,
     "RunView",
+    "sessions:read"
+  ],
+  [
+    "/api/v2/runs/{runId}/effects/{callId}",
+    "get",
+    "getRunEffect",
+    null,
+    "RunEffectReceipt",
     "sessions:read"
   ],
   [

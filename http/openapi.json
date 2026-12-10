@@ -2984,6 +2984,261 @@
         }
       }
     },
+    "/api/v2/sessions/{sessionId}/workflowPreview": {
+      "post": {
+        "operationId": "previewWorkflowSubmission",
+        "security": [
+          {
+            "bearer": [
+              "sessions:write"
+            ]
+          },
+          {
+            "sessionCookie": [
+              "sessions:write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sessionId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Armillary-Protocol",
+            "required": true,
+            "schema": {
+              "const": "2.0"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkflowSubmissionPreview"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fault class invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fault class unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fault class forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fault class notFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fault class conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fault class limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fault class internal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Fault class unsupported",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Fault class upstream",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Fault class unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Fault class timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkflowRunInput"
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v2/sessions/{sessionId}/runs": {
       "post": {
         "operationId": "createRun",
@@ -4733,6 +4988,516 @@
         }
       }
     },
+    "/api/v2/sessions/{sessionId}/labels": {
+      "post": {
+        "operationId": "labelSession",
+        "security": [
+          {
+            "bearer": [
+              "sessions:write"
+            ]
+          },
+          {
+            "sessionCookie": [
+              "sessions:write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sessionId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Armillary-Protocol",
+            "required": true,
+            "schema": {
+              "const": "2.0"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fault class invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fault class unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fault class forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fault class notFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fault class conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fault class limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fault class internal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Fault class unsupported",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Fault class upstream",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Fault class unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Fault class timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SessionLabels"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/sessions/{sessionId}/worktree": {
+      "post": {
+        "operationId": "moveSession",
+        "security": [
+          {
+            "bearer": [
+              "sessions:write"
+            ]
+          },
+          {
+            "sessionCookie": [
+              "sessions:write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sessionId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Armillary-Protocol",
+            "required": true,
+            "schema": {
+              "const": "2.0"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fault class invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fault class unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fault class forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fault class notFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fault class conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fault class limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fault class internal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Fault class unsupported",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Fault class upstream",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Fault class unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Fault class timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SessionMove"
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v2/runs/{runId}": {
       "get": {
         "operationId": "getRun",
@@ -4773,6 +5538,259 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/RunView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fault class invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fault class unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fault class forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fault class notFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fault class conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fault class limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fault class internal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Fault class unsupported",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Fault class upstream",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Fault class unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Fault class timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/runs/{runId}/effects/{callId}": {
+      "get": {
+        "operationId": "getRunEffect",
+        "security": [
+          {
+            "bearer": [
+              "sessions:read"
+            ]
+          },
+          {
+            "sessionCookie": [
+              "sessions:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "runId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "callId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Armillary-Protocol",
+            "required": true,
+            "schema": {
+              "const": "2.0"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunEffectReceipt"
                 }
               }
             }
@@ -44960,6 +45978,14 @@
             "type": "string",
             "minLength": 1,
             "description": "Server family: drivers of one family read the same endpoint and credential, so a binding may select any of them on an instance of that family."
+          },
+          "nativeTools": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "$ref": "#/components/schemas/DriverNativeTool"
+            },
+            "description": "Provider tools the driver accepts in a binding's `parameters.tools` under the `nativeTools` profile: each with its grant name, kind, the declaration the driver writes with its current dated type, and the JSON Schema of the settings that declaration accepts."
           }
         },
         "required": [
@@ -44969,6 +45995,35 @@
           "capabilities",
           "remoteCancellation"
         ]
+      },
+      "DriverNativeTool": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Stable name used in Recipe grants, such as `web_search`."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "webSearch",
+              "webFetch",
+              "fileSearch",
+              "codeExecution",
+              "imageGeneration"
+            ]
+          },
+          "declaration": {},
+          "parameters": {}
+        },
+        "required": [
+          "name",
+          "kind",
+          "declaration"
+        ],
+        "additionalProperties": false
       },
       "BackendInstance": {
         "type": "object",
@@ -45214,6 +46269,15 @@
             },
             "uniqueItems": true,
             "maxItems": 32
+          },
+          "deferredTools": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true,
+            "maxItems": 256,
+            "description": "Allowed tools whose definitions the model reads only after ToolSearch finds them."
           }
         },
         "required": [
@@ -46344,6 +47408,22 @@
           },
           "anonymous": {
             "type": "boolean"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "The name the operator gave the Session."
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "maxItems": 16,
+            "uniqueItems": true
           }
         },
         "required": [
@@ -46356,6 +47436,42 @@
           "lifetime",
           "activity"
         ]
+      },
+      "SessionLabels": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "maxItems": 16,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "tags"
+        ],
+        "additionalProperties": false,
+        "description": "The name and tags of a Session. Without a name the Session goes by its first message."
+      },
+      "SessionMove": {
+        "type": "object",
+        "properties": {
+          "worktree": {
+            "$ref": "#/components/schemas/SessionWorktreeRequest"
+          }
+        },
+        "required": [],
+        "additionalProperties": false,
+        "description": "The worktree an idle Session works in from its next Run on; without one it works in its workspace."
       },
       "RunRequest": {
         "type": "object",
@@ -46562,6 +47678,9 @@
             },
             "maxItems": 64,
             "description": "The calls to resolve while the Run is `reconcileRequired`."
+          },
+          "actor": {
+            "$ref": "#/components/schemas/ExecutionActor"
           }
         },
         "required": [
@@ -46596,7 +47715,10 @@
           "type": {
             "type": "string"
           },
-          "payload": {}
+          "payload": {},
+          "actor": {
+            "$ref": "#/components/schemas/ExecutionActor"
+          }
         },
         "required": [
           "protocolVersion",
@@ -48894,7 +50016,8 @@
             "enum": [
               "timer",
               "signal",
-              "retry"
+              "retry",
+              "approval"
             ]
           },
           "state": {
@@ -48980,6 +50103,10 @@
           "input": {},
           "candidate": {
             "$ref": "#/components/schemas/WorkflowDefinition"
+          },
+          "confirmationDigest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
           }
         },
         "required": [
@@ -49625,6 +50752,9 @@
           },
           "source": {
             "$ref": "#/components/schemas/InputSource"
+          },
+          "actor": {
+            "$ref": "#/components/schemas/ExecutionActor"
           }
         },
         "required": [
@@ -50038,6 +51168,160 @@
           "skill"
         ]
       },
+      "TaskMemoTask": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "inProgress",
+              "done",
+              "dropped"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "state"
+        ]
+      },
+      "TaskMemoQuote": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "messageId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "text": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2048
+          },
+          "truncated": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "messageId",
+          "text",
+          "truncated"
+        ]
+      },
+      "TaskMemo": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2000
+          },
+          "plan": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 4000
+          },
+          "tasks": {
+            "type": "array",
+            "maxItems": 150,
+            "items": {
+              "$ref": "#/components/schemas/TaskMemoTask"
+            }
+          },
+          "finished": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 150,
+            "description": "Done and dropped tasks the model's copy leaves out."
+          },
+          "quotes": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "$ref": "#/components/schemas/TaskMemoQuote"
+            }
+          }
+        },
+        "required": [
+          "revision",
+          "tasks",
+          "quotes"
+        ],
+        "description": "The task memo of a workspace: the person's words, a summary, the plan and the tasks."
+      },
+      "TaskMemoInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "operation": {
+            "type": "string",
+            "enum": [
+              "read",
+              "update"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2000
+          },
+          "plan": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 4000
+          },
+          "tasks": {
+            "type": "array",
+            "maxItems": 150,
+            "items": {
+              "$ref": "#/components/schemas/TaskMemoTask"
+            }
+          },
+          "quote": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "description": "Each item names a person's message of this Session by its ID or by an excerpt of its text; the Host stores the whole message as written."
+          },
+          "unquote": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "description": "Message IDs of quotes to remove."
+          }
+        },
+        "required": [
+          "operation"
+        ]
+      },
       "ContextInputComposition": {
         "type": "object",
         "additionalProperties": false,
@@ -50330,6 +51614,10 @@
           "summaryBinding": {
             "$ref": "#/components/schemas/VersionRef",
             "description": "The model binding that wrote this summary when it differs from the Session's model."
+          },
+          "taskMemo": {
+            "$ref": "#/components/schemas/TaskMemo",
+            "description": "The Session's task memo when this checkpoint was made, as the model sees it; the history places it after the summary."
           }
         },
         "required": [
@@ -51398,6 +52686,13 @@
             "type": "integer",
             "minimum": 0,
             "maximum": 30000
+          },
+          "team": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+            "description": "The team of the Session the Agent joins."
           }
         },
         "required": [
@@ -51518,6 +52813,12 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 64
+          },
+          "team": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
           }
         },
         "required": [
@@ -55784,14 +57085,6 @@
         ],
         "additionalProperties": false
       },
-      "GatewayLocality": {
-        "type": "string",
-        "enum": [
-          "local",
-          "lan",
-          "external"
-        ]
-      },
       "GatewayStrategy": {
         "type": "string",
         "enum": [
@@ -55854,7 +57147,6 @@
         "enum": [
           "disabled",
           "unauthorized",
-          "locality",
           "capability",
           "nativeProfile",
           "parameters",
@@ -56041,9 +57333,6 @@
             "minimum": 1,
             "maximum": 9007199254740991
           },
-          "maximumLocality": {
-            "$ref": "#/components/schemas/GatewayLocality"
-          },
           "retry": {
             "$ref": "#/components/schemas/GatewayRetryPolicy"
           },
@@ -56061,7 +57350,6 @@
         "required": [
           "id",
           "revision",
-          "maximumLocality",
           "retry",
           "maxQueueMs",
           "maxQueued"
@@ -56311,9 +57599,6 @@
           "enabled": {
             "type": "boolean"
           },
-          "locality": {
-            "$ref": "#/components/schemas/GatewayLocality"
-          },
           "quotaGroup": {
             "$ref": "#/components/schemas/VersionRef"
           },
@@ -56328,8 +57613,7 @@
           "id",
           "revision",
           "instance",
-          "enabled",
-          "locality"
+          "enabled"
         ],
         "additionalProperties": false
       },
@@ -57206,6 +58490,11 @@
           },
           "selectorBudget": {
             "$ref": "#/components/schemas/GatewaySelectorBudgetRef"
+          },
+          "remoteCapabilityId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
           }
         },
         "required": [
@@ -58429,6 +59718,35 @@
         ],
         "additionalProperties": false
       },
+      "GatewayDiscoveredModel": {
+        "type": "object",
+        "properties": {
+          "capabilities": {
+            "type": "array",
+            "maxItems": 32,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "contextTokens": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "maxOutputTokens": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "capabilities"
+        ],
+        "additionalProperties": false
+      },
       "GatewayHealthView": {
         "type": "object",
         "properties": {
@@ -58501,11 +59819,19 @@
             },
             "description": "Models the last successful probe of this instance revision listed."
           },
+          "modelDetails": {
+            "type": "object",
+            "maxProperties": 256,
+            "additionalProperties": {
+              "$ref": "#/components/schemas/GatewayDiscoveredModel"
+            }
+          },
           "modelsObservedAtUnixMs": {
             "type": "integer",
             "minimum": 0,
             "maximum": 9007199254740991
-          }
+          },
+          "modelCapabilities": {}
         },
         "required": [
           "instance",
@@ -64837,7 +66163,8 @@
             "type": "string",
             "enum": [
               "approvalMode",
-              "permissionRule"
+              "permissionRule",
+              "operator"
             ]
           },
           "setBy": {
@@ -64852,6 +66179,9 @@
           },
           "rule": {
             "$ref": "#/components/schemas/PermissionRule"
+          },
+          "actor": {
+            "$ref": "#/components/schemas/ExecutionActor"
           }
         },
         "required": [
@@ -64860,7 +66190,7 @@
           "setAtUnixMs"
         ],
         "additionalProperties": false,
-        "description": "Present when the Session's approval mode or a permission rule approved the request; absent for a decision by a person. `setBy` and `setAtUnixMs` are those of the mode or the rule."
+        "description": "The manual decision or automatic mode or rule recorded at approval. Older manual decisions may omit the decider."
       },
       "HookEvent": {
         "type": "string",
@@ -65313,6 +66643,328 @@
         "required": [
           "id",
           "revision"
+        ],
+        "additionalProperties": false
+      },
+      "LocalOwnerActor": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "localOwner"
+            ]
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "additionalProperties": false
+      },
+      "OperatorActor": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "operator"
+            ]
+          },
+          "principalId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "keyId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "kind",
+          "principalId"
+        ],
+        "additionalProperties": false
+      },
+      "RunActor": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "run"
+            ]
+          },
+          "runId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "callId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "kind",
+          "runId",
+          "callId"
+        ],
+        "additionalProperties": false
+      },
+      "EpicycleActor": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "epicycle"
+            ]
+          },
+          "executionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "kind",
+          "executionId"
+        ],
+        "additionalProperties": false
+      },
+      "TriggerActor": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "trigger"
+            ]
+          },
+          "triggerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "fireId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "kind",
+          "triggerId",
+          "revision",
+          "fireId"
+        ],
+        "additionalProperties": false
+      },
+      "WorkflowNodeActor": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "workflowNode"
+            ]
+          },
+          "jobId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "stepPath": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "kind",
+          "jobId",
+          "stepPath"
+        ],
+        "additionalProperties": false
+      },
+      "HostActor": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "host"
+            ]
+          },
+          "task": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "kind",
+          "task"
+        ],
+        "additionalProperties": false
+      },
+      "ExecutionActor": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/LocalOwnerActor"
+          },
+          {
+            "$ref": "#/components/schemas/OperatorActor"
+          },
+          {
+            "$ref": "#/components/schemas/RunActor"
+          },
+          {
+            "$ref": "#/components/schemas/EpicycleActor"
+          },
+          {
+            "$ref": "#/components/schemas/TriggerActor"
+          },
+          {
+            "$ref": "#/components/schemas/WorkflowNodeActor"
+          },
+          {
+            "$ref": "#/components/schemas/HostActor"
+          }
+        ]
+      },
+      "WorkflowSubmissionPreview": {
+        "type": "object",
+        "properties": {
+          "workspaceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "plan": {
+            "$ref": "#/components/schemas/JobToolPreview"
+          },
+          "confirmationDigest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "workspaceId",
+          "plan",
+          "confirmationDigest"
+        ],
+        "additionalProperties": false
+      },
+      "ExecutionAuthorityRef": {
+        "type": "object",
+        "properties": {
+          "recipe": {
+            "$ref": "#/components/schemas/VersionRef"
+          },
+          "workspaceId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "principalId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "keyId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "recipe",
+          "workspaceId"
+        ],
+        "additionalProperties": false
+      },
+      "EffectAttemptState": {
+        "type": "string",
+        "enum": [
+          "dispatched",
+          "uncertain",
+          "settled"
+        ]
+      },
+      "RunEffectAttempt": {
+        "type": "object",
+        "properties": {
+          "runId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "callId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "$ref": "#/components/schemas/EffectAttemptState"
+          }
+        },
+        "required": [
+          "runId",
+          "callId",
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "RunEffectReceipt": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "runId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "accountId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "actor": {
+            "$ref": "#/components/schemas/ExecutionActor"
+          },
+          "authority": {
+            "$ref": "#/components/schemas/ExecutionAuthorityRef"
+          },
+          "call": {
+            "$ref": "#/components/schemas/ToolCall"
+          },
+          "attempts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RunEffectAttempt"
+            }
+          },
+          "preview": {
+            "$ref": "#/components/schemas/ToolPreview"
+          },
+          "result": {
+            "$ref": "#/components/schemas/ToolResult"
+          },
+          "approval": {
+            "$ref": "#/components/schemas/ApprovalView"
+          }
+        },
+        "required": [
+          "sessionId",
+          "runId",
+          "accountId",
+          "authority",
+          "call",
+          "attempts"
         ],
         "additionalProperties": false
       }

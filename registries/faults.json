@@ -62,7 +62,8 @@
         "job.adoption",
         "job.detached",
         "job.interactionUnknown",
-        "pty.expired"
+        "pty.expired",
+        "workflow.confirmationChanged"
       ]
     },
     {
@@ -266,6 +267,10 @@
       "class": "invalid",
       "codes": [
         "model.profileUnsupported",
+        "binding.nativeToolUnsupported",
+        "taskMemo.limit",
+        "taskMemo.quote",
+        "binding.mediaUnsupported",
         "model.recipeInvalid",
         "model.recipeIdentity",
         "model.recipeRequired",
@@ -318,7 +323,9 @@
         "worktree.busy",
         "worktree.changes",
         "worktree.missing",
-        "worktree.state"
+        "worktree.state",
+        "session.busy",
+        "agent.teamState"
       ]
     },
     {
@@ -330,7 +337,8 @@
     {
       "class": "notFound",
       "codes": [
-        "worktree.notFound"
+        "worktree.notFound",
+        "agent.teamNotFound"
       ]
     },
     {
