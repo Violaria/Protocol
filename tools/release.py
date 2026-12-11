@@ -34,7 +34,7 @@ for language in ['rust', 'typescript']:
             {
                 'repository': 'Armillary Protocol',
                 'revision': revision,
-                'protocolVersion': json.loads((root / 'registries/protocol.json').read_text())['version'],
+                'protocolVersion': json.loads((root / 'registries/protocol.json').read_text())['Version'],
                 'schemaSha256': hashlib.sha256((root / 'schema/protocol.json').read_bytes()).hexdigest(),
                 'files': files,
             },

@@ -1,17 +1,17 @@
 [
   {
-    "locale": "zh-Hans",
-    "name": "简体中文",
-    "default": false
+    "Locale": "zh-Hans",
+    "Name": "简体中文",
+    "Default": false
   },
   {
-    "locale": "en",
-    "name": "English",
-    "default": true
+    "Locale": "en",
+    "Name": "English",
+    "Default": true
   },
   {
-    "locale": "la",
-    "name": "Latina",
-    "default": false
+    "Locale": "la",
+    "Name": "Latina",
+    "Default": false
   }
 ]

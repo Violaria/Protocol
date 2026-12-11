@@ -1,23 +1,23 @@
 {
-  "id": "video.generate",
-  "revision": 1,
-  "version": "1.0.0",
-  "streaming": false,
-  "sideEffect": "none",
-  "inputSchema": {
+  "Id": "Video.Generate",
+  "Revision": 1,
+  "Version": "1.0.0",
+  "Streaming": false,
+  "SideEffect": "None",
+  "InputSchema": {
     "type": "object",
     "properties": {
-      "prompt": {
+      "Prompt": {
         "type": "string",
         "minLength": 1,
         "maxLength": 32000
       },
-      "durationSeconds": {
+      "DurationSeconds": {
         "type": "integer",
         "minimum": 3,
         "maximum": 15
       },
-      "resolution": {
+      "Resolution": {
         "enum": [
           "360p",
           "720p",
@@ -25,13 +25,13 @@
           "4k"
         ]
       },
-      "aspectRatio": {
+      "AspectRatio": {
         "enum": [
           "16:9",
           "9:16"
         ]
       },
-      "references": {
+      "References": {
         "type": "array",
         "items": {
           "type": "string",
@@ -41,31 +41,31 @@
         "minItems": 1,
         "maxItems": 6
       },
-      "firstFrame": {
+      "FirstFrame": {
         "type": "string",
         "minLength": 1,
         "maxLength": 128
       },
-      "lastFrame": {
+      "LastFrame": {
         "type": "string",
         "minLength": 1,
         "maxLength": 128
       }
     },
     "required": [
-      "prompt"
+      "Prompt"
     ],
     "additionalProperties": false
   },
-  "parametersSchema": {
+  "ParametersSchema": {
     "type": "object",
     "properties": {
-      "durationSeconds": {
+      "DurationSeconds": {
         "type": "integer",
         "minimum": 3,
         "maximum": 15
       },
-      "resolution": {
+      "Resolution": {
         "enum": [
           "360p",
           "720p",
@@ -73,7 +73,7 @@
           "4k"
         ]
       },
-      "aspectRatio": {
+      "AspectRatio": {
         "enum": [
           "16:9",
           "9:16"
@@ -83,21 +83,21 @@
     "required": [],
     "additionalProperties": false
   },
-  "outputSchema": {
+  "OutputSchema": {
     "type": "object",
     "properties": {
-      "videoArtifactId": {
+      "VideoArtifactId": {
         "type": "string",
         "minLength": 1,
         "maxLength": 128
       },
-      "durationSeconds": {
+      "DurationSeconds": {
         "type": "number",
         "minimum": 0
       }
     },
     "required": [
-      "videoArtifactId"
+      "VideoArtifactId"
     ],
     "additionalProperties": false
   }

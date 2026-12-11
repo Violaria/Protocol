@@ -1,13 +1,13 @@
 {
-  "id": "text.embedding",
-  "revision": 1,
-  "version": "1.0.0",
-  "streaming": false,
-  "sideEffect": "none",
-  "inputSchema": {
+  "Id": "Text.Embedding",
+  "Revision": 1,
+  "Version": "1.0.0",
+  "Streaming": false,
+  "SideEffect": "None",
+  "InputSchema": {
     "type": "object",
     "properties": {
-      "texts": {
+      "Texts": {
         "type": "array",
         "minItems": 1,
         "maxItems": 64,
@@ -19,14 +19,14 @@
       }
     },
     "required": [
-      "texts"
+      "Texts"
     ],
     "additionalProperties": false
   },
-  "parametersSchema": {
+  "ParametersSchema": {
     "type": "object",
     "properties": {
-      "dimensions": {
+      "Dimensions": {
         "type": "integer",
         "minimum": 1,
         "maximum": 16384
@@ -35,10 +35,10 @@
     "required": [],
     "additionalProperties": false
   },
-  "outputSchema": {
+  "OutputSchema": {
     "type": "object",
     "properties": {
-      "vectors": {
+      "Vectors": {
         "type": "array",
         "minItems": 1,
         "maxItems": 64,
@@ -51,15 +51,15 @@
           }
         }
       },
-      "dimensions": {
+      "Dimensions": {
         "type": "integer",
         "minimum": 1,
         "maximum": 16384
       }
     },
     "required": [
-      "vectors",
-      "dimensions"
+      "Vectors",
+      "Dimensions"
     ],
     "additionalProperties": false
   }

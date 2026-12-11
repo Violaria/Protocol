@@ -17,24 +17,24 @@ for route in json.loads((root / 'http/routes.json').read_text()):
     for segment in path.split('/'):
         if segment.startswith('{'):
             parameters.append({'in': 'path', 'name': segment[1:-1], 'required': True, 'schema': {'type': 'string'}})
-    if path not in (protocol['prefix'] + '/meta', protocol['prefix'] + '/auth'):
+    if path not in (protocol['Prefix'] + '/Meta', protocol['Prefix'] + '/Auth'):
         parameters.append(
-            {'in': 'header', 'name': 'Armillary-Protocol', 'required': True, 'schema': {'const': protocol['version']}}
+            {'in': 'header', 'name': 'Armillary-Protocol', 'required': True, 'schema': {'const': protocol['Version']}}
         )
     if operation in [
-        'createRun',
-        'enqueueSessionInput',
-        'createSessionCron',
-        'startAgent',
-        'continueAgent',
-        'sendAgentMessage',
-        'recoverAgent',
-        'stopAgent',
-        'reconcileAgent',
-        'recoverRunCandidates',
-        'createModelCall',
-        'createRecipeRun',
-        'createSessionBranch',
+        'CreateRun',
+        'EnqueueSessionInput',
+        'CreateSessionCron',
+        'StartAgent',
+        'ContinueAgent',
+        'SendAgentMessage',
+        'RecoverAgent',
+        'StopAgent',
+        'ReconcileAgent',
+        'RecoverRunCandidates',
+        'CreateModelCall',
+        'CreateRecipeRun',
+        'CreateSessionBranch',
     ]:
         parameters.append(
             {
@@ -44,37 +44,37 @@ for route in json.loads((root / 'http/routes.json').read_text()):
                 'schema': {'type': 'string', 'minLength': 1, 'maxLength': 128},
             }
         )
-    if operation in ['publishConfig', 'deleteConfig']:
+    if operation in ['PublishConfig', 'DeleteConfig']:
         parameters.append(
             {'in': 'header', 'name': 'If-Match', 'required': True, 'schema': {'type': 'string', 'pattern': '^[0-9]+$'}}
         )
-    if operation in ['sessionEvents', 'modelCallEvents']:
+    if operation in ['SessionEvents', 'ModelCallEvents']:
         parameters.extend(
             [
                 {'in': 'header', 'name': 'Last-Event-ID', 'schema': {'type': 'string'}},
-                {'in': 'query', 'name': 'after', 'schema': {'type': 'string'}},
+                {'in': 'query', 'name': 'After', 'schema': {'type': 'string'}},
             ]
         )
-    if operation in ['listJobs', 'jobOutput', 'observeJob', 'triggerHistory', 'sessionCronHistory']:
+    if operation in ['ListJobs', 'JobOutput', 'ObserveJob', 'TriggerHistory', 'SessionCronHistory']:
         parameters.append(
             {
                 'in': 'query',
-                'name': 'after' if operation in ['jobOutput', 'observeJob'] else 'before',
+                'name': 'After' if operation in ['JobOutput', 'ObserveJob'] else 'Before',
                 'schema': {'type': 'string', 'pattern': '^(0|[1-9][0-9]*)$'},
             }
         )
-    if operation == 'listSessionMedia':
-        parameters.append({'in': 'query', 'name': 'before', 'schema': {'type': 'string', 'pattern': '^[1-9][0-9]*$'}})
-    if operation == 'listSessions':
-        parameters.append({'in': 'query', 'name': 'archived', 'schema': {'type': 'boolean', 'default': False}})
-    if operation == 'sessionHistory':
+    if operation == 'ListSessionMedia':
+        parameters.append({'in': 'query', 'name': 'Before', 'schema': {'type': 'string', 'pattern': '^[1-9][0-9]*$'}})
+    if operation == 'ListSessions':
+        parameters.append({'in': 'query', 'name': 'Archived', 'schema': {'type': 'boolean', 'default': False}})
+    if operation == 'SessionHistory':
         parameters.extend(
             [
-                {'in': 'query', 'name': 'before', 'schema': {'type': 'string', 'pattern': '^[1-9][0-9]*$'}},
-                {'in': 'query', 'name': 'text', 'schema': {'type': 'string', 'maxLength': 256}},
+                {'in': 'query', 'name': 'Before', 'schema': {'type': 'string', 'pattern': '^[1-9][0-9]*$'}},
+                {'in': 'query', 'name': 'Text', 'schema': {'type': 'string', 'maxLength': 256}},
             ]
         )
-    if operation == 'observeWorkspaceLanguage':
+    if operation == 'ObserveWorkspaceLanguage':
         arguments = schema['$defs']['WorkspaceLanguageQuery']
         parameters.extend(
             {
@@ -85,24 +85,24 @@ for route in json.loads((root / 'http/routes.json').read_text()):
             }
             for name, definition in arguments['properties'].items()
         )
-    if operation in ['agentExecutions', 'agentInbox', 'agentActivities', 'agentTranscript', 'modelSelections']:
+    if operation in ['AgentExecutions', 'AgentInbox', 'AgentActivities', 'AgentTranscript', 'ModelSelections']:
         parameters.append(
-            {'in': 'query', 'name': 'after', 'schema': {'type': 'string', 'pattern': '^(0|[1-9][0-9]*)$'}}
+            {'in': 'query', 'name': 'After', 'schema': {'type': 'string', 'pattern': '^(0|[1-9][0-9]*)$'}}
         )
-    if operation in ['listModels', 'listModelCalls', 'listRecipes']:
+    if operation in ['ListModels', 'ListModelCalls', 'ListRecipes']:
         parameters.append(
-            {'in': 'query', 'name': 'after', 'schema': {'type': 'string', 'minLength': 1, 'maxLength': 256}}
+            {'in': 'query', 'name': 'After', 'schema': {'type': 'string', 'minLength': 1, 'maxLength': 256}}
         )
-    if operation == 'workflowActivities':
+    if operation == 'WorkflowActivities':
         parameters.extend(
             [
                 {
                     'in': 'query',
-                    'name': 'stepPath',
+                    'name': 'StepPath',
                     'required': True,
                     'schema': {'type': 'string', 'minLength': 1, 'maxLength': 512},
                 },
-                {'in': 'query', 'name': 'after', 'schema': {'type': 'string', 'pattern': '^(0|[1-9][0-9]*)$'}},
+                {'in': 'query', 'name': 'After', 'schema': {'type': 'string', 'pattern': '^(0|[1-9][0-9]*)$'}},
             ]
         )
     success = {'description': 'Successful response'}
@@ -117,16 +117,16 @@ for route in json.loads((root / 'http/routes.json').read_text()):
             'application/json': {
                 'schema': {
                     'type': 'object',
-                    'required': ['error'],
-                    'properties': {'error': {'$ref': '#/components/schemas/ErrorInfo'}},
+                    'required': ['Error'],
+                    'properties': {'Error': {'$ref': '#/components/schemas/ErrorInfo'}},
                 }
             }
         }
     }
     # Every fault class has one status; an operation can answer with any of them.
     responses = {'200': success}
-    for row in faults['classes']:
-        responses[str(row['status'])] = {'description': f'Fault class {row["class"]}', **failure}
+    for row in faults['Classes']:
+        responses[str(row['Status'])] = {'description': f'Fault class {row["Class"]}', **failure}
     required = [scope] if scope else []
     op = {
         'operationId': operation,
@@ -149,7 +149,7 @@ for route in json.loads((root / 'http/routes.json').read_text()):
     paths.setdefault(path, {})[method] = op
 result = {
     'openapi': '3.1.0',
-    'info': {'title': 'Armillary Protocol', 'version': protocol['version'] + '.0'},
+    'info': {'title': 'Armillary Protocol', 'version': protocol['Version'] + '.0'},
     'jsonSchemaDialect': 'https://json-schema.org/draft/2020-12/schema',
     'paths': paths,
     'components': {

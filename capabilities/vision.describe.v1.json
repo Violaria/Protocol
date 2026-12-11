@@ -1,64 +1,64 @@
 {
-  "id": "vision.describe",
-  "revision": 1,
-  "version": "1.0.0",
-  "streaming": false,
-  "sideEffect": "none",
-  "inputSchema": {
+  "Id": "Vision.Describe",
+  "Revision": 1,
+  "Version": "1.0.0",
+  "Streaming": false,
+  "SideEffect": "None",
+  "InputSchema": {
     "type": "object",
     "properties": {
-      "artifactId": {
+      "ArtifactId": {
         "type": "string",
         "minLength": 1,
         "maxLength": 128
       },
-      "question": {
+      "Question": {
         "type": "string",
         "minLength": 1,
         "maxLength": 2048
       }
     },
     "required": [
-      "artifactId",
-      "question"
+      "ArtifactId",
+      "Question"
     ],
     "additionalProperties": false
   },
-  "parametersSchema": {
+  "ParametersSchema": {
     "type": "object",
     "properties": {},
     "required": [],
     "additionalProperties": false
   },
-  "outputSchema": {
+  "OutputSchema": {
     "type": "object",
     "properties": {
-      "text": {
+      "Text": {
         "type": "string"
       },
-      "source": {
+      "Source": {
         "type": "object",
         "properties": {
-          "artifactId": {
+          "ArtifactId": {
             "type": "string",
             "minLength": 1,
             "maxLength": 128
           },
-          "sha256": {
+          "Sha256": {
             "type": "string",
             "pattern": "^[a-f0-9]{64}$"
           }
         },
         "required": [
-          "artifactId",
-          "sha256"
+          "ArtifactId",
+          "Sha256"
         ],
         "additionalProperties": false
       }
     },
     "required": [
-      "text",
-      "source"
+      "Text",
+      "Source"
     ],
     "additionalProperties": false
   }

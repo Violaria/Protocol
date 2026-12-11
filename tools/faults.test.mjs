@@ -2,12 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {ClassifyFault} from '../bindings/typescript/index.js';
 
-test('camelCase absence codes preserve not-found authorization responses',()=>{
-  for(const code of ['job.notFound','model.selectionNotFound','memory.operationNotFound']) assert.equal(ClassifyFault(code),'notFound');
-  assert.equal(ClassifyFault('model.transport'),'upstream');
-  assert.equal(ClassifyFault('workflow.budget'),'limit');
+test('absence codes preserve not-found authorization responses',()=>{
+  for(const code of ['Job.NotFound','Model.SelectionNotFound','Memory.OperationNotFound']) assert.equal(ClassifyFault(code),'NotFound');
+  assert.equal(ClassifyFault('Model.Transport'),'Upstream');
+  assert.equal(ClassifyFault('Workflow.Budget'),'Limit');
 });
 
 test('a platform the Host cannot use is unsupported',()=>{
-  for(const code of ['platform.unsupported','platform.sandbox']) assert.equal(ClassifyFault(code),'unsupported');
+  for(const code of ['Platform.Unsupported','Platform.Sandbox']) assert.equal(ClassifyFault(code),'Unsupported');
 });

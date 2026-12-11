@@ -19,7 +19,7 @@ consumer shares. Rust and TypeScript bindings are generated together from all th
 
 Names on the wire are camelCase: properties, enum values, error code segments, path segments and
 parameters. Versioned identifiers are a camelCase name, `@` and an integer. A request for another
-protocol version is answered with `protocol.unsupportedVersion`. Every fault carries its class; a
+protocol version is answered with `Protocol.UnsupportedVersion`. Every fault carries its class; a
 consumer chooses status and presentation from the class.
 
 Model result contracts distinguish single messages,
@@ -64,8 +64,8 @@ the same schema digest and immutable Git revision; consumers vendor those artifa
 inside their own repository so they can build without sibling source checkouts.
 
 Research configuration uses immutable `researchScopes`, `searchInstances` and
-`searchRecipes`. Optional `AgentRecipe.research` resolves into
-`SessionSnapshot.research`; absent bindings stay absent on historical Sessions.
-`GET /api/v2/research/capabilities` reports registered provider schemas and explicit
+`searchRecipes`. Optional `AgentRecipe.Research` resolves into
+`SessionSnapshot.Research`; absent bindings stay absent on historical Sessions.
+`GET /Api/V3/Research/Capabilities` reports registered provider schemas and explicit
 egress reference names without private proxy, resolver or credential settings.
-`sessionToolsAvailable` distinguishes a provider catalog from enabled Agent tools.
+`SessionToolsAvailable` distinguishes a provider catalog from enabled Agent tools.

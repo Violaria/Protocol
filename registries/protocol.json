@@ -1,5 +1,5 @@
 {
-  "version": "2.0",
-  "header": "Armillary-Protocol",
-  "prefix": "/api/v2"
+  "Version": "3.0",
+  "Header": "Armillary-Protocol",
+  "Prefix": "/Api/V3"
 }

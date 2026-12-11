@@ -1,266 +1,270 @@
 [
   {
-    "feature": "jobNotices",
-    "when": "always"
+    "Feature": "JobNotices",
+    "When": "Always"
   },
   {
-    "feature": "workspaceLanguage",
-    "when": "always"
+    "Feature": "WorkspaceLanguage",
+    "When": "Always"
   },
   {
-    "feature": "sessionBranch",
-    "when": "always"
+    "Feature": "SessionBranch",
+    "When": "Always"
   },
   {
-    "feature": "sessionHistory",
-    "when": "always"
+    "Feature": "SessionHistory",
+    "When": "Always"
   },
   {
-    "feature": "durableSse",
-    "when": "always"
+    "Feature": "DurableSse",
+    "When": "Always"
   },
   {
-    "feature": "sessionAgents",
-    "when": "always"
+    "Feature": "SessionAgents",
+    "When": "Always"
   },
   {
-    "feature": "serverPrompts",
-    "when": "always"
+    "Feature": "ServerPrompts",
+    "When": "Always"
   },
   {
-    "feature": "nativeModelRecipes",
-    "when": "always"
+    "Feature": "NativeModelRecipes",
+    "When": "Always"
   },
   {
-    "feature": "modelCandidateSelection",
-    "when": "always"
+    "Feature": "ModelCandidateSelection",
+    "When": "Always"
   },
   {
-    "feature": "candidateRunRecovery",
-    "when": "always"
+    "Feature": "CandidateRunRecovery",
+    "When": "Always"
   },
   {
-    "feature": "modelGatewayManagement",
-    "when": "always"
+    "Feature": "ModelGatewayManagement",
+    "When": "Always"
   },
   {
-    "feature": "managedModelCredentials",
-    "when": "always"
+    "Feature": "ManagedModelCredentials",
+    "When": "Always"
   },
   {
-    "feature": "sessionModelRoutes",
-    "when": "always"
+    "Feature": "SessionModelRoutes",
+    "When": "Always"
   },
   {
-    "feature": "versionedInlineSkills",
-    "when": "always"
+    "Feature": "VersionedInlineSkills",
+    "When": "Always"
   },
   {
-    "feature": "explicitSkillInput",
-    "when": "always"
+    "Feature": "ExplicitSkillInput",
+    "When": "Always"
   },
   {
-    "feature": "contextMetering",
-    "when": "always"
+    "Feature": "ContextMetering",
+    "When": "Always"
   },
   {
-    "feature": "contextCompaction",
-    "when": "always"
+    "Feature": "ContextCompaction",
+    "When": "Always"
   },
   {
-    "feature": "automaticContextCompaction",
-    "when": "always"
+    "Feature": "AutomaticContextCompaction",
+    "When": "Always"
   },
   {
-    "feature": "chunkedContextCompaction",
-    "when": "always"
+    "Feature": "ChunkedContextCompaction",
+    "When": "Always"
   },
   {
-    "feature": "durableMemorySpaces",
-    "when": "always"
+    "Feature": "DurableMemorySpaces",
+    "When": "Always"
   },
   {
-    "feature": "sourceBackedMemory",
-    "when": "always"
+    "Feature": "SourceBackedMemory",
+    "When": "Always"
   },
   {
-    "feature": "sourceMemoryFederation",
-    "when": "always"
+    "Feature": "SourceMemoryFederation",
+    "When": "Always"
   },
   {
-    "feature": "stdioWorkers",
-    "when": "always"
+    "Feature": "StdioWorkers",
+    "When": "Always"
   },
   {
-    "feature": "mcpTools",
-    "when": "always"
+    "Feature": "McpTools",
+    "When": "Always"
   },
   {
-    "feature": "researchProviders",
-    "when": "always"
+    "Feature": "ResearchProviders",
+    "When": "Always"
   },
   {
-    "feature": "researchCollection",
-    "when": "always"
+    "Feature": "ResearchCollection",
+    "When": "Always"
   },
   {
-    "feature": "preparedFileChanges",
-    "when": "always"
+    "Feature": "PreparedFileChanges",
+    "When": "Always"
   },
   {
-    "feature": "workspaceSearch",
-    "when": "always"
+    "Feature": "WorkspaceSearch",
+    "When": "Always"
   },
   {
-    "feature": "isolatedCommands",
-    "when": "always"
+    "Feature": "IsolatedCommands",
+    "When": "Always"
   },
   {
-    "feature": "sessionOwnedJobs",
-    "when": "always"
+    "Feature": "SessionOwnedJobs",
+    "When": "Always"
   },
   {
-    "feature": "versionedCapabilityBindings",
-    "when": "always"
+    "Feature": "VersionedCapabilityBindings",
+    "When": "Always"
   },
   {
-    "feature": "escapementDag",
-    "when": "always"
+    "Feature": "EscapementDag",
+    "When": "Always"
   },
   {
-    "feature": "workflowComposition",
-    "when": "always"
+    "Feature": "WorkflowComposition",
+    "When": "Always"
   },
   {
-    "feature": "workflowAgents",
-    "when": "always"
+    "Feature": "WorkflowAgents",
+    "When": "Always"
   },
   {
-    "feature": "workflowEffects",
-    "when": "always"
+    "Feature": "WorkflowEffects",
+    "When": "Always"
   },
   {
-    "feature": "workflowWaits",
-    "when": "always"
+    "Feature": "WorkflowWaits",
+    "When": "Always"
   },
   {
-    "feature": "sessionInputQueue",
-    "when": "always"
+    "Feature": "SessionInputQueue",
+    "When": "Always"
   },
   {
-    "feature": "sessionCronTools",
-    "when": "sessionCron"
+    "Feature": "SessionCronTools",
+    "When": "SessionCron"
   },
   {
-    "feature": "serviceTriggers",
-    "when": "triggers"
+    "Feature": "ServiceTriggers",
+    "When": "Triggers"
   },
   {
-    "feature": "scopedKeys",
-    "when": "always"
+    "Feature": "ScopedKeys",
+    "When": "Always"
   },
   {
-    "feature": "modelCalls",
-    "when": "always"
+    "Feature": "ModelCalls",
+    "When": "Always"
   },
   {
-    "feature": "recipeCatalog",
-    "when": "always"
+    "Feature": "RecipeCatalog",
+    "When": "Always"
   },
   {
-    "feature": "attentionView",
-    "when": "always"
+    "Feature": "AttentionView",
+    "When": "Always"
   },
   {
-    "feature": "terminalJobs",
-    "when": "terminalJobs"
+    "Feature": "TerminalJobs",
+    "When": "TerminalJobs"
   },
   {
-    "feature": "stageSettings",
-    "when": "always"
+    "Feature": "StageSettings",
+    "When": "Always"
   },
   {
-    "feature": "sessionArchive",
-    "when": "always"
+    "Feature": "SessionArchive",
+    "When": "Always"
   },
   {
-    "feature": "workflowDraftCheck",
-    "when": "always"
+    "Feature": "WorkflowDraftCheck",
+    "When": "Always"
   },
   {
-    "feature": "workflowTrials",
-    "when": "always"
+    "Feature": "WorkflowTrials",
+    "When": "Always"
   },
   {
-    "feature": "namedRecipeBranches",
-    "when": "always"
+    "Feature": "NamedRecipeBranches",
+    "When": "Always"
   },
   {
-    "feature": "passwordLogin",
-    "when": "always"
+    "Feature": "ConfigurationReferencesById",
+    "When": "Always"
   },
   {
-    "feature": "recipeRename",
-    "when": "always"
+    "Feature": "PasswordLogin",
+    "When": "Always"
   },
   {
-    "feature": "configDeletion",
-    "when": "always"
+    "Feature": "RecipeRename",
+    "When": "Always"
   },
   {
-    "feature": "compactionSettings",
-    "when": "always"
+    "Feature": "ConfigDeletion",
+    "When": "Always"
   },
   {
-    "feature": "sessionSettings",
-    "when": "always"
+    "Feature": "CompactionSettings",
+    "When": "Always"
   },
   {
-    "feature": "approvalModes",
-    "when": "always"
+    "Feature": "SessionSettings",
+    "When": "Always"
   },
   {
-    "feature": "agentHooks",
-    "when": "always"
+    "Feature": "ApprovalModes",
+    "When": "Always"
   },
   {
-    "feature": "anonymousSessions",
-    "when": "always"
+    "Feature": "AgentHooks",
+    "When": "Always"
   },
   {
-    "feature": "runResolution",
-    "when": "always"
+    "Feature": "AnonymousSessions",
+    "When": "Always"
   },
   {
-    "feature": "permissionRules",
-    "when": "always"
+    "Feature": "RunResolution",
+    "When": "Always"
   },
   {
-    "feature": "sessionLabels",
-    "when": "always"
+    "Feature": "PermissionRules",
+    "When": "Always"
   },
   {
-    "feature": "sessionMoves",
-    "when": "always"
+    "Feature": "SessionLabels",
+    "When": "Always"
   },
   {
-    "feature": "agentTeams",
-    "when": "always"
+    "Feature": "SessionMoves",
+    "When": "Always"
   },
   {
-    "feature": "deferredTools",
-    "when": "always"
+    "Feature": "AgentTeams",
+    "When": "Always"
   },
   {
-    "feature": "promptLanguageVariants",
-    "when": "always"
+    "Feature": "DeferredTools",
+    "When": "Always"
   },
   {
-    "feature": "workflowSubmissionPreview",
-    "when": "always"
+    "Feature": "PromptLanguageVariants",
+    "When": "Always"
   },
   {
-    "feature": "folderWorkspaces",
-    "when": "always"
+    "Feature": "WorkflowSubmissionPreview",
+    "When": "Always"
+  },
+  {
+    "Feature": "FolderWorkspaces",
+    "When": "Always"
   }
 ]

@@ -1,22 +1,22 @@
 {
-  "id": "image.generate",
-  "revision": 1,
-  "version": "1.0.0",
-  "streaming": false,
-  "sideEffect": "none",
-  "inputSchema": {
+  "Id": "Image.Generate",
+  "Revision": 1,
+  "Version": "1.0.0",
+  "Streaming": false,
+  "SideEffect": "None",
+  "InputSchema": {
     "type": "object",
     "properties": {
-      "prompt": {
+      "Prompt": {
         "type": "string",
         "minLength": 1,
         "maxLength": 32000
       },
-      "size": {
+      "Size": {
         "type": "string",
         "pattern": "^(auto|[1-9][0-9]{2,3}x[1-9][0-9]{2,3})$"
       },
-      "quality": {
+      "Quality": {
         "enum": [
           "auto",
           "low",
@@ -24,12 +24,12 @@
           "high"
         ]
       },
-      "count": {
+      "Count": {
         "type": "integer",
         "minimum": 1,
         "maximum": 4
       },
-      "references": {
+      "References": {
         "type": "array",
         "items": {
           "type": "string",
@@ -40,14 +40,14 @@
         "maxItems": 14,
         "uniqueItems": true
       },
-      "background": {
+      "Background": {
         "enum": [
           "auto",
           "opaque",
           "transparent"
         ]
       },
-      "format": {
+      "Format": {
         "enum": [
           "png",
           "jpeg"
@@ -55,18 +55,18 @@
       }
     },
     "required": [
-      "prompt"
+      "Prompt"
     ],
     "additionalProperties": false
   },
-  "parametersSchema": {
+  "ParametersSchema": {
     "type": "object",
     "properties": {
-      "size": {
+      "Size": {
         "type": "string",
         "pattern": "^(auto|[1-9][0-9]{2,3}x[1-9][0-9]{2,3})$"
       },
-      "quality": {
+      "Quality": {
         "enum": [
           "auto",
           "low",
@@ -74,7 +74,7 @@
           "high"
         ]
       },
-      "format": {
+      "Format": {
         "enum": [
           "png",
           "jpeg"
@@ -84,10 +84,10 @@
     "required": [],
     "additionalProperties": false
   },
-  "outputSchema": {
+  "OutputSchema": {
     "type": "object",
     "properties": {
-      "images": {
+      "Images": {
         "type": "array",
         "items": {
           "type": "string",
@@ -97,13 +97,13 @@
         "minItems": 1,
         "maxItems": 4
       },
-      "revisedPrompt": {
+      "RevisedPrompt": {
         "type": "string",
         "maxLength": 32000
       }
     },
     "required": [
-      "images"
+      "Images"
     ],
     "additionalProperties": false
   }

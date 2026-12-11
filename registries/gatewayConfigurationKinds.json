@@ -1,26 +1,26 @@
 [
   {
-    "kind": "routes",
-    "type": "GatewayRoute"
+    "Kind": "Routes",
+    "Type": "GatewayRoute"
   },
   {
-    "kind": "policies",
-    "type": "GatewayPolicy"
+    "Kind": "Policies",
+    "Type": "GatewayPolicy"
   },
   {
-    "kind": "consumers",
-    "type": "GatewayConsumerBinding"
+    "Kind": "Consumers",
+    "Type": "GatewayConsumerBinding"
   },
   {
-    "kind": "quotas",
-    "type": "GatewayQuotaGroup"
+    "Kind": "Quotas",
+    "Type": "GatewayQuotaGroup"
   },
   {
-    "kind": "instancePolicies",
-    "type": "GatewayInstancePolicy"
+    "Kind": "InstancePolicies",
+    "Type": "GatewayInstancePolicy"
   },
   {
-    "kind": "prices",
-    "type": "GatewayPrice"
+    "Kind": "Prices",
+    "Type": "GatewayPrice"
   }
 ]

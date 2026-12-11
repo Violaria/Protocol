@@ -6,16 +6,16 @@ import test from 'node:test';
 import Ajv from 'ajv/dist/2020.js';
 
 const schema = JSON.parse(readFileSync(new URL('../schema/protocol.json', import.meta.url)));
-const { cases } = JSON.parse(readFileSync(new URL('../fixtures/attentionNotifications.json', import.meta.url)));
+const { Cases: cases } = JSON.parse(readFileSync(new URL('../fixtures/attentionNotifications.json', import.meta.url)));
 const validate = new Ajv({ strict: false, validateFormats: false }).compile({
   ...schema,
   $id: undefined,
   $ref: '#/$defs/AttentionEvent',
 });
 for (const entry of cases) {
-  test(`notification case: ${entry.name}`, () => {
-    assert(validate(entry.event), JSON.stringify(validate.errors));
-    assert.equal(typeof entry.expected.notify, 'boolean');
-    if (entry.expected.markSeen !== null) assert.equal(entry.expected.markSeen, entry.event.item.sessionSequence);
+  test(`notification case: ${entry.Name}`, () => {
+    assert(validate(entry.Event), JSON.stringify(validate.errors));
+    assert.equal(typeof entry.Expected.Notify, 'boolean');
+    if (entry.Expected.MarkSeen !== null) assert.equal(entry.Expected.MarkSeen, entry.Event.Item.SessionSequence);
   });
 }

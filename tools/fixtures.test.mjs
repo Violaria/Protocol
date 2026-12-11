@@ -7,8 +7,8 @@ const schema = JSON.parse(readFileSync(new URL('../schema/protocol.json', import
 const fixtures = JSON.parse(readFileSync(new URL('../fixtures/wire.json', import.meta.url)));
 const ajv = new Ajv({ strict: false, validateFormats: false });
 for (const fixture of fixtures) {
-  test(fixture.name, () => {
-    const validate = ajv.compile({ ...schema, $id: undefined, $ref: `#/$defs/${fixture.type}` });
-    assert.equal(validate(fixture.value), fixture.valid, JSON.stringify(validate.errors));
+  test(fixture.Name, () => {
+    const validate = ajv.compile({ ...schema, $id: undefined, $ref: `#/$defs/${fixture.Type}` });
+    assert.equal(validate(fixture.Value), fixture.Valid, JSON.stringify(validate.errors));
   });
 }

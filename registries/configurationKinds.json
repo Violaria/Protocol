@@ -1,62 +1,62 @@
 [
   {
-    "kind": "instances",
-    "type": "BackendInstance"
+    "Kind": "Instances",
+    "Type": "BackendInstance"
   },
   {
-    "kind": "bindings",
-    "type": "ModelBinding"
+    "Kind": "Bindings",
+    "Type": "ModelBinding"
   },
   {
-    "kind": "capabilities",
-    "type": "CapabilityDefinition"
+    "Kind": "Capabilities",
+    "Type": "CapabilityDefinition"
   },
   {
-    "kind": "capabilityBindings",
-    "type": "CapabilityBinding"
+    "Kind": "CapabilityBindings",
+    "Type": "CapabilityBinding"
   },
   {
-    "kind": "recipes",
-    "type": "AgentRecipe"
+    "Kind": "Recipes",
+    "Type": "AgentRecipe"
   },
   {
-    "kind": "workflows",
-    "type": "WorkflowDefinition"
+    "Kind": "Workflows",
+    "Type": "WorkflowDefinition"
   },
   {
-    "kind": "prompts",
-    "type": "PromptDefinition"
+    "Kind": "Prompts",
+    "Type": "PromptDefinition"
   },
   {
-    "kind": "skills",
-    "type": "SkillDefinition"
+    "Kind": "Skills",
+    "Type": "SkillDefinition"
   },
   {
-    "kind": "agents",
-    "type": "AgentDefinition"
+    "Kind": "Agents",
+    "Type": "AgentDefinition"
   },
   {
-    "kind": "memorySpaces",
-    "type": "MemorySpaceDefinition"
+    "Kind": "MemorySpaces",
+    "Type": "MemorySpaceDefinition"
   },
   {
-    "kind": "memoryArchives",
-    "type": "MemoryArchiveDefinition"
+    "Kind": "MemoryArchives",
+    "Type": "MemoryArchiveDefinition"
   },
   {
-    "kind": "researchScopes",
-    "type": "ResearchScope"
+    "Kind": "ResearchScopes",
+    "Type": "ResearchScope"
   },
   {
-    "kind": "searchInstances",
-    "type": "WebSearchInstance"
+    "Kind": "SearchInstances",
+    "Type": "WebSearchInstance"
   },
   {
-    "kind": "searchRecipes",
-    "type": "WebSearchRecipe"
+    "Kind": "SearchRecipes",
+    "Type": "WebSearchRecipe"
   },
   {
-    "kind": "recipeFamilies",
-    "type": "RecipeFamily"
+    "Kind": "RecipeFamilies",
+    "Type": "RecipeFamily"
   }
 ]

@@ -13,43 +13,43 @@ const definitions = schema.$defs;
 // Paths of values that stay open, each with the reason.
 const OPEN = new Map([
   // JSON Schema documents a caller or administrator writes.
-  ['ModelCallRequest.outputSchema', 'JSON Schema document'],
-  ['ModelCallTool.inputSchema', 'JSON Schema document'],
-  ['CapabilityDefinition.inputSchema', 'JSON Schema document'],
-  ['CapabilityDefinition.outputSchema', 'JSON Schema document'],
-  ['CapabilityDefinition.parametersSchema', 'JSON Schema document'],
-  ['EventTriggerSchedule.payloadSchema', 'JSON Schema document'],
+  ['ModelCallRequest.OutputSchema', 'JSON Schema document'],
+  ['ModelCallTool.InputSchema', 'JSON Schema document'],
+  ['CapabilityDefinition.InputSchema', 'JSON Schema document'],
+  ['CapabilityDefinition.OutputSchema', 'JSON Schema document'],
+  ['CapabilityDefinition.ParametersSchema', 'JSON Schema document'],
+  ['EventTriggerSchedule.PayloadSchema', 'JSON Schema document'],
   // Data a tool, job, trigger or workflow carries.
-  ['ToolCall.arguments', 'tool arguments'],
-  ['ToolResult.content', 'tool result'],
-  ['JobOutcome.content', 'job result'],
-  ['JobPlan.input', 'job input'],
-  ['JobPlan.prepared', 'prepared job input'],
-  ['JobInteractionRequest.operation', 'executor-validated interaction'],
-  ['JobInteractionReceipt.value', 'executor interaction receipt'],
-  ['ArtifactRef.metadata', 'artifact metadata'],
-  ['TriggerEventRequest.payload', 'event payload'],
-  ['WorkflowDefinition.inputSchema', 'workflow input schema'],
-  ['WorkflowDefinition.outputSchema', 'workflow output schema'],
-  ['WorkflowDefinition.output', 'workflow output mapping'],
-  ['WorkflowNode.config', 'registered executor configuration'],
-  ['WorkflowNode.input', 'workflow input mapping'],
-  ['WorkflowNode.when', 'workflow condition mapping'],
-  ['WorkflowSignalRequest.payload', 'signal payload'],
-  ['WorkflowRunInput.input', 'workflow input'],
-  ['WorkflowTriggerAction.input', 'workflow input'],
+  ['ToolCall.Arguments', 'tool arguments'],
+  ['ToolResult.Content', 'tool result'],
+  ['JobOutcome.Content', 'job result'],
+  ['JobPlan.Input', 'job input'],
+  ['JobPlan.Prepared', 'prepared job input'],
+  ['JobInteractionRequest.Operation', 'executor-validated interaction'],
+  ['JobInteractionReceipt.Value', 'executor interaction receipt'],
+  ['ArtifactRef.Metadata', 'artifact metadata'],
+  ['TriggerEventRequest.Payload', 'event payload'],
+  ['WorkflowDefinition.InputSchema', 'workflow input schema'],
+  ['WorkflowDefinition.OutputSchema', 'workflow output schema'],
+  ['WorkflowDefinition.Output', 'workflow output mapping'],
+  ['WorkflowNode.Config', 'registered executor configuration'],
+  ['WorkflowNode.Input', 'workflow input mapping'],
+  ['WorkflowNode.When', 'workflow condition mapping'],
+  ['WorkflowSignalRequest.Payload', 'signal payload'],
+  ['WorkflowRunInput.Input', 'workflow input'],
+  ['WorkflowTriggerAction.Input', 'workflow input'],
   // Native parameters of administrator configuration and of the research previews built from it.
-  ['BackendInstance.parameters', 'native instance parameters'],
-  ['ModelBinding.parameters', 'native model parameters'],
-  ['CapabilityBinding.parameters', 'native capability parameters'],
-  ['ModelRequestLayer.parameters', 'native request layer'],
-  ['ModelRequestLayer.aliases', 'native parameter aliases'],
-  ['ModelRecipeOptions.aliases', 'native parameter aliases'],
-  ['ModelEnumControl.native', 'native control mapping'],
-  ['ModelBooleanControl.whenTrue', 'native control mapping'],
-  ['ModelBooleanControl.whenFalse', 'native control mapping'],
-  ['WebSearchRecipe.nativeParameters', 'native search parameters'],
-  ['ResearchSearchRequest.nativeOverrides', 'native search parameters of a preview'],
+  ['BackendInstance.Parameters', 'native instance parameters'],
+  ['ModelBinding.Parameters', 'native model parameters'],
+  ['CapabilityBinding.Parameters', 'native capability parameters'],
+  ['ModelRequestLayer.Parameters', 'native request layer'],
+  ['ModelRequestLayer.Aliases', 'native parameter aliases'],
+  ['ModelRecipeOptions.Aliases', 'native parameter aliases'],
+  ['ModelEnumControl.Native', 'native control mapping'],
+  ['ModelBooleanControl.WhenTrue', 'native control mapping'],
+  ['ModelBooleanControl.WhenFalse', 'native control mapping'],
+  ['WebSearchRecipe.NativeParameters', 'native search parameters'],
+  ['ResearchSearchRequest.NativeOverrides', 'native search parameters of a preview'],
 ]);
 
 const requestTypes = [...new Set(routes.map((route) => route[3]).filter((type) => type && type !== '*'))].sort();
@@ -103,10 +103,10 @@ test('every listed open value exists', () => {
 });
 
 const ajv = new Ajv({ strict: false, validateFormats: false });
-for (const fixture of fixtures.filter((entry) => entry.valid && requestTypes.includes(entry.type))) {
-  test(`${fixture.name}: one more field is refused`, () => {
-    const validate = ajv.compile({ ...schema, $id: undefined, $ref: `#/$defs/${fixture.type}` });
-    assert(validate(fixture.value));
-    assert(!validate({ ...fixture.value, unnamedField: true }));
+for (const fixture of fixtures.filter((entry) => entry.Valid && requestTypes.includes(entry.Type))) {
+  test(`${fixture.Name}: one more field is refused`, () => {
+    const validate = ajv.compile({ ...schema, $id: undefined, $ref: `#/$defs/${fixture.Type}` });
+    assert(validate(fixture.Value));
+    assert(!validate({ ...fixture.Value, unnamedField: true }));
   });
 }

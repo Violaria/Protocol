@@ -1,65 +1,65 @@
 [
   {
-    "scope": "models:read"
+    "Scope": "Models:Read"
   },
   {
-    "scope": "calls:read"
+    "Scope": "Calls:Read"
   },
   {
-    "scope": "calls:write"
+    "Scope": "Calls:Write"
   },
   {
-    "scope": "recipes:read"
+    "Scope": "Recipes:Read"
   },
   {
-    "scope": "sessions:read"
+    "Scope": "Sessions:Read"
   },
   {
-    "scope": "sessions:write"
+    "Scope": "Sessions:Write"
   },
   {
-    "scope": "approvals:write"
+    "Scope": "Approvals:Write"
   },
   {
-    "scope": "approvals:auto"
+    "Scope": "Approvals:Auto"
   },
   {
-    "scope": "memory:read"
+    "Scope": "Memory:Read"
   },
   {
-    "scope": "memory:write"
+    "Scope": "Memory:Write"
   },
   {
-    "scope": "triggers:read"
+    "Scope": "Triggers:Read"
   },
   {
-    "scope": "triggers:write"
+    "Scope": "Triggers:Write"
   },
   {
-    "scope": "research:write"
+    "Scope": "Research:Write"
   },
   {
-    "scope": "configuration:read"
+    "Scope": "Configuration:Read"
   },
   {
-    "scope": "configuration:write"
+    "Scope": "Configuration:Write"
   },
   {
-    "scope": "gateway:read"
+    "Scope": "Gateway:Read"
   },
   {
-    "scope": "providerCredentials:write"
+    "Scope": "ProviderCredentials:Write"
   },
   {
-    "scope": "principals:read"
+    "Scope": "Principals:Read"
   },
   {
-    "scope": "principals:write"
+    "Scope": "Principals:Write"
   },
   {
-    "scope": "jobs:interact"
+    "Scope": "Jobs:Interact"
   },
   {
-    "scope": "executions:run"
+    "Scope": "Executions:Run"
   }
 ]

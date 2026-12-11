@@ -1,18 +1,18 @@
 {
-  "id": "audio.synthesize",
-  "revision": 1,
-  "version": "1.0.0",
-  "streaming": false,
-  "sideEffect": "none",
-  "inputSchema": {
+  "Id": "Audio.Synthesize",
+  "Revision": 1,
+  "Version": "1.0.0",
+  "Streaming": false,
+  "SideEffect": "None",
+  "InputSchema": {
     "type": "object",
     "properties": {
-      "text": {
+      "Text": {
         "type": "string",
         "minLength": 1,
         "maxLength": 4096
       },
-      "language": {
+      "Language": {
         "enum": [
           "zh",
           "en",
@@ -23,25 +23,25 @@
       }
     },
     "required": [
-      "text",
-      "language"
+      "Text",
+      "Language"
     ],
     "additionalProperties": false
   },
-  "parametersSchema": {
+  "ParametersSchema": {
     "type": "object",
     "properties": {
-      "referenceAudio": {
+      "ReferenceAudio": {
         "type": "string",
         "minLength": 1,
         "maxLength": 4096
       },
-      "referenceText": {
+      "ReferenceText": {
         "type": "string",
         "minLength": 1,
         "maxLength": 4096
       },
-      "referenceLanguage": {
+      "ReferenceLanguage": {
         "enum": [
           "zh",
           "en",
@@ -52,23 +52,23 @@
       }
     },
     "required": [
-      "referenceAudio",
-      "referenceText",
-      "referenceLanguage"
+      "ReferenceAudio",
+      "ReferenceText",
+      "ReferenceLanguage"
     ],
     "additionalProperties": false
   },
-  "outputSchema": {
+  "OutputSchema": {
     "type": "object",
     "properties": {
-      "audioArtifactId": {
+      "AudioArtifactId": {
         "type": "string",
         "minLength": 1,
         "maxLength": 128
       }
     },
     "required": [
-      "audioArtifactId"
+      "AudioArtifactId"
     ],
     "additionalProperties": false
   }

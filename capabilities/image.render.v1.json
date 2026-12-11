@@ -1,58 +1,58 @@
 {
-  "id": "image.render",
-  "revision": 1,
-  "version": "1.0.0",
-  "streaming": false,
-  "sideEffect": "reconcile",
-  "inputSchema": {
+  "Id": "Image.Render",
+  "Revision": 1,
+  "Version": "1.0.0",
+  "Streaming": false,
+  "SideEffect": "Reconcile",
+  "InputSchema": {
     "type": "object",
     "properties": {
-      "prompt": {
+      "Prompt": {
         "type": "string",
         "minLength": 1,
         "maxLength": 4096
       }
     },
     "required": [
-      "prompt"
+      "Prompt"
     ],
     "additionalProperties": false
   },
-  "parametersSchema": {
+  "ParametersSchema": {
     "type": "object",
     "properties": {
-      "graph": {
+      "Graph": {
         "type": "object",
         "minProperties": 1,
         "maxProperties": 200
       },
-      "promptNode": {
+      "PromptNode": {
         "type": "string",
         "minLength": 1,
         "maxLength": 128
       },
-      "outputNode": {
+      "OutputNode": {
         "type": "string",
         "minLength": 1,
         "maxLength": 128
       }
     },
     "required": [
-      "graph",
-      "promptNode",
-      "outputNode"
+      "Graph",
+      "PromptNode",
+      "OutputNode"
     ],
     "additionalProperties": false
   },
-  "outputSchema": {
+  "OutputSchema": {
     "type": "object",
     "properties": {
-      "remoteId": {
+      "RemoteId": {
         "type": "string",
         "minLength": 1,
         "maxLength": 128
       },
-      "images": {
+      "Images": {
         "type": "array",
         "minItems": 1,
         "maxItems": 4,
@@ -64,8 +64,8 @@
       }
     },
     "required": [
-      "remoteId",
-      "images"
+      "RemoteId",
+      "Images"
     ],
     "additionalProperties": false
   }

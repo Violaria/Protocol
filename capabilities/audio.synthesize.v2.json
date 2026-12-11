@@ -1,18 +1,18 @@
 {
-  "id": "audio.synthesize",
-  "revision": 2,
-  "version": "2.0.0",
-  "streaming": false,
-  "sideEffect": "none",
-  "inputSchema": {
+  "Id": "Audio.Synthesize",
+  "Revision": 2,
+  "Version": "2.0.0",
+  "Streaming": false,
+  "SideEffect": "None",
+  "InputSchema": {
     "type": "object",
     "properties": {
-      "text": {
+      "Text": {
         "type": "string",
         "minLength": 1,
         "maxLength": 4096
       },
-      "language": {
+      "Language": {
         "enum": [
           "zh",
           "en",
@@ -21,48 +21,48 @@
           "auto"
         ]
       },
-      "voice": {
+      "Voice": {
         "type": "string",
         "minLength": 1,
         "maxLength": 64,
         "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
       },
-      "style": {
+      "Style": {
         "type": "string",
         "minLength": 1,
         "maxLength": 1000
       }
     },
     "required": [
-      "text"
+      "Text"
     ],
     "additionalProperties": false
   },
-  "parametersSchema": {
+  "ParametersSchema": {
     "type": "object",
     "properties": {
-      "voice": {
+      "Voice": {
         "type": "string",
         "minLength": 1,
         "maxLength": 64,
         "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
       },
-      "style": {
+      "Style": {
         "type": "string",
         "minLength": 1,
         "maxLength": 1000
       },
-      "referenceAudio": {
+      "ReferenceAudio": {
         "type": "string",
         "minLength": 1,
         "maxLength": 4096
       },
-      "referenceText": {
+      "ReferenceText": {
         "type": "string",
         "minLength": 1,
         "maxLength": 4096
       },
-      "referenceLanguage": {
+      "ReferenceLanguage": {
         "enum": [
           "zh",
           "en",
@@ -75,21 +75,21 @@
     "required": [],
     "additionalProperties": false
   },
-  "outputSchema": {
+  "OutputSchema": {
     "type": "object",
     "properties": {
-      "audioArtifactId": {
+      "AudioArtifactId": {
         "type": "string",
         "minLength": 1,
         "maxLength": 128
       },
-      "durationSeconds": {
+      "DurationSeconds": {
         "type": "number",
         "minimum": 0
       }
     },
     "required": [
-      "audioArtifactId"
+      "AudioArtifactId"
     ],
     "additionalProperties": false
   }

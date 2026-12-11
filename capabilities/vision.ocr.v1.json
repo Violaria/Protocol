@@ -1,37 +1,58 @@
 {
-  "id": "vision.ocr",
-  "revision": 1,
-  "version": "1.0.0",
-  "streaming": false,
-  "sideEffect": "none",
-  "inputSchema": {
+  "Id": "Vision.Ocr",
+  "Revision": 1,
+  "Version": "1.0.0",
+  "Streaming": false,
+  "SideEffect": "None",
+  "InputSchema": {
     "type": "object",
     "properties": {
-      "artifactId": {"type": "string", "minLength": 1, "maxLength": 128}
+      "ArtifactId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      }
     },
-    "required": ["artifactId"],
+    "required": [
+      "ArtifactId"
+    ],
     "additionalProperties": false
   },
-  "parametersSchema": {
+  "ParametersSchema": {
     "type": "object",
     "properties": {},
     "additionalProperties": false
   },
-  "outputSchema": {
+  "OutputSchema": {
     "type": "object",
     "properties": {
-      "text": {"type": "string"},
-      "source": {
+      "Text": {
+        "type": "string"
+      },
+      "Source": {
         "type": "object",
         "properties": {
-          "artifactId": {"type": "string", "minLength": 1, "maxLength": 128},
-          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+          "ArtifactId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "Sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
         },
-        "required": ["artifactId", "sha256"],
+        "required": [
+          "ArtifactId",
+          "Sha256"
+        ],
         "additionalProperties": false
       }
     },
-    "required": ["text", "source"],
+    "required": [
+      "Text",
+      "Source"
+    ],
     "additionalProperties": false
   }
 }

@@ -8,9 +8,9 @@ const ajv = new Ajv({ strict: false, validateFormats: false });
 const validator = name => ajv.compile({ ...schema, $id: undefined, $ref: `#/$defs/${name}` });
 
 const summary = {
-  id: 'job', sessionId: 's', runId: 'r', callId: 'c', kind: 'exec', state: 'queued',
-  createdAt: '2026-12-04T00:00:00Z', updatedAt: '2026-12-04T00:00:00Z',
-  outputCursor: '0', outputTruncated: false, cancelRequested: false,
+  Id: 'Job', SessionId: 's', RunId: 'r', CallId: 'c', Kind: 'exec', State: 'Queued',
+  CreatedAt: '2026-12-04T00:00:00Z', UpdatedAt: '2026-12-04T00:00:00Z',
+  OutputCursor: '0', OutputTruncated: false, CancelRequested: false,
 };
 
 test('a summary without an admission reason stays valid', () => {
@@ -19,19 +19,19 @@ test('a summary without an admission reason stays valid', () => {
 
 test('admission names a closed reason, its start and an optional holder', () => {
   const valid = validator('JobSummary');
-  for (const waitingFor of ['workspace', 'sessionQuota', 'principalQuota', 'hostCapacity']) {
-    assert(valid({ ...summary, admission: { waitingFor, since: '2026-12-04T00:00:01Z' } }));
+  for (const waitingFor of ['Workspace', 'SessionQuota', 'PrincipalQuota', 'HostCapacity']) {
+    assert(valid({ ...summary, Admission: { WaitingFor: waitingFor, Since: '2026-12-04T00:00:01Z' } }));
   }
-  for (const holder of ['otherSession', 'run', 'external']) {
-    assert(valid({ ...summary, admission: { waitingFor: 'workspace', since: 't', holder } }));
+  for (const holder of ['OtherSession', 'Run', 'External']) {
+    assert(valid({ ...summary, Admission: { WaitingFor: 'Workspace', Since: 't', Holder: holder } }));
   }
-  assert(valid({ ...summary, admission: { waitingFor: 'workspace', since: 't', holder: 'job', holderJobId: 'other' } }));
+  assert(valid({ ...summary, Admission: { WaitingFor: 'Workspace', Since: 't', Holder: 'Job', HolderJobId: 'other' } }));
   for (const admission of [
-    { waitingFor: 'gpu', since: 't' },
-    { waitingFor: 'workspace' },
-    { waitingFor: 'workspace', since: '' },
-    { waitingFor: 'workspace', since: 't', holder: 'session' },
-    { waitingFor: 'workspace', since: 't', holderJobId: 'other' },
-    { waitingFor: 'workspace', since: 't', holder: 'job', holderSessionId: 's2' },
-  ]) assert(!valid({ ...summary, admission }), JSON.stringify(admission));
+    { WaitingFor: 'gpu', Since: 't' },
+    { WaitingFor: 'Workspace' },
+    { WaitingFor: 'Workspace', Since: '' },
+    { WaitingFor: 'Workspace', Since: 't', Holder: 'Session' },
+    { WaitingFor: 'Workspace', Since: 't', HolderJobId: 'other' },
+    { WaitingFor: 'Workspace', Since: 't', Holder: 'Job', holderSessionId: 's2' },
+  ]) assert(!valid({ ...summary, Admission: admission }), JSON.stringify(admission));
 });

@@ -1,74 +1,74 @@
 {
-  "id": "audio.convertVoice",
-  "revision": 1,
-  "version": "1.0.0",
-  "streaming": false,
-  "sideEffect": "none",
-  "inputSchema": {
+  "Id": "Audio.ConvertVoice",
+  "Revision": 1,
+  "Version": "1.0.0",
+  "Streaming": false,
+  "SideEffect": "None",
+  "InputSchema": {
     "type": "object",
     "properties": {
-      "artifactId": {
+      "ArtifactId": {
         "type": "string",
         "minLength": 1,
         "maxLength": 128
       }
     },
     "required": [
-      "artifactId"
+      "ArtifactId"
     ],
     "additionalProperties": false
   },
-  "parametersSchema": {
+  "ParametersSchema": {
     "type": "object",
     "properties": {
-      "voice": {
+      "Voice": {
         "type": "string",
         "minLength": 1,
         "maxLength": 256
       },
-      "pitch": {
+      "Pitch": {
         "type": "integer",
         "minimum": -24,
         "maximum": 24
       }
     },
     "required": [
-      "voice",
-      "pitch"
+      "Voice",
+      "Pitch"
     ],
     "additionalProperties": false
   },
-  "outputSchema": {
+  "OutputSchema": {
     "type": "object",
     "properties": {
-      "audioArtifactId": {
+      "AudioArtifactId": {
         "type": "string",
         "minLength": 1,
         "maxLength": 128
       },
-      "source": {
+      "Source": {
         "type": "object",
         "properties": {
-          "artifactId": {
+          "ArtifactId": {
             "type": "string",
             "minLength": 1,
             "maxLength": 128
           },
-          "sha256": {
+          "Sha256": {
             "type": "string",
             "pattern": "^[a-f0-9]{64}$"
           }
         },
         "required": [
-          "artifactId",
-          "sha256"
+          "ArtifactId",
+          "Sha256"
         ],
         "additionalProperties": false
       }
     },
     "required": [
-      "audioArtifactId",
-      "source"
+      "AudioArtifactId",
+      "Source"
     ],
     "additionalProperties": false
   }

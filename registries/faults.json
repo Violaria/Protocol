@@ -1,451 +1,449 @@
 {
-  "classes": [
+  "Classes": [
     {
-      "class": "invalid",
-      "status": 400
+      "Class": "Invalid",
+      "Status": 400
     },
     {
-      "class": "unauthorized",
-      "status": 401
+      "Class": "Unauthorized",
+      "Status": 401
     },
     {
-      "class": "forbidden",
-      "status": 403
+      "Class": "Forbidden",
+      "Status": 403
     },
     {
-      "class": "notFound",
-      "status": 404
+      "Class": "NotFound",
+      "Status": 404
     },
     {
-      "class": "conflict",
-      "status": 409
+      "Class": "Conflict",
+      "Status": 409
     },
     {
-      "class": "limit",
-      "status": 413
+      "Class": "Limit",
+      "Status": 413
     },
     {
-      "class": "internal",
-      "status": 500
+      "Class": "Internal",
+      "Status": 500
     },
     {
-      "class": "unsupported",
-      "status": 501
+      "Class": "Unsupported",
+      "Status": 501
     },
     {
-      "class": "upstream",
-      "status": 502
+      "Class": "Upstream",
+      "Status": 502
     },
     {
-      "class": "unavailable",
-      "status": 503
+      "Class": "Unavailable",
+      "Status": 503
     },
     {
-      "class": "timeout",
-      "status": 504
+      "Class": "Timeout",
+      "Status": 504
     }
   ],
-  "rules": [
+  "Rules": [
     {
-      "class": "limit",
-      "codes": [
-        "attachment.limit"
+      "Class": "Limit",
+      "Codes": [
+        "Attachment.Limit"
       ]
     },
     {
-      "class": "conflict",
-      "codes": [
-        "job.bindingConflict",
-        "job.interactionConflict",
-        "job.interactionPending",
-        "job.bindingMissing",
-        "job.adoption",
-        "job.detached",
-        "job.interactionUnknown",
-        "pty.expired",
-        "workflow.confirmationChanged"
+      "Class": "Conflict",
+      "Codes": [
+        "Job.BindingConflict",
+        "Job.InteractionConflict",
+        "Job.InteractionPending",
+        "Job.BindingMissing",
+        "Job.Adoption",
+        "Job.Detached",
+        "Job.InteractionUnknown",
+        "Pty.Expired",
+        "Workflow.ConfirmationChanged"
       ]
     },
     {
-      "class": "invalid",
-      "codes": [
-        "pty.request",
-        "pty.identity",
-        "pty.cursor",
-        "pty.config",
-        "pty.size"
+      "Class": "Invalid",
+      "Codes": [
+        "Pty.Request",
+        "Pty.Identity",
+        "Pty.Cursor",
+        "Pty.Config",
+        "Pty.Size"
       ]
     },
     {
-      "class": "conflict",
-      "codes": [
-        "pty.sequence",
-        "pty.ended",
-        "pty.previewChanged",
-        "pty.endpoint",
-        "pty.holderChanged"
+      "Class": "Conflict",
+      "Codes": [
+        "Pty.Sequence",
+        "Pty.Ended",
+        "Pty.PreviewChanged",
+        "Pty.Endpoint",
+        "Pty.HolderChanged"
       ]
     },
     {
-      "class": "limit",
-      "codes": [
-        "pty.frame",
-        "pty.inputLimit",
-        "pty.capacity"
+      "Class": "Limit",
+      "Codes": [
+        "Pty.Frame",
+        "Pty.InputLimit",
+        "Pty.Capacity"
       ]
     },
     {
-      "class": "timeout",
-      "codes": [
-        "pty.timeout"
+      "Class": "Timeout",
+      "Codes": [
+        "Pty.Timeout"
       ]
     },
     {
-      "class": "unavailable",
-      "codes": [
-        "pty.transport",
-        "pty.io",
-        "pty.spawn",
-        "pty.inputUnknown",
-        "pty.output",
-        "pty.task",
-        "pty.supervisor"
+      "Class": "Unavailable",
+      "Codes": [
+        "Pty.Transport",
+        "Pty.Io",
+        "Pty.Spawn",
+        "Pty.InputUnknown",
+        "Pty.Output",
+        "Pty.Task",
+        "Pty.Supervisor"
       ]
     },
     {
-      "class": "limit",
-      "codes": [
-        "workflow.valueLimit",
-        "workflow.expressionLimit",
-        "workflow.expansionLimit",
-        "workflow.budget",
-        "workflow.attempts"
+      "Class": "Limit",
+      "Codes": [
+        "Workflow.ValueLimit",
+        "Workflow.ExpressionLimit",
+        "Workflow.ExpansionLimit",
+        "Workflow.Budget",
+        "Workflow.Attempts"
       ]
     },
     {
-      "class": "timeout",
-      "codes": [
-        "workflow.timeout"
+      "Class": "Timeout",
+      "Codes": [
+        "Workflow.Timeout"
       ]
     },
     {
-      "class": "conflict",
-      "codes": [
-        "workflow.iterationConflict",
-        "workflow.retryConflict",
-        "workflow.unknownOutcome"
+      "Class": "Conflict",
+      "Codes": [
+        "Workflow.IterationConflict",
+        "Workflow.RetryConflict",
+        "Workflow.UnknownOutcome"
       ]
     },
     {
-      "class": "unauthorized",
-      "codes": [
-        "auth.required",
-        "auth.keyInvalid",
-        "auth.keyExpired",
-        "auth.keyRevoked",
-        "auth.principalDisabled",
-        "auth.passwordInvalid"
+      "Class": "Unauthorized",
+      "Codes": [
+        "Auth.Required",
+        "Auth.KeyInvalid",
+        "Auth.KeyExpired",
+        "Auth.KeyRevoked",
+        "Auth.PrincipalDisabled",
+        "Auth.PasswordInvalid"
       ]
     },
     {
-      "class": "unavailable",
-      "codes": [
-        "auth.loginThrottled"
+      "Class": "Unavailable",
+      "Codes": [
+        "Auth.LoginThrottled"
       ]
     },
     {
-      "class": "forbidden",
-      "prefixes": [
-        "auth."
+      "Class": "Forbidden",
+      "Prefixes": [
+        "Auth."
       ],
-      "codes": [
-        "workspace.notAuthorized",
-        "memory.workspace",
-        "memory.authority"
+      "Codes": [
+        "Workspace.NotAuthorized",
+        "Memory.Workspace",
+        "Memory.Authority"
       ]
     },
     {
-      "class": "notFound",
-      "suffixes": [
-        ".notFound",
+      "Class": "NotFound",
+      "Suffixes": [
         "NotFound"
       ],
-      "codes": [
-        "config.missing",
-        "gateway.configMissing",
-        "gateway.targetMissing",
-        "mcp.unknown",
-        "call.expired"
+      "Codes": [
+        "Config.Missing",
+        "Gateway.ConfigMissing",
+        "Gateway.TargetMissing",
+        "Mcp.Unknown",
+        "Call.Expired"
       ]
     },
     {
-      "class": "conflict",
-      "containing": [
-        "conflict",
+      "Class": "Conflict",
+      "Containing": [
         "Conflict"
       ],
-      "codes": [
-        "run.active",
-        "gateway.owner",
-        "job.reconcileRequired",
-        "job.reconcileState",
-        "job.capacity",
-        "mcp.capacity",
-        "session.notActive",
-        "session.invalidTransition",
-        "run.invalidTransition",
-        "approval.expired",
-        "events.resetRequired",
-        "trigger.busy",
-        "trigger.capacity",
-        "input.capacity",
-        "input.notEditable",
-        "cron.capacity",
-        "cron.expired",
-        "cron.ownerInactive",
-        "trigger.expired",
-        "trigger.exhausted",
-        "trigger.dependencyChanged",
-        "trigger.timezoneChanged",
-        "workflow.attemptSelector",
-        "agent.busy",
-        "agent.capacity",
-        "agent.state",
-        "agent.reconcileRequired",
-        "agent.inboxFull",
-        "memory.indexStale",
-        "memory.queryStale",
-        "memory.captureStale",
-        "config.inUse"
+      "Codes": [
+        "Run.Active",
+        "Gateway.Owner",
+        "Job.ReconcileRequired",
+        "Job.ReconcileState",
+        "Job.Capacity",
+        "Mcp.Capacity",
+        "Session.NotActive",
+        "Session.InvalidTransition",
+        "Run.InvalidTransition",
+        "Approval.Expired",
+        "Events.ResetRequired",
+        "Trigger.Busy",
+        "Trigger.Capacity",
+        "Input.Capacity",
+        "Input.NotEditable",
+        "Cron.Capacity",
+        "Cron.Expired",
+        "Cron.OwnerInactive",
+        "Trigger.Expired",
+        "Trigger.Exhausted",
+        "Trigger.DependencyChanged",
+        "Trigger.TimezoneChanged",
+        "Workflow.AttemptSelector",
+        "Agent.Busy",
+        "Agent.Capacity",
+        "Agent.State",
+        "Agent.ReconcileRequired",
+        "Agent.InboxFull",
+        "Memory.IndexStale",
+        "Memory.QueryStale",
+        "Memory.CaptureStale",
+        "Config.InUse"
       ]
     },
     {
-      "class": "limit",
-      "codes": [
-        "request.tooLarge"
+      "Class": "Limit",
+      "Codes": [
+        "Request.TooLarge"
       ]
     },
     {
-      "class": "unsupported",
-      "codes": [
-        "trigger.unavailable",
-        "cron.unavailable",
-        "session.anonymous",
-        "protocol.unsupportedVersion"
+      "Class": "Unsupported",
+      "Codes": [
+        "Trigger.Unavailable",
+        "Cron.Unavailable",
+        "Session.Anonymous",
+        "Protocol.UnsupportedVersion"
       ]
     },
     {
-      "class": "unavailable",
-      "codes": [
-        "attachment.busy",
-        "server.stopping",
-        "model.unavailable",
-        "call.continuationUnavailable"
+      "Class": "Unavailable",
+      "Codes": [
+        "Attachment.Busy",
+        "Server.Stopping",
+        "Model.Unavailable",
+        "Call.ContinuationUnavailable"
       ]
     },
     {
-      "class": "internal",
-      "prefixes": [
-        "storage.",
-        "task."
+      "Class": "Internal",
+      "Prefixes": [
+        "Storage.",
+        "Task."
       ],
-      "codes": [
-        "secret.storage",
-        "attachment.decodeFailed",
-        "server.panic",
-        "artifact.missing",
-        "artifact.corrupt"
+      "Codes": [
+        "Secret.Storage",
+        "Attachment.DecodeFailed",
+        "Server.Panic",
+        "Artifact.Missing",
+        "Artifact.Corrupt"
       ]
     },
     {
-      "class": "timeout",
-      "codes": [
-        "request.timeout"
+      "Class": "Timeout",
+      "Codes": [
+        "Request.Timeout"
       ]
     },
     {
-      "class": "invalid",
-      "codes": [
-        "model.profileUnsupported",
-        "binding.nativeToolUnsupported",
-        "taskMemo.limit",
-        "taskMemo.quote",
-        "binding.mediaUnsupported",
-        "model.recipeInvalid",
-        "model.recipeIdentity",
-        "model.recipeRequired",
-        "model.recipeUnsupported",
-        "model.recipeLimit",
-        "model.parameter",
-        "model.parameterObject",
-        "model.parameterType",
-        "model.parameterPointer",
-        "model.parameterRemove",
-        "model.parameterOwned",
-        "model.catalogRevision",
-        "model.requestHeader",
-        "model.requestHeaderRemove",
-        "model.requestSecret",
-        "model.overrideForbidden",
-        "model.toolAuthority"
+      "Class": "Invalid",
+      "Codes": [
+        "Model.ProfileUnsupported",
+        "Binding.NativeToolUnsupported",
+        "TaskMemo.Limit",
+        "TaskMemo.Quote",
+        "Binding.MediaUnsupported",
+        "Model.RecipeInvalid",
+        "Model.RecipeIdentity",
+        "Model.RecipeRequired",
+        "Model.RecipeUnsupported",
+        "Model.RecipeLimit",
+        "Model.Parameter",
+        "Model.ParameterObject",
+        "Model.ParameterType",
+        "Model.ParameterPointer",
+        "Model.ParameterRemove",
+        "Model.ParameterOwned",
+        "Model.CatalogRevision",
+        "Model.RequestHeader",
+        "Model.RequestHeaderRemove",
+        "Model.RequestSecret",
+        "Model.OverrideForbidden",
+        "Model.ToolAuthority"
       ]
     },
     {
-      "class": "upstream",
-      "prefixes": [
-        "model."
+      "Class": "Upstream",
+      "Prefixes": [
+        "Model."
       ]
     },
     {
-      "class": "invalid",
-      "codes": [
-        "worktree.notRepository",
-        "worktree.name"
+      "Class": "Invalid",
+      "Codes": [
+        "Worktree.NotRepository",
+        "Worktree.Name"
       ]
     },
     {
-      "class": "unsupported",
-      "codes": [
-        "worktree.unavailable",
-        "worktree.unsupportedRepository"
+      "Class": "Unsupported",
+      "Codes": [
+        "Worktree.Unavailable",
+        "Worktree.UnsupportedRepository"
       ]
     },
     {
-      "class": "unsupported",
-      "prefixes": [
-        "platform."
+      "Class": "Unsupported",
+      "Prefixes": [
+        "Platform."
       ]
     },
     {
-      "class": "conflict",
-      "codes": [
-        "worktree.branchExists",
-        "worktree.busy",
-        "worktree.changes",
-        "worktree.missing",
-        "worktree.state",
-        "session.busy",
-        "agent.teamState"
+      "Class": "Conflict",
+      "Codes": [
+        "Worktree.BranchExists",
+        "Worktree.Busy",
+        "Worktree.Changes",
+        "Worktree.Missing",
+        "Worktree.State",
+        "Session.Busy",
+        "Agent.TeamState"
       ]
     },
     {
-      "class": "limit",
-      "codes": [
-        "worktree.limit"
+      "Class": "Limit",
+      "Codes": [
+        "Worktree.Limit"
       ]
     },
     {
-      "class": "notFound",
-      "codes": [
-        "worktree.notFound",
-        "agent.teamNotFound"
+      "Class": "NotFound",
+      "Codes": [
+        "Worktree.NotFound",
+        "Agent.TeamNotFound"
       ]
     },
     {
-      "class": "upstream",
-      "codes": [
-        "worktree.git"
+      "Class": "Upstream",
+      "Codes": [
+        "Worktree.Git"
       ]
     },
     {
-      "class": "notFound",
-      "codes": [
-        "execution.notFound"
+      "Class": "NotFound",
+      "Codes": [
+        "Execution.NotFound"
       ]
     },
     {
-      "class": "forbidden",
-      "codes": [
-        "execution.denied"
+      "Class": "Forbidden",
+      "Codes": [
+        "Execution.Denied"
       ]
     },
     {
-      "class": "conflict",
-      "codes": [
-        "execution.conflict",
-        "execution.identity",
-        "execution.unresolved",
-        "execution.interrupted"
+      "Class": "Conflict",
+      "Codes": [
+        "Execution.Conflict",
+        "Execution.Identity",
+        "Execution.Unresolved",
+        "Execution.Interrupted"
       ]
     },
     {
-      "class": "limit",
-      "codes": [
-        "execution.capacity",
-        "execution.limit"
+      "Class": "Limit",
+      "Codes": [
+        "Execution.Capacity",
+        "Execution.Limit"
       ]
     },
     {
-      "class": "unavailable",
-      "codes": [
-        "execution.unavailable"
+      "Class": "Unavailable",
+      "Codes": [
+        "Execution.Unavailable"
       ]
     },
     {
-      "class": "upstream",
-      "codes": [
-        "execution.response"
+      "Class": "Upstream",
+      "Codes": [
+        "Execution.Response"
       ]
     },
     {
-      "class": "unsupported",
-      "codes": [
-        "execution.disabled"
+      "Class": "Unsupported",
+      "Codes": [
+        "Execution.Disabled"
       ]
     },
     {
-      "class": "timeout",
-      "codes": [
-        "execution.expired"
+      "Class": "Timeout",
+      "Codes": [
+        "Execution.Expired"
       ]
     },
     {
-      "class": "forbidden",
-      "codes": [
-        "hook.denied"
+      "Class": "Forbidden",
+      "Codes": [
+        "Hook.Denied"
       ]
     },
     {
-      "class": "unavailable",
-      "codes": [
-        "hook.unavailable"
+      "Class": "Unavailable",
+      "Codes": [
+        "Hook.Unavailable"
       ]
     },
     {
-      "class": "timeout",
-      "codes": [
-        "hook.timeout"
+      "Class": "Timeout",
+      "Codes": [
+        "Hook.Timeout"
       ]
     },
     {
-      "class": "upstream",
-      "codes": [
-        "hook.failed",
-        "hook.invalidOutput"
+      "Class": "Upstream",
+      "Codes": [
+        "Hook.Failed",
+        "Hook.InvalidOutput"
       ]
     },
     {
-      "class": "unavailable",
-      "codes": [
-        "workspace.offline"
+      "Class": "Unavailable",
+      "Codes": [
+        "Workspace.Offline"
       ]
     },
     {
-      "class": "conflict",
-      "codes": [
-        "computer.callEnded"
+      "Class": "Conflict",
+      "Codes": [
+        "Computer.CallEnded"
       ]
     },
     {
-      "class": "unsupported",
-      "codes": [
-        "workspace.folder"
+      "Class": "Unsupported",
+      "Codes": [
+        "Workspace.Folder"
       ]
     }
   ],
-  "default": "invalid",
-  "retryable": [
-    "trigger.busy",
-    "server.stopping"
+  "Default": "Invalid",
+  "Retryable": [
+    "Trigger.Busy",
+    "Server.Stopping"
   ]
 }

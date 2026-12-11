@@ -7,11 +7,11 @@ const schema = JSON.parse(readFileSync(new URL('../schema/protocol.json', import
 const ajv = new Ajv({ strict: false, validateFormats: false });
 const validator = name => ajv.compile({ ...schema, $id: undefined, $ref: `#/$defs/${name}` });
 
-const attributes = { displayKey: 'vector.embed', approval: { kind: 'never' }, scope: 'both', capture: true, selfRecorded: false };
+const attributes = { DisplayKey: 'Vector.Embed', Approval: { Kind: 'Never' }, Scope: 'Both', Capture: true, SelfRecorded: false };
 
 test('tool attributes optionally state how a worker tool is isolated', () => {
   const valid = validator('ToolAttributes');
   assert(valid(attributes), JSON.stringify(valid.errors));
-  for (const isolation of ['sandbox', 'process']) assert(valid({ ...attributes, isolation }), isolation);
-  for (const isolation of ['none', 'container', '', true]) assert(!valid({ ...attributes, isolation }), String(isolation));
+  for (const isolation of ['Sandbox', 'Process']) assert(valid({ ...attributes, Isolation: isolation }), isolation);
+  for (const isolation of ['None', 'container', '', true]) assert(!valid({ ...attributes, Isolation: isolation }), String(isolation));
 });

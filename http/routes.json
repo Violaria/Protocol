@@ -1,1514 +1,1514 @@
 [
   [
-    "/api/v2/meta",
+    "/Api/V3/Meta",
     "get",
-    "discover",
+    "Discover",
     null,
     "ProtocolMeta",
     null
   ],
   [
-    "/api/v2/health",
+    "/Api/V3/Health",
     "get",
-    "health",
+    "Health",
     null,
     "HostHealth",
     null
   ],
   [
-    "/api/v2/workspaces",
+    "/Api/V3/Workspaces",
     "get",
-    "listWorkspaces",
+    "ListWorkspaces",
     null,
     null,
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/computers",
+    "/Api/V3/Computers",
     "get",
-    "listComputers",
+    "ListComputers",
     null,
     "ComputerList",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/computers",
+    "/Api/V3/Computers",
     "post",
-    "connectComputer",
+    "ConnectComputer",
     "ComputerConnect",
     "ComputerView",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/computers/{computerId}",
+    "/Api/V3/Computers/{ComputerId}",
     "delete",
-    "deleteComputer",
+    "DeleteComputer",
     null,
     null,
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/computers/{computerId}/folders",
+    "/Api/V3/Computers/{ComputerId}/Folders",
     "post",
-    "openFolder",
+    "OpenFolder",
     "FolderOpen",
     "Folder",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/computers/{computerId}/calls",
+    "/Api/V3/Computers/{ComputerId}/Calls",
     "get",
-    "computerCalls",
+    "ComputerCalls",
     null,
     "SSE",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/computers/{computerId}/calls/{callId}/reply",
+    "/Api/V3/Computers/{ComputerId}/Calls/{CallId}/Reply",
     "post",
-    "replyComputerCall",
+    "ReplyComputerCall",
     "ComputerReply",
     null,
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/workspaces/{workspaceId}/worktrees",
+    "/Api/V3/Workspaces/{WorkspaceId}/Worktrees",
     "get",
-    "listWorktrees",
+    "ListWorktrees",
     null,
     "WorktreeList",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/worktrees/{worktreeId}/remove",
+    "/Api/V3/Worktrees/{WorktreeId}/Remove",
     "post",
-    "removeWorktree",
+    "RemoveWorktree",
     "WorktreeRemoveRequest",
     "WorktreeRemoval",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/sessions",
+    "/Api/V3/Sessions",
     "get",
-    "listSessions",
+    "ListSessions",
     null,
     null,
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions",
+    "/Api/V3/Sessions",
     "post",
-    "createSession",
+    "CreateSession",
     "SessionCreate",
     "SessionView",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}",
+    "/Api/V3/Sessions/{SessionId}",
     "get",
-    "sessionSnapshot",
+    "SessionSnapshot",
     null,
     null,
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/history",
+    "/Api/V3/Sessions/{SessionId}/History",
     "get",
-    "sessionHistory",
+    "SessionHistory",
     null,
     "SessionHistoryPage",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/branches",
+    "/Api/V3/Sessions/{SessionId}/Branches",
     "post",
-    "createSessionBranch",
+    "CreateSessionBranch",
     "SessionBranchRequest",
     "SessionBranchReceipt",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}/language",
+    "/Api/V3/Sessions/{SessionId}/Language",
     "get",
-    "observeWorkspaceLanguage",
+    "ObserveWorkspaceLanguage",
     null,
     "WorkspaceLanguageObservation",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/workflowPreview",
+    "/Api/V3/Sessions/{SessionId}/WorkflowPreview",
     "post",
-    "previewWorkflowSubmission",
+    "PreviewWorkflowSubmission",
     "WorkflowRunInput",
     "WorkflowSubmissionPreview",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}/runs",
+    "/Api/V3/Sessions/{SessionId}/Runs",
     "post",
-    "createRun",
+    "CreateRun",
     "RunRequest",
     "RunView",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}/events",
+    "/Api/V3/Sessions/{SessionId}/Events",
     "get",
-    "sessionEvents",
+    "SessionEvents",
     null,
     "SSE",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/pause",
+    "/Api/V3/Sessions/{SessionId}/Pause",
     "post",
-    "pauseSession",
+    "PauseSession",
     null,
     "SessionView",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}/resume",
+    "/Api/V3/Sessions/{SessionId}/Resume",
     "post",
-    "resumeSession",
+    "ResumeSession",
     null,
     "SessionView",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}/close",
+    "/Api/V3/Sessions/{SessionId}/Close",
     "post",
-    "closeSession",
+    "CloseSession",
     null,
     "SessionView",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}/archive",
+    "/Api/V3/Sessions/{SessionId}/Archive",
     "post",
-    "archiveSession",
+    "ArchiveSession",
     null,
     "SessionView",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}/restore",
+    "/Api/V3/Sessions/{SessionId}/Restore",
     "post",
-    "restoreSession",
+    "RestoreSession",
     null,
     "SessionView",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}/labels",
+    "/Api/V3/Sessions/{SessionId}/Labels",
     "post",
-    "labelSession",
+    "LabelSession",
     "SessionLabels",
     "SessionView",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}/worktree",
+    "/Api/V3/Sessions/{SessionId}/Worktree",
     "post",
-    "moveSession",
+    "MoveSession",
     "SessionMove",
     "SessionView",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}",
+    "/Api/V3/Sessions/{SessionId}",
     "delete",
-    "deleteSession",
+    "DeleteSession",
     null,
     null,
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/runs/{runId}",
+    "/Api/V3/Runs/{RunId}",
     "get",
-    "getRun",
+    "GetRun",
     null,
     "RunView",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/runs/{runId}/effects/{callId}",
+    "/Api/V3/Runs/{RunId}/Effects/{CallId}",
     "get",
-    "getRunEffect",
+    "GetRunEffect",
     null,
     "RunEffectReceipt",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/runs/{runId}/cancel",
+    "/Api/V3/Runs/{RunId}/Cancel",
     "post",
-    "cancelRun",
+    "CancelRun",
     null,
     "RunView",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/runs/{runId}/snapshot",
+    "/Api/V3/Runs/{RunId}/Snapshot",
     "get",
-    "runSnapshot",
+    "RunSnapshot",
     null,
     "SessionSnapshot",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/approvals/{approvalId}",
+    "/Api/V3/Approvals/{ApprovalId}",
     "post",
-    "decideApproval",
+    "DecideApproval",
     "ApprovalDecision",
     "ApprovalView",
-    "approvals:write"
+    "Approvals:Write"
   ],
   [
-    "/api/v2/config/{kind}",
+    "/Api/V3/Config/{Kind}",
     "get",
-    "listConfig",
+    "ListConfig",
     null,
     null,
-    "configuration:read"
+    "Configuration:Read"
   ],
   [
-    "/api/v2/config/{kind}",
+    "/Api/V3/Config/{Kind}",
     "post",
-    "publishConfig",
+    "PublishConfig",
     "*",
     null,
-    "configuration:write"
+    "Configuration:Write"
   ],
   [
-    "/api/v2/config/{kind}/{configId}/{revision}",
+    "/Api/V3/Config/{Kind}/{ConfigId}/{Revision}",
     "get",
-    "getConfig",
+    "GetConfig",
     null,
     null,
-    "configuration:read"
+    "Configuration:Read"
   ],
   [
-    "/api/v2/config/{kind}/{configId}",
+    "/Api/V3/Config/{Kind}/{ConfigId}",
     "delete",
-    "deleteConfig",
+    "DeleteConfig",
     null,
     "ConfigDeletion",
-    "configuration:write"
+    "Configuration:Write"
   ],
   [
-    "/api/v2/recipeFamilies/rename",
+    "/Api/V3/RecipeFamilies/Rename",
     "post",
-    "renameRecipe",
+    "RenameRecipe",
     "RecipeRename",
     "RecipeFamily",
-    "configuration:write"
+    "Configuration:Write"
   ],
   [
-    "/api/v2/instances/{instanceId}/{revision}/probe",
+    "/Api/V3/Instances/{InstanceId}/{Revision}/Probe",
     "post",
-    "probeInstance",
+    "ProbeInstance",
     null,
     null,
-    "configuration:write"
+    "Configuration:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}/artifacts",
+    "/Api/V3/Sessions/{SessionId}/Artifacts",
     "get",
-    "listSessionMedia",
+    "ListSessionMedia",
     null,
     "MediaArtifactPage",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/artifacts",
+    "/Api/V3/Sessions/{SessionId}/Artifacts",
     "post",
-    "importSessionAttachment",
+    "ImportSessionAttachment",
     "binary",
     "ArtifactRef",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/artifacts/{artifactId}",
+    "/Api/V3/Artifacts/{ArtifactId}",
     "get",
-    "getArtifact",
+    "GetArtifact",
     null,
     null,
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/auth",
+    "/Api/V3/Auth",
     "get",
-    "currentIdentity",
+    "CurrentIdentity",
     null,
     "AuthIdentity",
     null
   ],
   [
-    "/api/v2/auth",
+    "/Api/V3/Auth",
     "post",
-    "browserLogin",
+    "BrowserLogin",
     null,
     "BrowserLogin",
     null
   ],
   [
-    "/api/v2/auth",
+    "/Api/V3/Auth",
     "delete",
-    "browserLogout",
+    "BrowserLogout",
     null,
     null,
     null
   ],
   [
-    "/api/v2/auth/password",
+    "/Api/V3/Auth/Password",
     "post",
-    "passwordLogin",
+    "PasswordLogin",
     "PasswordLogin",
     "BrowserLogin",
     null
   ],
   [
-    "/api/v2/tools",
+    "/Api/V3/Tools",
     "get",
-    "toolDefinitions",
+    "ToolDefinitions",
     null,
     null,
-    "configuration:read"
+    "Configuration:Read"
   ],
   [
-    "/api/v2/runs/{runId}/reconcile",
+    "/Api/V3/Runs/{RunId}/Reconcile",
     "post",
-    "reconcileRun",
+    "ReconcileRun",
     "ReconcileRequest",
     "RunView",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/runs/{runId}/resolution",
+    "/Api/V3/Runs/{RunId}/Resolution",
     "post",
-    "resolveRun",
+    "ResolveRun",
     "RunResolution",
     "RunView",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}/jobs",
+    "/Api/V3/Sessions/{SessionId}/Jobs",
     "get",
-    "listJobs",
+    "ListJobs",
     null,
     "JobList",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/jobs/{jobId}",
+    "/Api/V3/Sessions/{SessionId}/Jobs/{JobId}",
     "get",
-    "getJob",
+    "GetJob",
     null,
     "JobView",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/jobs/{jobId}/notice",
+    "/Api/V3/Sessions/{SessionId}/Jobs/{JobId}/Notice",
     "post",
-    "enqueueJobNotice",
+    "EnqueueJobNotice",
     null,
     "SessionInput",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}/jobs/{jobId}/output",
+    "/Api/V3/Sessions/{SessionId}/Jobs/{JobId}/Output",
     "get",
-    "jobOutput",
+    "JobOutput",
     null,
     "JobOutputPage",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/jobs/{jobId}/cancel",
+    "/Api/V3/Sessions/{SessionId}/Jobs/{JobId}/Cancel",
     "post",
-    "cancelJob",
+    "CancelJob",
     null,
     "JobView",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}/jobs/{jobId}/reconcile",
+    "/Api/V3/Sessions/{SessionId}/Jobs/{JobId}/Reconcile",
     "post",
-    "reconcileJob",
+    "ReconcileJob",
     "JobReconcileRequest",
     "JobView",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/drivers",
+    "/Api/V3/Drivers",
     "get",
-    "listDrivers",
+    "ListDrivers",
     null,
     "DriverCatalog",
-    "configuration:read"
+    "Configuration:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/capabilities",
+    "/Api/V3/Sessions/{SessionId}/Capabilities",
     "get",
-    "sessionCapabilities",
+    "SessionCapabilities",
     null,
     "SessionCapabilities",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/jobs/{jobId}/resume",
+    "/Api/V3/Sessions/{SessionId}/Jobs/{JobId}/Resume",
     "post",
-    "resumeWorkflow",
+    "ResumeWorkflow",
     null,
     "JobView",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/workflowNodes",
+    "/Api/V3/WorkflowNodes",
     "get",
-    "listWorkflowNodes",
+    "ListWorkflowNodes",
     null,
     "WorkflowNodeList",
-    "configuration:read"
+    "Configuration:Read"
   ],
   [
-    "/api/v2/workflows/check",
+    "/Api/V3/Workflows/Check",
     "post",
-    "checkWorkflow",
+    "CheckWorkflow",
     "WorkflowCheckRequest",
     "WorkflowCheckResult",
-    "configuration:read"
+    "Configuration:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/jobs/{jobId}/activities",
+    "/Api/V3/Sessions/{SessionId}/Jobs/{JobId}/Activities",
     "get",
-    "workflowActivities",
+    "WorkflowActivities",
     null,
     "WorkflowActivityPage",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/jobs/{jobId}/activities/{sequence}/reconcile",
+    "/Api/V3/Sessions/{SessionId}/Jobs/{JobId}/Activities/{Sequence}/Reconcile",
     "post",
-    "reconcileWorkflowActivity",
+    "ReconcileWorkflowActivity",
     "WorkflowReconcileRequest",
     "WorkflowActivity",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}/jobs/{jobId}/signals",
+    "/Api/V3/Sessions/{SessionId}/Jobs/{JobId}/Signals",
     "post",
-    "signalWorkflow",
+    "SignalWorkflow",
     "WorkflowSignalRequest",
     "WorkflowWait",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/triggers",
+    "/Api/V3/Triggers",
     "get",
-    "listTriggers",
+    "ListTriggers",
     null,
     "TriggerList",
-    "triggers:read"
+    "Triggers:Read"
   ],
   [
-    "/api/v2/triggers",
+    "/Api/V3/Triggers",
     "post",
-    "publishTrigger",
+    "PublishTrigger",
     "TriggerPublishRequest",
     "TriggerView",
-    "triggers:write"
+    "Triggers:Write"
   ],
   [
-    "/api/v2/triggers/preview",
+    "/Api/V3/Triggers/Preview",
     "post",
-    "previewTrigger",
+    "PreviewTrigger",
     "TriggerPreviewRequest",
     "TriggerPreview",
-    "triggers:read"
+    "Triggers:Read"
   ],
   [
-    "/api/v2/triggers/{triggerId}",
+    "/Api/V3/Triggers/{TriggerId}",
     "get",
-    "getTrigger",
+    "GetTrigger",
     null,
     "TriggerView",
-    "triggers:read"
+    "Triggers:Read"
   ],
   [
-    "/api/v2/triggers/{triggerId}/state",
+    "/Api/V3/Triggers/{TriggerId}/State",
     "post",
-    "setTriggerState",
+    "SetTriggerState",
     "TriggerStateRequest",
     "TriggerView",
-    "triggers:write"
+    "Triggers:Write"
   ],
   [
-    "/api/v2/triggers/{triggerId}/events",
+    "/Api/V3/Triggers/{TriggerId}/Events",
     "post",
-    "deliverTriggerEvent",
+    "DeliverTriggerEvent",
     "TriggerEventRequest",
     "TriggerFireView",
-    "triggers:write"
+    "Triggers:Write"
   ],
   [
-    "/api/v2/triggers/{triggerId}/history",
+    "/Api/V3/Triggers/{TriggerId}/History",
     "get",
-    "triggerHistory",
+    "TriggerHistory",
     null,
     "TriggerHistory",
-    "triggers:read"
+    "Triggers:Read"
   ],
   [
-    "/api/v2/triggers/{triggerId}/fires/{fireId}",
+    "/Api/V3/Triggers/{TriggerId}/Fires/{FireId}",
     "get",
-    "triggerFire",
+    "TriggerFire",
     null,
     "TriggerFireView",
-    "triggers:read"
+    "Triggers:Read"
   ],
   [
-    "/api/v2/triggers/{triggerId}/fires/{fireId}/decision",
+    "/Api/V3/Triggers/{TriggerId}/Fires/{FireId}/Decision",
     "post",
-    "decideTriggerFire",
+    "DecideTriggerFire",
     "TriggerFireDecision",
     "TriggerFireView",
-    "approvals:write"
+    "Approvals:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}/inputs",
+    "/Api/V3/Sessions/{SessionId}/Inputs",
     "get",
-    "listSessionInputs",
+    "ListSessionInputs",
     null,
     "SessionInputList",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/inputs",
+    "/Api/V3/Sessions/{SessionId}/Inputs",
     "post",
-    "enqueueSessionInput",
+    "EnqueueSessionInput",
     "SessionInputRequest",
     "SessionInput",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}/inputs/{inputId}",
+    "/Api/V3/Sessions/{SessionId}/Inputs/{InputId}",
     "get",
-    "getSessionInput",
+    "GetSessionInput",
     null,
     "SessionInput",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/inputs/{inputId}/withdraw",
+    "/Api/V3/Sessions/{SessionId}/Inputs/{InputId}/Withdraw",
     "post",
-    "withdrawSessionInput",
+    "WithdrawSessionInput",
     null,
     "SessionInput",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}/crons",
+    "/Api/V3/Sessions/{SessionId}/Crons",
     "get",
-    "listSessionCrons",
+    "ListSessionCrons",
     null,
     "SessionCronList",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/crons",
+    "/Api/V3/Sessions/{SessionId}/Crons",
     "post",
-    "createSessionCron",
+    "CreateSessionCron",
     "SessionCronRequest",
     "SessionCronView",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}/crons/{cronId}",
+    "/Api/V3/Sessions/{SessionId}/Crons/{CronId}",
     "get",
-    "getSessionCron",
+    "GetSessionCron",
     null,
     "SessionCronView",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/crons/{cronId}",
+    "/Api/V3/Sessions/{SessionId}/Crons/{CronId}",
     "delete",
-    "deleteSessionCron",
+    "DeleteSessionCron",
     null,
     "SessionCronView",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}/crons/{cronId}/decision",
+    "/Api/V3/Sessions/{SessionId}/Crons/{CronId}/Decision",
     "post",
-    "decideSessionCron",
+    "DecideSessionCron",
     "SessionCronDecision",
     "SessionCronView",
-    "approvals:write"
+    "Approvals:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}/crons/{cronId}/fires",
+    "/Api/V3/Sessions/{SessionId}/Crons/{CronId}/Fires",
     "get",
-    "sessionCronHistory",
+    "SessionCronHistory",
     null,
     "SessionCronFirePage",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/agents",
+    "/Api/V3/Sessions/{SessionId}/Agents",
     "get",
-    "listAgents",
+    "ListAgents",
     null,
     "AgentList",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/agents",
+    "/Api/V3/Sessions/{SessionId}/Agents",
     "post",
-    "startAgent",
+    "StartAgent",
     "AgentStartRequest",
     "AgentAcceptance",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}/agents/accepted/{acceptanceKey}",
+    "/Api/V3/Sessions/{SessionId}/Agents/Accepted/{AcceptanceKey}",
     "get",
-    "acceptedAgent",
+    "AcceptedAgent",
     null,
     "AgentAcceptance",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/agents/{agentId}",
+    "/Api/V3/Sessions/{SessionId}/Agents/{AgentId}",
     "get",
-    "getAgent",
+    "GetAgent",
     null,
     "AgentView",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/agents/{agentId}/executions",
+    "/Api/V3/Sessions/{SessionId}/Agents/{AgentId}/Executions",
     "get",
-    "agentExecutions",
+    "AgentExecutions",
     null,
     "AgentExecutionPage",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/agents/{agentId}/executions",
+    "/Api/V3/Sessions/{SessionId}/Agents/{AgentId}/Executions",
     "post",
-    "continueAgent",
+    "ContinueAgent",
     "AgentContinueRequest",
     "AgentAcceptance",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}/agents/{agentId}/inbox",
+    "/Api/V3/Sessions/{SessionId}/Agents/{AgentId}/Inbox",
     "get",
-    "agentInbox",
+    "AgentInbox",
     null,
     "AgentInboxPage",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/agents/{agentId}/inbox",
+    "/Api/V3/Sessions/{SessionId}/Agents/{AgentId}/Inbox",
     "post",
-    "sendAgentMessage",
+    "SendAgentMessage",
     "AgentMessageRequest",
     "AgentInboxMessage",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}/agents/{agentId}/inbox/accepted/{acceptanceKey}",
+    "/Api/V3/Sessions/{SessionId}/Agents/{AgentId}/Inbox/Accepted/{AcceptanceKey}",
     "get",
-    "acceptedAgentMessage",
+    "AcceptedAgentMessage",
     null,
     "AgentInboxMessage",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/agents/{agentId}/stop",
+    "/Api/V3/Sessions/{SessionId}/Agents/{AgentId}/Stop",
     "post",
-    "stopAgent",
+    "StopAgent",
     null,
     "AgentView",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}/agents/{agentId}/executions/{executionId}",
+    "/Api/V3/Sessions/{SessionId}/Agents/{AgentId}/Executions/{ExecutionId}",
     "get",
-    "getAgentExecution",
+    "GetAgentExecution",
     null,
     "AgentExecution",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/agents/{agentId}/executions/{executionId}/recover",
+    "/Api/V3/Sessions/{SessionId}/Agents/{AgentId}/Executions/{ExecutionId}/Recover",
     "post",
-    "recoverAgent",
+    "RecoverAgent",
     null,
     "AgentExecution",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}/agents/{agentId}/executions/{executionId}/activities",
+    "/Api/V3/Sessions/{SessionId}/Agents/{AgentId}/Executions/{ExecutionId}/Activities",
     "get",
-    "agentActivities",
+    "AgentActivities",
     null,
     "AgentActivityPage",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/agents/{agentId}/executions/{executionId}/transcript",
+    "/Api/V3/Sessions/{SessionId}/Agents/{AgentId}/Executions/{ExecutionId}/Transcript",
     "get",
-    "agentTranscript",
+    "AgentTranscript",
     null,
     "AgentTranscriptPage",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/agents/{agentId}/executions/{executionId}/reconcile",
+    "/Api/V3/Sessions/{SessionId}/Agents/{AgentId}/Executions/{ExecutionId}/Reconcile",
     "post",
-    "reconcileAgent",
+    "ReconcileAgent",
     "AgentReconcileRequest",
     "AgentExecution",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}/agents/{agentId}/executions/{executionId}/approvals/{approvalId}",
+    "/Api/V3/Sessions/{SessionId}/Agents/{AgentId}/Executions/{ExecutionId}/Approvals/{ApprovalId}",
     "get",
-    "getAgentApproval",
+    "GetAgentApproval",
     null,
     "AgentApprovalView",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/agents/{agentId}/executions/{executionId}/approvals/{approvalId}",
+    "/Api/V3/Sessions/{SessionId}/Agents/{AgentId}/Executions/{ExecutionId}/Approvals/{ApprovalId}",
     "post",
-    "decideAgentApproval",
+    "DecideAgentApproval",
     "ApprovalDecision",
     "AgentApprovalView",
-    "approvals:write"
+    "Approvals:Write"
   ],
   [
-    "/api/v2/mcp",
+    "/Api/V3/Mcp",
     "get",
-    "listMcpConnections",
+    "ListMcpConnections",
     null,
     "McpConnectionList",
-    "configuration:read"
+    "Configuration:Read"
   ],
   [
-    "/api/v2/mcp/{serverId}/probe",
+    "/Api/V3/Mcp/{ServerId}/Probe",
     "post",
-    "probeMcpConnection",
+    "ProbeMcpConnection",
     null,
     "McpDiscovery",
-    "configuration:write"
+    "Configuration:Write"
   ],
   [
-    "/api/v2/hooks",
+    "/Api/V3/Hooks",
     "get",
-    "listHooks",
+    "ListHooks",
     null,
     "HookList",
-    "configuration:read"
+    "Configuration:Read"
   ],
   [
-    "/api/v2/memory/sources/list",
+    "/Api/V3/Memory/Sources/List",
     "post",
-    "memorySources",
+    "MemorySources",
     "MemorySourceListOperation",
     "MemorySourceList",
-    "memory:read"
+    "Memory:Read"
   ],
   [
-    "/api/v2/memory/sources/import",
+    "/Api/V3/Memory/Sources/Import",
     "post",
-    "importMemorySource",
+    "ImportMemorySource",
     "MemoryImportOperation",
     "MemorySourceVersion",
-    "memory:write"
+    "Memory:Write"
   ],
   [
-    "/api/v2/memory/sources/read",
+    "/Api/V3/Memory/Sources/Read",
     "post",
-    "readMemorySource",
+    "ReadMemorySource",
     "MemorySourceReadOperation",
     "MemorySourceReadResult",
-    "memory:read"
+    "Memory:Read"
   ],
   [
-    "/api/v2/memory/sources/delete",
+    "/Api/V3/Memory/Sources/Delete",
     "post",
-    "deleteMemorySource",
+    "DeleteMemorySource",
     "MemoryDeleteOperation",
     "MemorySourceVersion",
-    "memory:write"
+    "Memory:Write"
   ],
   [
-    "/api/v2/memory/backfill",
+    "/Api/V3/Memory/Backfill",
     "post",
-    "backfillMemory",
+    "BackfillMemory",
     "MemoryBackfillOperation",
     "MemoryBackfillReceipt",
-    "memory:write"
+    "Memory:Write"
   ],
   [
-    "/api/v2/memory/captures/list",
+    "/Api/V3/Memory/Captures/List",
     "post",
-    "memoryCaptures",
+    "MemoryCaptures",
     "MemoryArchiveAccess",
     "MemoryCaptureList",
-    "memory:read"
+    "Memory:Read"
   ],
   [
-    "/api/v2/memory/captures/retry",
+    "/Api/V3/Memory/Captures/Retry",
     "post",
-    "retryMemoryCapture",
+    "RetryMemoryCapture",
     "MemoryLeaseOperation",
     "MemoryCaptureView",
-    "memory:write"
+    "Memory:Write"
   ],
   [
-    "/api/v2/memory/captures/cancel",
+    "/Api/V3/Memory/Captures/Cancel",
     "post",
-    "cancelMemoryCapture",
+    "CancelMemoryCapture",
     "MemoryLeaseOperation",
     "MemoryCaptureView",
-    "memory:write"
+    "Memory:Write"
   ],
   [
-    "/api/v2/memory/indexes/list",
+    "/Api/V3/Memory/Indexes/List",
     "post",
-    "memoryIndexes",
+    "MemoryIndexes",
     "MemoryArchiveAccess",
     "MemoryGenerationList",
-    "memory:read"
+    "Memory:Read"
   ],
   [
-    "/api/v2/memory/indexes/rebuild",
+    "/Api/V3/Memory/Indexes/Rebuild",
     "post",
-    "rebuildMemoryIndex",
+    "RebuildMemoryIndex",
     "MemoryRebuildOperation",
     "MemoryGenerationView",
-    "memory:write"
+    "Memory:Write"
   ],
   [
-    "/api/v2/memory/indexes/inspect",
+    "/Api/V3/Memory/Indexes/Inspect",
     "post",
-    "inspectMemoryIndex",
+    "InspectMemoryIndex",
     "MemoryArchiveAccess",
     "MemoryGenerationList",
-    "memory:read"
+    "Memory:Read"
   ],
   [
-    "/api/v2/memory/indexes/cleanup",
+    "/Api/V3/Memory/Indexes/Cleanup",
     "post",
-    "cleanupMemoryIndexes",
+    "CleanupMemoryIndexes",
     "MemoryArchiveAccess",
     "MemoryCleanupResult",
-    "memory:write"
+    "Memory:Write"
   ],
   [
-    "/api/v2/memory/queries/recall",
+    "/Api/V3/Memory/Queries/Recall",
     "post",
-    "recallMemory",
+    "RecallMemory",
     "MemoryRecallOperation",
     "MemoryQueryView",
-    "memory:read"
+    "Memory:Read"
   ],
   [
-    "/api/v2/memory/queries/status",
+    "/Api/V3/Memory/Queries/Status",
     "post",
-    "memoryQuery",
+    "MemoryQuery",
     "MemoryQueryStatusOperation",
     "MemoryQueryView",
-    "memory:read"
+    "Memory:Read"
   ],
   [
-    "/api/v2/memory/queries/page",
+    "/Api/V3/Memory/Queries/Page",
     "post",
-    "memoryQueryPage",
+    "MemoryQueryPage",
     "MemoryPageOperation",
     "MemoryQueryPage",
-    "memory:read"
+    "Memory:Read"
   ],
   [
-    "/api/v2/memory/queries/retry",
+    "/Api/V3/Memory/Queries/Retry",
     "post",
-    "retryMemoryQuery",
+    "RetryMemoryQuery",
     "MemoryLeaseOperation",
     "MemoryQueryView",
-    "memory:write"
+    "Memory:Write"
   ],
   [
-    "/api/v2/memory/queries/cancel",
+    "/Api/V3/Memory/Queries/Cancel",
     "post",
-    "cancelMemoryQuery",
+    "CancelMemoryQuery",
     "MemoryLeaseOperation",
     "MemoryQueryView",
-    "memory:write"
+    "Memory:Write"
   ],
   [
-    "/api/v2/memory/citations/read",
+    "/Api/V3/Memory/Citations/Read",
     "post",
-    "readMemoryCitation",
+    "ReadMemoryCitation",
     "MemoryReadOperation",
     "MemoryCitationResult",
-    "memory:read"
+    "Memory:Read"
   ],
   [
-    "/api/v2/memory/indexes/retry",
+    "/Api/V3/Memory/Indexes/Retry",
     "post",
-    "retryMemoryIndex",
+    "RetryMemoryIndex",
     "MemoryLeaseOperation",
     "MemoryGenerationView",
-    "memory:write"
+    "Memory:Write"
   ],
   [
-    "/api/v2/memory/indexes/cancel",
+    "/Api/V3/Memory/Indexes/Cancel",
     "post",
-    "cancelMemoryIndex",
+    "CancelMemoryIndex",
     "MemoryLeaseOperation",
     "MemoryGenerationView",
-    "memory:write"
+    "Memory:Write"
   ],
   [
-    "/api/v2/memory/federation/identity",
+    "/Api/V3/Memory/Federation/Identity",
     "post",
-    "memoryFederationIdentity",
+    "MemoryFederationIdentity",
     "MemoryArchiveAccess",
     "MemoryFederationIdentity",
-    "memory:read"
+    "Memory:Read"
   ],
   [
-    "/api/v2/memory/federation/grants/create",
+    "/Api/V3/Memory/Federation/Grants/Create",
     "post",
-    "memoryFederationGrantsCreate",
+    "MemoryFederationGrantsCreate",
     "MemoryGrantCreateOperation",
     "MemoryFederationGrantView",
-    "memory:write"
+    "Memory:Write"
   ],
   [
-    "/api/v2/memory/federation/grants/list",
+    "/Api/V3/Memory/Federation/Grants/List",
     "post",
-    "memoryFederationGrantsList",
+    "MemoryFederationGrantsList",
     "MemoryArchiveAccess",
     "MemoryFederationGrantList",
-    "memory:read"
+    "Memory:Read"
   ],
   [
-    "/api/v2/memory/federation/grants/status",
+    "/Api/V3/Memory/Federation/Grants/Status",
     "post",
-    "memoryFederationGrantsStatus",
+    "MemoryFederationGrantsStatus",
     "MemoryGrantOperation",
     "MemoryFederationGrantView",
-    "memory:read"
+    "Memory:Read"
   ],
   [
-    "/api/v2/memory/federation/grants/revoke",
+    "/Api/V3/Memory/Federation/Grants/Revoke",
     "post",
-    "memoryFederationGrantsRevoke",
+    "MemoryFederationGrantsRevoke",
     "MemoryGrantControlOperation",
     "MemoryFederationGrantView",
-    "memory:write"
+    "Memory:Write"
   ],
   [
-    "/api/v2/memory/federation/export",
+    "/Api/V3/Memory/Federation/Export",
     "post",
-    "memoryFederationExport",
+    "MemoryFederationExport",
     "MemoryExportOperation",
     "MemorySignedTransfer",
-    "memory:write"
+    "Memory:Write"
   ],
   [
-    "/api/v2/memory/federation/receive",
+    "/Api/V3/Memory/Federation/Receive",
     "post",
-    "memoryFederationReceive",
+    "MemoryFederationReceive",
     "MemoryReceiveOperation",
     "MemoryTransferReceipt",
-    "memory:write"
+    "Memory:Write"
   ],
   [
-    "/api/v2/gateway/configurations/list",
+    "/Api/V3/Gateway/Configurations/List",
     "post",
-    "gatewayConfigurationsList",
+    "GatewayConfigurationsList",
     "GatewayConfigListRequest",
     "GatewayConfigPage",
-    "gateway:read"
+    "Gateway:Read"
   ],
   [
-    "/api/v2/gateway/configurations/read",
+    "/Api/V3/Gateway/Configurations/Read",
     "post",
-    "gatewayConfigurationsRead",
+    "GatewayConfigurationsRead",
     "GatewayConfigRead",
     "GatewayConfiguration",
-    "gateway:read"
+    "Gateway:Read"
   ],
   [
-    "/api/v2/gateway/configurations/publish",
+    "/Api/V3/Gateway/Configurations/Publish",
     "post",
-    "gatewayConfigurationsPublish",
+    "GatewayConfigurationsPublish",
     "GatewayPublishRequest",
     "GatewayConfiguration",
-    "configuration:write"
+    "Configuration:Write"
   ],
   [
-    "/api/v2/gateway/catalog/list",
+    "/Api/V3/Gateway/Catalog/List",
     "post",
-    "gatewayCatalogList",
+    "GatewayCatalogList",
     "GatewayCatalogQuery",
     "GatewayCatalogPage",
-    "gateway:read"
+    "Gateway:Read"
   ],
   [
-    "/api/v2/gateway/catalog/read",
+    "/Api/V3/Gateway/Catalog/Read",
     "post",
-    "gatewayCatalogRead",
+    "GatewayCatalogRead",
     "GatewayCatalogRead",
     "GatewayCatalogItem",
-    "gateway:read"
+    "Gateway:Read"
   ],
   [
-    "/api/v2/gateway/catalog/publish",
+    "/Api/V3/Gateway/Catalog/Publish",
     "post",
-    "gatewayCatalogPublish",
+    "GatewayCatalogPublish",
     "GatewayCatalogPublish",
     "GatewayCatalogItem",
-    "configuration:write"
+    "Configuration:Write"
   ],
   [
-    "/api/v2/gateway/rosters/list",
+    "/Api/V3/Gateway/Rosters/List",
     "post",
-    "gatewayRostersList",
+    "GatewayRostersList",
     "GatewayRosterQuery",
     "GatewayCatalogPage",
-    "gateway:read"
+    "Gateway:Read"
   ],
   [
-    "/api/v2/gateway/instances/status",
+    "/Api/V3/Gateway/Instances/Status",
     "post",
-    "gatewayInstancesStatus",
+    "GatewayInstancesStatus",
     "GatewayInstanceRequest",
     "GatewayInstanceStatus",
-    "gateway:read"
+    "Gateway:Read"
   ],
   [
-    "/api/v2/gateway/instances/probe",
+    "/Api/V3/Gateway/Instances/Probe",
     "post",
-    "gatewayInstancesProbe",
+    "GatewayInstancesProbe",
     "GatewayInstanceRequest",
     "GatewayProbeResult",
-    "configuration:write"
+    "Configuration:Write"
   ],
   [
-    "/api/v2/gateway/credentials/status",
+    "/Api/V3/Gateway/Credentials/Status",
     "post",
-    "gatewayCredentialsStatus",
+    "GatewayCredentialsStatus",
     "GatewayCredentialQuery",
     "GatewayCredentialStatus",
-    "gateway:read"
+    "Gateway:Read"
   ],
   [
-    "/api/v2/gateway/health/read",
+    "/Api/V3/Gateway/Health/Read",
     "post",
-    "gatewayHealthRead",
+    "GatewayHealthRead",
     "GatewayInstanceRequest",
     "GatewayHealthView",
-    "gateway:read"
+    "Gateway:Read"
   ],
   [
-    "/api/v2/gateway/usage/query",
+    "/Api/V3/Gateway/Usage/Query",
     "post",
-    "gatewayUsageQuery",
+    "GatewayUsageQuery",
     "GatewayUsageQuery",
     "GatewayUsagePage",
-    "gateway:read"
+    "Gateway:Read"
   ],
   [
-    "/api/v2/gateway/credentials/write",
+    "/Api/V3/Gateway/Credentials/Write",
     "post",
-    "gatewayCredentialsWrite",
+    "GatewayCredentialsWrite",
     "GatewayCredentialWrite",
     "GatewayCredentialReceipt",
-    "providerCredentials:write"
+    "ProviderCredentials:Write"
   ],
   [
-    "/api/v2/research/capabilities",
+    "/Api/V3/Research/Capabilities",
     "get",
-    "researchCapabilities",
+    "ResearchCapabilities",
     null,
     "ResearchCapabilities",
-    "configuration:read"
+    "Configuration:Read"
   ],
   [
-    "/api/v2/research/collect",
+    "/Api/V3/Research/Collect",
     "post",
-    "collectResearchPage",
+    "CollectResearchPage",
     "ResearchCollectRequest",
     "ResearchCollectReceipt",
-    "research:write"
+    "Research:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}/modelSelections",
+    "/Api/V3/Sessions/{SessionId}/ModelSelections",
     "get",
-    "modelSelections",
+    "ModelSelections",
     null,
     "ModelSelectionPage",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/modelSelections/{attemptId}",
+    "/Api/V3/Sessions/{SessionId}/ModelSelections/{AttemptId}",
     "get",
-    "modelSelection",
+    "ModelSelection",
     null,
     "ModelSelectionDetail",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/modelSelections/{attemptId}/choose",
+    "/Api/V3/Sessions/{SessionId}/ModelSelections/{AttemptId}/Choose",
     "post",
-    "chooseModelCandidate",
+    "ChooseModelCandidate",
     "ModelCandidateDecision",
     "ModelSelectionSummary",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}/runs/{runId}/recoverCandidates",
+    "/Api/V3/Sessions/{SessionId}/Runs/{RunId}/RecoverCandidates",
     "post",
-    "recoverRunCandidates",
+    "RecoverRunCandidates",
     "RunCandidateRecoveryRequest",
     "RunView",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/models",
+    "/Api/V3/Models",
     "get",
-    "listModels",
+    "ListModels",
     null,
     "ModelList",
-    "models:read"
+    "Models:Read"
   ],
   [
-    "/api/v2/models/{model}",
+    "/Api/V3/Models/{Model}",
     "get",
-    "getModel",
+    "GetModel",
     null,
     "ModelContract",
-    "models:read"
+    "Models:Read"
   ],
   [
-    "/api/v2/models/{model}/calls",
+    "/Api/V3/Models/{Model}/Calls",
     "post",
-    "createModelCall",
+    "CreateModelCall",
     "ModelCallRequest",
     "ModelCall",
-    "calls:write"
+    "Calls:Write"
   ],
   [
-    "/api/v2/models/{model}/calls/preview",
+    "/Api/V3/Models/{Model}/Calls/Preview",
     "post",
-    "previewModelCall",
+    "PreviewModelCall",
     "ModelCallRequest",
     "ModelCallPreview",
-    "models:read"
+    "Models:Read"
   ],
   [
-    "/api/v2/calls",
+    "/Api/V3/Calls",
     "get",
-    "listModelCalls",
+    "ListModelCalls",
     null,
     "ModelCallPage",
-    "calls:read"
+    "Calls:Read"
   ],
   [
-    "/api/v2/calls/{callId}",
+    "/Api/V3/Calls/{CallId}",
     "get",
-    "getModelCall",
+    "GetModelCall",
     null,
     "ModelCall",
-    "calls:read"
+    "Calls:Read"
   ],
   [
-    "/api/v2/calls/{callId}/events",
+    "/Api/V3/Calls/{CallId}/Events",
     "get",
-    "modelCallEvents",
+    "ModelCallEvents",
     null,
     "SSE",
-    "calls:read"
+    "Calls:Read"
   ],
   [
-    "/api/v2/calls/{callId}/cancel",
+    "/Api/V3/Calls/{CallId}/Cancel",
     "post",
-    "cancelModelCall",
+    "CancelModelCall",
     null,
     "ModelCall",
-    "calls:write"
+    "Calls:Write"
   ],
   [
-    "/api/v2/recipes",
+    "/Api/V3/Recipes",
     "get",
-    "listRecipes",
+    "ListRecipes",
     null,
     "RecipeList",
-    "recipes:read"
+    "Recipes:Read"
   ],
   [
-    "/api/v2/recipes/{recipe}",
+    "/Api/V3/Recipes/{Recipe}",
     "get",
-    "getRecipe",
+    "GetRecipe",
     null,
     "RecipeContract",
-    "recipes:read"
+    "Recipes:Read"
   ],
   [
-    "/api/v2/recipes/{recipe}/runs",
+    "/Api/V3/Recipes/{Recipe}/Runs",
     "post",
-    "createRecipeRun",
+    "CreateRecipeRun",
     "RecipeRunRequest",
     "RecipeRunView",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/principals",
+    "/Api/V3/Principals",
     "get",
-    "listPrincipals",
+    "ListPrincipals",
     null,
     "PrincipalList",
-    "principals:read"
+    "Principals:Read"
   ],
   [
-    "/api/v2/principals",
+    "/Api/V3/Principals",
     "post",
-    "createPrincipal",
+    "CreatePrincipal",
     "PrincipalCreate",
     "PrincipalView",
-    "principals:write"
+    "Principals:Write"
   ],
   [
-    "/api/v2/principals/{principalId}",
+    "/Api/V3/Principals/{PrincipalId}",
     "get",
-    "getPrincipal",
+    "GetPrincipal",
     null,
     "PrincipalView",
-    "principals:read"
+    "Principals:Read"
   ],
   [
-    "/api/v2/principals/{principalId}/access",
+    "/Api/V3/Principals/{PrincipalId}/Access",
     "post",
-    "setPrincipalAccess",
+    "SetPrincipalAccess",
     "PrincipalAccess",
     "PrincipalView",
-    "principals:write"
+    "Principals:Write"
   ],
   [
-    "/api/v2/principals/{principalId}/disable",
+    "/Api/V3/Principals/{PrincipalId}/Disable",
     "post",
-    "disablePrincipal",
+    "DisablePrincipal",
     null,
     "PrincipalView",
-    "principals:write"
+    "Principals:Write"
   ],
   [
-    "/api/v2/principals/{principalId}/enable",
+    "/Api/V3/Principals/{PrincipalId}/Enable",
     "post",
-    "enablePrincipal",
+    "EnablePrincipal",
     null,
     "PrincipalView",
-    "principals:write"
+    "Principals:Write"
   ],
   [
-    "/api/v2/principals/{principalId}/keys",
+    "/Api/V3/Principals/{PrincipalId}/Keys",
     "get",
-    "listKeys",
+    "ListKeys",
     null,
     "KeyList",
-    "principals:read"
+    "Principals:Read"
   ],
   [
-    "/api/v2/principals/{principalId}/keys",
+    "/Api/V3/Principals/{PrincipalId}/Keys",
     "post",
-    "createKey",
+    "CreateKey",
     "KeyCreate",
     "KeyIssued",
-    "principals:write"
+    "Principals:Write"
   ],
   [
-    "/api/v2/principals/{principalId}/keys/{keyId}",
+    "/Api/V3/Principals/{PrincipalId}/Keys/{KeyId}",
     "get",
-    "getKey",
+    "GetKey",
     null,
     "KeyView",
-    "principals:read"
+    "Principals:Read"
   ],
   [
-    "/api/v2/principals/{principalId}/keys/{keyId}/revoke",
+    "/Api/V3/Principals/{PrincipalId}/Keys/{KeyId}/Revoke",
     "post",
-    "revokeKey",
+    "RevokeKey",
     null,
     "KeyView",
-    "principals:write"
+    "Principals:Write"
   ],
   [
-    "/api/v2/attention",
+    "/Api/V3/Attention",
     "get",
-    "listAttention",
+    "ListAttention",
     null,
     "AttentionList",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/attention/events",
+    "/Api/V3/Attention/Events",
     "get",
-    "attentionEvents",
+    "AttentionEvents",
     null,
     "SSE",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/markSeen",
+    "/Api/V3/Sessions/{SessionId}/MarkSeen",
     "post",
-    "markSessionSeen",
+    "MarkSessionSeen",
     "MarkSeenRequest",
     "SessionSeen",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/jobs/{jobId}/observation",
+    "/Api/V3/Sessions/{SessionId}/Jobs/{JobId}/Observation",
     "get",
-    "observeJob",
+    "ObserveJob",
     null,
     "JobObservation",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/jobs/{jobId}/interactions",
+    "/Api/V3/Sessions/{SessionId}/Jobs/{JobId}/Interactions",
     "post",
-    "interactJob",
+    "InteractJob",
     "JobInteractionRequest",
     "JobInteractionReceipt",
-    "jobs:interact"
+    "Jobs:Interact"
   ],
   [
-    "/api/v2/stage",
+    "/Api/V3/Stage",
     "get",
-    "stageSettings",
+    "StageSettings",
     null,
     "StageSettings",
-    "configuration:read"
+    "Configuration:Read"
   ],
   [
-    "/api/v2/stage",
+    "/Api/V3/Stage",
     "post",
-    "publishStageSettings",
+    "PublishStageSettings",
     "StageSettingsUpdate",
     "StageSettings",
-    "configuration:write"
+    "Configuration:Write"
   ],
   [
-    "/api/v2/compaction",
+    "/Api/V3/Compaction",
     "get",
-    "compactionSettings",
+    "CompactionSettings",
     null,
     "CompactionSettings",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/compaction",
+    "/Api/V3/Compaction",
     "post",
-    "publishCompactionSettings",
+    "PublishCompactionSettings",
     "CompactionSettingsUpdate",
     "CompactionSettings",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}/settings",
+    "/Api/V3/Sessions/{SessionId}/Settings",
     "get",
-    "sessionSettings",
+    "SessionSettings",
     null,
     "SessionSettingsView",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/sessions/{sessionId}/settings",
+    "/Api/V3/Sessions/{SessionId}/Settings",
     "post",
-    "publishSessionSettings",
+    "PublishSessionSettings",
     "SessionSettingsUpdate",
     "SessionSettingsView",
-    "sessions:write"
+    "Sessions:Write"
   ],
   [
-    "/api/v2/sessions/{sessionId}/approvalMode",
+    "/Api/V3/Sessions/{SessionId}/ApprovalMode",
     "post",
-    "setApprovalMode",
+    "SetApprovalMode",
     "ApprovalModeUpdate",
     "SessionApprovalMode",
-    "approvals:auto"
+    "Approvals:Auto"
   ],
   [
-    "/api/v2/permissionRules",
+    "/Api/V3/PermissionRules",
     "get",
-    "listPermissionRules",
+    "ListPermissionRules",
     null,
     "PermissionRuleList",
-    "sessions:read"
+    "Sessions:Read"
   ],
   [
-    "/api/v2/permissionRules",
+    "/Api/V3/PermissionRules",
     "post",
-    "createPermissionRule",
+    "CreatePermissionRule",
     "PermissionRuleCreate",
     "PermissionRuleView",
-    "approvals:auto"
+    "Approvals:Auto"
   ],
   [
-    "/api/v2/permissionRules/{ruleId}",
+    "/Api/V3/PermissionRules/{RuleId}",
     "delete",
-    "deletePermissionRule",
+    "DeletePermissionRule",
     null,
     null,
-    "approvals:write"
+    "Approvals:Write"
   ],
   [
-    "/api/v2/executions/prepare",
+    "/Api/V3/Executions/Prepare",
     "post",
-    "prepareExecution",
+    "PrepareExecution",
     "ExecutionDraft",
     "ExecutionPreparation",
-    "executions:run"
+    "Executions:Run"
   ],
   [
-    "/api/v2/executions",
+    "/Api/V3/Executions",
     "post",
-    "acceptExecution",
+    "AcceptExecution",
     "ExecutionTicket",
     "ExecutionView",
-    "executions:run"
+    "Executions:Run"
   ],
   [
-    "/api/v2/executions/{executionId}",
+    "/Api/V3/Executions/{ExecutionId}",
     "get",
-    "getExecution",
+    "GetExecution",
     null,
     "ExecutionView",
-    "executions:run"
+    "Executions:Run"
   ],
   [
-    "/api/v2/executions/{executionId}/renew",
+    "/Api/V3/Executions/{ExecutionId}/Renew",
     "post",
-    "renewExecution",
+    "RenewExecution",
     null,
     "ExecutionView",
-    "executions:run"
+    "Executions:Run"
   ],
   [
-    "/api/v2/executions/{executionId}/cancel",
+    "/Api/V3/Executions/{ExecutionId}/Cancel",
     "post",
-    "cancelExecution",
+    "CancelExecution",
     null,
     "ExecutionView",
-    "executions:run"
+    "Executions:Run"
   ]
 ]
