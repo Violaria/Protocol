@@ -19,10 +19,6 @@ digest = hashlib.sha256(raw).hexdigest()
 defs = schema['$defs']
 
 
-# Revisions a configuration reference may leave out: 0 in Rust until resolved.
-UNRESOLVED = {('VersionRef', 'Revision'), ('PromptRef', 'Revision')}
-
-
 def pascal(s):
     return ''.join(p[:1].upper() + p[1:] for p in re.split(r'[^a-zA-Z0-9]+', s))
 
@@ -132,11 +128,6 @@ for name, v in defs.items():
             rust += [f'    {variant},']
         rust += ['}']
         ts += [f'export type {name} = ' + ' | '.join(json.dumps(x) for x in v['enum']) + ';']
-    elif name == 'ConfigRef':
-        # A configuration reference is a VersionRef whose revision is 0 until a
-        # Session snapshot resolves it; 0 is never written.
-        rust += ['pub type ConfigRef = VersionRef;']
-        ts += ['export interface ConfigRef {', '  Id: string;', '  Revision?: number;', '}']
     elif v['type'] == 'object':
         derives = 'Clone, PartialEq, serde::Serialize, serde::Deserialize'
         if name != 'GatewayCredentialWrite':
@@ -146,14 +137,12 @@ for name, v in defs.items():
         for field, spec in v['properties'].items():
             rt, tt = types(spec)
             optional = field not in v['required']
-            if (name, field) in UNRESOLVED:
-                rust += ['    #[serde(default, skip_serializing_if = "crate::Unresolved")]']
-            elif optional:
+            if optional:
                 rt = f'Option<{rt}>'
                 rust += ['    #[serde(default, skip_serializing_if = "Option::is_none")]']
             assert re.fullmatch('[A-Z][A-Za-z0-9]*', field), field
             rust += [f'    pub {field}: {rt},']
-            ts += [f'  {field}{"?" if optional or (name, field) in UNRESOLVED and name != "VersionRef" else ""}: {tt};']
+            ts += [f'  {field}{"?" if optional else ""}: {tt};']
         rust += ['}']
         ts += ['}']
         if name == 'GatewayCredentialWrite':
@@ -260,7 +249,9 @@ assert headers[0] == {'Name': 'Protocol', 'Header': protocol['Header']}
 for row in headers[1:]:
     name = row['Name'][:1].upper() + row['Name'][1:]
     rust.append(f'pub const Header{name}: &str = "{row["Header"]}";')
-ts.append('export const ProtocolHeaders = ' + json.dumps({row['Name']: row['Header'] for row in headers}) + ' as const;')
+ts.append(
+    'export const ProtocolHeaders = ' + json.dumps({row['Name']: row['Header'] for row in headers}) + ' as const;'
+)
 js.append('export const ProtocolHeaders = ' + json.dumps({row['Name']: row['Header'] for row in headers}) + ';')
 limits = registry('limits')
 # An observer outlasts several keep-alives before it declares the stream lost.
