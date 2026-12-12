@@ -72,6 +72,14 @@
     "Sessions:Write"
   ],
   [
+    "/Api/V3/Devices/{DeviceId}/Programs",
+    "put",
+    "SetDevicePrograms",
+    "DevicePrograms",
+    "DeviceView",
+    "Sessions:Write"
+  ],
+  [
     "/Api/V3/Devices/{DeviceId}/Folders",
     "post",
     "OpenFolder",
@@ -1502,45 +1510,5 @@
     null,
     null,
     "Approvals:Write"
-  ],
-  [
-    "/Api/V3/Executions/Prepare",
-    "post",
-    "PrepareExecution",
-    "ExecutionDraft",
-    "ExecutionPreparation",
-    "Executions:Run"
-  ],
-  [
-    "/Api/V3/Executions",
-    "post",
-    "AcceptExecution",
-    "ExecutionTicket",
-    "ExecutionView",
-    "Executions:Run"
-  ],
-  [
-    "/Api/V3/Executions/{ExecutionId}",
-    "get",
-    "GetExecution",
-    null,
-    "ExecutionView",
-    "Executions:Run"
-  ],
-  [
-    "/Api/V3/Executions/{ExecutionId}/Renew",
-    "post",
-    "RenewExecution",
-    null,
-    "ExecutionView",
-    "Executions:Run"
-  ],
-  [
-    "/Api/V3/Executions/{ExecutionId}/Cancel",
-    "post",
-    "CancelExecution",
-    null,
-    "ExecutionView",
-    "Executions:Run"
   ]
 ]

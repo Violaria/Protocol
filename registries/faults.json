@@ -364,6 +364,7 @@
       "Class": "Conflict",
       "Codes": [
         "Execution.Conflict",
+        "Execution.Changed",
         "Execution.Identity",
         "Execution.Unresolved",
         "Execution.Interrupted"
@@ -437,6 +438,7 @@
         "Device.CallEnded",
         "Device.NameTaken",
         "Device.Duplicate",
+        "Device.NoneAvailable",
         "Folder.InUse"
       ]
     },

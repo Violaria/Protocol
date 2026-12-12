@@ -60,9 +60,6 @@
     "Scope": "Jobs:Interact"
   },
   {
-    "Scope": "Executions:Run"
-  },
-  {
     "Scope": "Devices:Join"
   },
   {

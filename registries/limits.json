@@ -49,9 +49,5 @@
   "TerminalRenderBytes": 1048576,
   "TerminalPollMilliseconds": 250,
   "TerminalScrollbackLines": 0,
-  "ExecutionRequestBytes": 32768,
-  "ExecutionReceiptBytes": 1048576,
-  "ExecutionTickets": 4096,
-  "ExecutionLeaseSeconds": 30,
   "ExternalTerminalStatusBytes": 512
 }
