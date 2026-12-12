@@ -698,9 +698,9 @@
         }
       }
     },
-    "/Api/V3/Computers": {
+    "/Api/V3/Devices": {
       "get": {
-        "operationId": "ListComputers",
+        "operationId": "ListDevices",
         "security": [
           {
             "bearer": [
@@ -729,7 +729,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ComputerList"
+                  "$ref": "#/components/schemas/DeviceList"
                 }
               }
             }
@@ -935,7 +935,7 @@
         }
       },
       "post": {
-        "operationId": "ConnectComputer",
+        "operationId": "ConnectDevice",
         "security": [
           {
             "bearer": [
@@ -964,7 +964,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ComputerView"
+                  "$ref": "#/components/schemas/DeviceView"
                 }
               }
             }
@@ -1173,16 +1173,16 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ComputerConnect"
+                "$ref": "#/components/schemas/DeviceConnect"
               }
             }
           }
         }
       }
     },
-    "/Api/V3/Computers/{ComputerId}": {
-      "delete": {
-        "operationId": "DeleteComputer",
+    "/Api/V3/Devices/{DeviceId}": {
+      "patch": {
+        "operationId": "RenameDevice",
         "security": [
           {
             "bearer": [
@@ -1198,7 +1198,260 @@
         "parameters": [
           {
             "in": "path",
-            "name": "ComputerId",
+            "name": "DeviceId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Armillary-Protocol",
+            "required": true,
+            "schema": {
+              "const": "3.0"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fault class Invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fault class Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fault class Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fault class NotFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fault class Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fault class Limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fault class Internal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Fault class Unsupported",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Fault class Upstream",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Fault class Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Fault class Timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeviceRename"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "DeleteDevice",
+        "security": [
+          {
+            "bearer": [
+              "Sessions:Write"
+            ]
+          },
+          {
+            "sessionCookie": [
+              "Sessions:Write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "DeviceId",
             "required": true,
             "schema": {
               "type": "string"
@@ -1423,7 +1676,7 @@
         }
       }
     },
-    "/Api/V3/Computers/{ComputerId}/Folders": {
+    "/Api/V3/Devices/{DeviceId}/Folders": {
       "post": {
         "operationId": "OpenFolder",
         "security": [
@@ -1441,7 +1694,7 @@
         "parameters": [
           {
             "in": "path",
-            "name": "ComputerId",
+            "name": "DeviceId",
             "required": true,
             "schema": {
               "type": "string"
@@ -1678,9 +1931,9 @@
         }
       }
     },
-    "/Api/V3/Computers/{ComputerId}/Calls": {
-      "get": {
-        "operationId": "ComputerCalls",
+    "/Api/V3/Devices/{DeviceId}/Folders/{FolderId}": {
+      "delete": {
+        "operationId": "DeleteFolder",
         "security": [
           {
             "bearer": [
@@ -1696,7 +1949,258 @@
         "parameters": [
           {
             "in": "path",
-            "name": "ComputerId",
+            "name": "DeviceId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "FolderId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Armillary-Protocol",
+            "required": true,
+            "schema": {
+              "const": "3.0"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Fault class Invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fault class Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fault class Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fault class NotFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fault class Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fault class Limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fault class Internal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Fault class Unsupported",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Fault class Upstream",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Fault class Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Fault class Timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Api/V3/Devices/{DeviceId}/Calls": {
+      "get": {
+        "operationId": "DeviceCalls",
+        "security": [
+          {
+            "bearer": [
+              "Sessions:Write"
+            ]
+          },
+          {
+            "sessionCookie": [
+              "Sessions:Write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "DeviceId",
             "required": true,
             "schema": {
               "type": "string"
@@ -1923,9 +2427,9 @@
         }
       }
     },
-    "/Api/V3/Computers/{ComputerId}/Calls/{CallId}/Reply": {
+    "/Api/V3/Devices/{DeviceId}/Calls/{CallId}/Reply": {
       "post": {
-        "operationId": "ReplyComputerCall",
+        "operationId": "ReplyDeviceCall",
         "security": [
           {
             "bearer": [
@@ -1941,7 +2445,7 @@
         "parameters": [
           {
             "in": "path",
-            "name": "ComputerId",
+            "name": "DeviceId",
             "required": true,
             "schema": {
               "type": "string"
@@ -2177,7 +2681,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ComputerReply"
+                "$ref": "#/components/schemas/DeviceReply"
               }
             }
           }
@@ -52253,7 +52757,7 @@
           },
           "WhenOnline": {
             "type": "boolean",
-            "description": "Whether the input waits until the computer of the Session's folder is online."
+            "description": "Whether the input waits until the device of the Session's folder is online."
           }
         },
         "required": [
@@ -68843,7 +69347,7 @@
         ],
         "additionalProperties": false
       },
-      "ComputerPlatform": {
+      "DevicePlatform": {
         "type": "string",
         "enum": [
           "Linux",
@@ -68851,7 +69355,7 @@
           "Windows"
         ]
       },
-      "ComputerConnect": {
+      "DeviceConnect": {
         "type": "object",
         "properties": {
           "Id": {
@@ -68864,7 +69368,7 @@
             "maxLength": 128
           },
           "Platform": {
-            "$ref": "#/components/schemas/ComputerPlatform"
+            "$ref": "#/components/schemas/DevicePlatform"
           }
         },
         "required": [
@@ -68883,18 +69387,18 @@
             "minLength": 1,
             "maxLength": 128
           },
-          "ComputerId": {
+          "DeviceId": {
             "type": "string",
             "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
           },
-          "Computer": {
+          "Device": {
             "type": "string",
             "minLength": 1,
             "maxLength": 128,
-            "description": "The computer's name."
+            "description": "The device's name."
           },
           "Platform": {
-            "$ref": "#/components/schemas/ComputerPlatform"
+            "$ref": "#/components/schemas/DevicePlatform"
           },
           "Path": {
             "type": "string",
@@ -68904,13 +69408,13 @@
         },
         "required": [
           "Id",
-          "ComputerId",
-          "Computer",
+          "DeviceId",
+          "Device",
           "Platform",
           "Path"
         ],
         "additionalProperties": false,
-        "description": "A folder of a computer. Its ID is the workspace ID of its Sessions."
+        "description": "A folder of a device. Its ID is the workspace ID of its Sessions."
       },
       "FolderOpen": {
         "type": "object",
@@ -68919,7 +69423,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 4096,
-            "description": "The canonical path on the computer."
+            "description": "The canonical path on the device."
           }
         },
         "required": [
@@ -68927,7 +69431,7 @@
         ],
         "additionalProperties": false
       },
-      "ComputerView": {
+      "DeviceView": {
         "type": "object",
         "properties": {
           "Id": {
@@ -68940,7 +69444,7 @@
             "maxLength": 128
           },
           "Platform": {
-            "$ref": "#/components/schemas/ComputerPlatform"
+            "$ref": "#/components/schemas/DevicePlatform"
           },
           "Online": {
             "type": "boolean"
@@ -68953,7 +69457,7 @@
           "Folders": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/Folder"
+              "$ref": "#/components/schemas/DeviceFolder"
             },
             "maxItems": 1000
           }
@@ -68968,13 +69472,13 @@
         ],
         "additionalProperties": false
       },
-      "ComputerList": {
+      "DeviceList": {
         "type": "object",
         "properties": {
           "Items": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ComputerView"
+              "$ref": "#/components/schemas/DeviceView"
             }
           }
         },
@@ -68983,7 +69487,7 @@
         ],
         "additionalProperties": false
       },
-      "ComputerCallKind": {
+      "DeviceCallKind": {
         "type": "string",
         "enum": [
           "Prepare",
@@ -68992,7 +69496,7 @@
           "Describe"
         ]
       },
-      "ComputerCall": {
+      "DeviceCall": {
         "type": "object",
         "properties": {
           "Id": {
@@ -69001,7 +69505,7 @@
             "maxLength": 128
           },
           "Kind": {
-            "$ref": "#/components/schemas/ComputerCallKind"
+            "$ref": "#/components/schemas/DeviceCallKind"
           },
           "Path": {
             "type": "string",
@@ -69020,9 +69524,9 @@
           "Kind"
         ],
         "additionalProperties": false,
-        "description": "Work for a computer. A cancel names the ID of the call it ends and nothing else."
+        "description": "Work for a device. A cancel names the ID of the call it ends and nothing else."
       },
-      "ComputerReply": {
+      "DeviceReply": {
         "type": "object",
         "properties": {
           "Preview": {
@@ -69032,7 +69536,7 @@
             "$ref": "#/components/schemas/ToolResult"
           },
           "Fault": {
-            "$ref": "#/components/schemas/ComputerFault"
+            "$ref": "#/components/schemas/DeviceFault"
           },
           "Context": {
             "$ref": "#/components/schemas/FolderContext"
@@ -69062,7 +69566,7 @@
         "required": [],
         "additionalProperties": false
       },
-      "ComputerFault": {
+      "DeviceFault": {
         "type": "object",
         "properties": {
           "Code": {
@@ -69101,6 +69605,64 @@
           "Online"
         ],
         "additionalProperties": false
+      },
+      "DeviceRename": {
+        "type": "object",
+        "properties": {
+          "Name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "Name"
+        ],
+        "additionalProperties": false,
+        "description": "The new name of a device, unique among the devices of its principal."
+      },
+      "DeviceFolder": {
+        "type": "object",
+        "properties": {
+          "Id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "DeviceId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+          },
+          "Device": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "The device's name."
+          },
+          "Platform": {
+            "$ref": "#/components/schemas/DevicePlatform"
+          },
+          "Path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "Sessions": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "The number of Sessions in the folder."
+          }
+        },
+        "required": [
+          "Id",
+          "DeviceId",
+          "Device",
+          "Platform",
+          "Path",
+          "Sessions"
+        ],
+        "additionalProperties": false,
+        "description": "A folder of a device in the list of devices, with the number of its Sessions."
       }
     },
     "securitySchemes": {

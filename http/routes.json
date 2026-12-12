@@ -24,31 +24,39 @@
     "Sessions:Read"
   ],
   [
-    "/Api/V3/Computers",
+    "/Api/V3/Devices",
     "get",
-    "ListComputers",
+    "ListDevices",
     null,
-    "ComputerList",
+    "DeviceList",
     "Sessions:Read"
   ],
   [
-    "/Api/V3/Computers",
+    "/Api/V3/Devices",
     "post",
-    "ConnectComputer",
-    "ComputerConnect",
-    "ComputerView",
+    "ConnectDevice",
+    "DeviceConnect",
+    "DeviceView",
     "Sessions:Write"
   ],
   [
-    "/Api/V3/Computers/{ComputerId}",
+    "/Api/V3/Devices/{DeviceId}",
+    "patch",
+    "RenameDevice",
+    "DeviceRename",
+    "DeviceView",
+    "Sessions:Write"
+  ],
+  [
+    "/Api/V3/Devices/{DeviceId}",
     "delete",
-    "DeleteComputer",
+    "DeleteDevice",
     null,
     null,
     "Sessions:Write"
   ],
   [
-    "/Api/V3/Computers/{ComputerId}/Folders",
+    "/Api/V3/Devices/{DeviceId}/Folders",
     "post",
     "OpenFolder",
     "FolderOpen",
@@ -56,18 +64,26 @@
     "Sessions:Write"
   ],
   [
-    "/Api/V3/Computers/{ComputerId}/Calls",
+    "/Api/V3/Devices/{DeviceId}/Folders/{FolderId}",
+    "delete",
+    "DeleteFolder",
+    null,
+    null,
+    "Sessions:Write"
+  ],
+  [
+    "/Api/V3/Devices/{DeviceId}/Calls",
     "get",
-    "ComputerCalls",
+    "DeviceCalls",
     null,
     "SSE",
     "Sessions:Write"
   ],
   [
-    "/Api/V3/Computers/{ComputerId}/Calls/{CallId}/Reply",
+    "/Api/V3/Devices/{DeviceId}/Calls/{CallId}/Reply",
     "post",
-    "ReplyComputerCall",
-    "ComputerReply",
+    "ReplyDeviceCall",
+    "DeviceReply",
     null,
     "Sessions:Write"
   ],

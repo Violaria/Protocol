@@ -432,7 +432,9 @@
     {
       "Class": "Conflict",
       "Codes": [
-        "Computer.CallEnded"
+        "Device.CallEnded",
+        "Device.NameTaken",
+        "Folder.InUse"
       ]
     },
     {
