@@ -935,16 +935,16 @@
         }
       },
       "post": {
-        "operationId": "ConnectDevice",
+        "operationId": "JoinDevice",
         "security": [
           {
             "bearer": [
-              "Sessions:Write"
+              "Devices:Join"
             ]
           },
           {
             "sessionCookie": [
-              "Sessions:Write"
+              "Devices:Join"
             ]
           }
         ],
@@ -964,7 +964,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/DeviceView"
+                  "$ref": "#/components/schemas/DeviceJoined"
                 }
               }
             }
@@ -1173,7 +1173,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/DeviceConnect"
+                "$ref": "#/components/schemas/DeviceJoin"
               }
             }
           }
@@ -1676,9 +1676,264 @@
         }
       }
     },
-    "/Api/V3/Devices/{DeviceId}/Folders": {
+    "/Api/V3/Devices/{DeviceId}/Lease": {
       "post": {
-        "operationId": "OpenFolder",
+        "operationId": "RenewDeviceLease",
+        "security": [
+          {
+            "bearer": [
+              "Devices:Connect"
+            ]
+          },
+          {
+            "sessionCookie": [
+              "Devices:Connect"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "DeviceId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Armillary-Protocol",
+            "required": true,
+            "schema": {
+              "const": "3.0"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fault class Invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fault class Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fault class Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fault class NotFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fault class Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fault class Limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fault class Internal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Fault class Unsupported",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Fault class Upstream",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Fault class Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Fault class Timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeviceLease"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Api/V3/Devices/{DeviceId}/Revoke": {
+      "post": {
+        "operationId": "RevokeDevice",
         "security": [
           {
             "bearer": [
@@ -1688,6 +1943,251 @@
           {
             "sessionCookie": [
               "Sessions:Write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "DeviceId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Armillary-Protocol",
+            "required": true,
+            "schema": {
+              "const": "3.0"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fault class Invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fault class Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fault class Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fault class NotFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fault class Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fault class Limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fault class Internal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Fault class Unsupported",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Fault class Upstream",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Fault class Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Fault class Timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Api/V3/Devices/{DeviceId}/Folders": {
+      "post": {
+        "operationId": "OpenFolder",
+        "security": [
+          {
+            "bearer": [
+              "Devices:Connect"
+            ]
+          },
+          {
+            "sessionCookie": [
+              "Devices:Connect"
             ]
           }
         ],
@@ -2188,12 +2688,12 @@
         "security": [
           {
             "bearer": [
-              "Sessions:Write"
+              "Devices:Connect"
             ]
           },
           {
             "sessionCookie": [
-              "Sessions:Write"
+              "Devices:Connect"
             ]
           }
         ],
@@ -2433,12 +2933,12 @@
         "security": [
           {
             "bearer": [
-              "Sessions:Write"
+              "Devices:Connect"
             ]
           },
           {
             "sessionCookie": [
-              "Sessions:Write"
+              "Devices:Connect"
             ]
           }
         ],
@@ -65563,7 +66063,9 @@
           "Principals:Read",
           "Principals:Write",
           "Jobs:Interact",
-          "Executions:Run"
+          "Executions:Run",
+          "Devices:Join",
+          "Devices:Connect"
         ],
         "description": "An operation scope from the scopes registry."
       },
@@ -65670,7 +66172,7 @@
             "items": {
               "$ref": "#/components/schemas/Scope"
             },
-            "maxItems": 21,
+            "maxItems": 23,
             "uniqueItems": true
           },
           "Grants": {
@@ -65866,6 +66368,11 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 64
+          },
+          "DeviceId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+            "description": "The device this key is the credential of."
           }
         },
         "required": [
@@ -69355,29 +69862,72 @@
           "Windows"
         ]
       },
-      "DeviceConnect": {
+      "DeviceJoin": {
         "type": "object",
         "properties": {
-          "Id": {
-            "type": "string",
-            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
-          },
           "Name": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 128
+            "maxLength": 128,
+            "description": "The device's host name."
           },
+          "Platform": {
+            "$ref": "#/components/schemas/DevicePlatform"
+          },
+          "Rejoin": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+            "description": "The ID the device had on this Host; a device of the caller's principal keeps it."
+          }
+        },
+        "required": [
+          "Name",
+          "Platform"
+        ],
+        "additionalProperties": false,
+        "description": "A device asks to join the Host with its operator's key."
+      },
+      "DeviceJoined": {
+        "type": "object",
+        "properties": {
+          "Device": {
+            "$ref": "#/components/schemas/DeviceView"
+          },
+          "Credential": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 160,
+            "pattern": "^arm_sk_[A-Za-z0-9]{12,32}_[A-Za-z0-9_-]{43,}$",
+            "description": "The device credential, valid for this device only. The embedded Host's owner receives none."
+          }
+        },
+        "required": [
+          "Device"
+        ],
+        "additionalProperties": false,
+        "description": "The only response that carries the device credential."
+      },
+      "DeviceLease": {
+        "type": "object",
+        "properties": {
           "Platform": {
             "$ref": "#/components/schemas/DevicePlatform"
           }
         },
         "required": [
-          "Id",
-          "Name",
           "Platform"
         ],
         "additionalProperties": false,
-        "description": "The client makes the ID once per installation."
+        "description": "A device renews its lease: every 30 seconds while it is connected."
+      },
+      "DeviceMembership": {
+        "type": "string",
+        "enum": [
+          "Active",
+          "Expired",
+          "Revoked"
+        ],
+        "description": "Whether a device's credential is valid: its registration lease ran out, or its operator revoked it."
       },
       "Folder": {
         "type": "object",
@@ -69438,6 +69988,11 @@
             "type": "string",
             "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
           },
+          "Number": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The device's number among the devices of its principal; never given to another."
+          },
           "Name": {
             "type": "string",
             "minLength": 1,
@@ -69449,10 +70004,19 @@
           "Online": {
             "type": "boolean"
           },
+          "Membership": {
+            "$ref": "#/components/schemas/DeviceMembership"
+          },
           "SeenAt": {
             "type": "string",
             "minLength": 1,
             "maxLength": 128
+          },
+          "LeaseExpiresAt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "When the registration lease ends unless the device renews it."
           },
           "Folders": {
             "type": "array",
@@ -69464,10 +70028,13 @@
         },
         "required": [
           "Id",
+          "Number",
           "Name",
           "Platform",
           "Online",
+          "Membership",
           "SeenAt",
+          "LeaseExpiresAt",
           "Folders"
         ],
         "additionalProperties": false

@@ -11,7 +11,6 @@ consumer shares. Rust and TypeScript bindings are generated together from all th
 | `configurationKinds.json` | Configuration kinds and the type that validates each |
 | `features.json` | Feature identifiers a Host announces, and when |
 | `limits.json` | Limits a Host announces and enforces |
-| `locales.json` | Interface languages and the default one |
 | `scopes.json` | Operation scopes a key may hold; each route in `http/routes.json` names its scope |
 | `gatewayConfigurationKinds.json` | Gateway configuration kinds and the type that validates each |
 | `headers.json` | Request header names |

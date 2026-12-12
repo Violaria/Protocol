@@ -61,5 +61,11 @@
   },
   {
     "Scope": "Executions:Run"
+  },
+  {
+    "Scope": "Devices:Join"
+  },
+  {
+    "Scope": "Devices:Connect"
   }
 ]

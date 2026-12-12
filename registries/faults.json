@@ -143,6 +143,8 @@
         "Auth.KeyInvalid",
         "Auth.KeyExpired",
         "Auth.KeyRevoked",
+        "Device.Revoked",
+        "Device.LeaseExpired",
         "Auth.PrincipalDisabled",
         "Auth.PasswordInvalid"
       ]
@@ -434,6 +436,7 @@
       "Codes": [
         "Device.CallEnded",
         "Device.NameTaken",
+        "Device.Duplicate",
         "Folder.InUse"
       ]
     },

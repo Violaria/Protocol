@@ -229,13 +229,6 @@ constant('ConfigurationKinds', [(row['Kind'], row['Type']) for row in kinds], [T
 features = registry('features')
 assert all(row['When'] in ('Always', 'SessionCron', 'Triggers', 'TerminalJobs') for row in features)
 constant('Features', [(row['Feature'], row['When']) for row in features], [TEXT, TEXT])
-locales = registry('locales')
-constant('Locales', [(row['Locale'], row['Name']) for row in locales], [TEXT, TEXT])
-default = [row['Locale'] for row in locales if row['Default']]
-assert len(default) == 1
-rust.append(f'pub const DefaultLocale: &str = "{default[0]}";')
-ts.append(f'export const DefaultLocale = "{default[0]}";')
-js.append(f'export const DefaultLocale = "{default[0]}";')
 gatewayKinds = registry('gatewayConfigurationKinds')
 assert all(row['Type'] in defs for row in gatewayKinds)
 # The schema's kind enumerations carry exactly the registered kinds, in the registered order.

@@ -34,10 +34,10 @@
   [
     "/Api/V3/Devices",
     "post",
-    "ConnectDevice",
-    "DeviceConnect",
-    "DeviceView",
-    "Sessions:Write"
+    "JoinDevice",
+    "DeviceJoin",
+    "DeviceJoined",
+    "Devices:Join"
   ],
   [
     "/Api/V3/Devices/{DeviceId}",
@@ -56,12 +56,28 @@
     "Sessions:Write"
   ],
   [
+    "/Api/V3/Devices/{DeviceId}/Lease",
+    "post",
+    "RenewDeviceLease",
+    "DeviceLease",
+    "DeviceView",
+    "Devices:Connect"
+  ],
+  [
+    "/Api/V3/Devices/{DeviceId}/Revoke",
+    "post",
+    "RevokeDevice",
+    null,
+    "DeviceView",
+    "Sessions:Write"
+  ],
+  [
     "/Api/V3/Devices/{DeviceId}/Folders",
     "post",
     "OpenFolder",
     "FolderOpen",
     "Folder",
-    "Sessions:Write"
+    "Devices:Connect"
   ],
   [
     "/Api/V3/Devices/{DeviceId}/Folders/{FolderId}",
@@ -77,7 +93,7 @@
     "DeviceCalls",
     null,
     "SSE",
-    "Sessions:Write"
+    "Devices:Connect"
   ],
   [
     "/Api/V3/Devices/{DeviceId}/Calls/{CallId}/Reply",
@@ -85,7 +101,7 @@
     "ReplyDeviceCall",
     "DeviceReply",
     null,
-    "Sessions:Write"
+    "Devices:Connect"
   ],
   [
     "/Api/V3/Workspaces/{WorkspaceId}/Worktrees",
