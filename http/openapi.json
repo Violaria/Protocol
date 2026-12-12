@@ -53864,9 +53864,25 @@
                   }
                 },
                 "else": {
-                  "properties": {
-                    "TimeoutSeconds": {
-                      "maximum": 300
+                  "if": {
+                    "properties": {
+                      "Kind": {
+                        "const": "Shell"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "TimeoutSeconds": {
+                        "maximum": 604800
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "TimeoutSeconds": {
+                        "maximum": 300
+                      }
                     }
                   }
                 }
