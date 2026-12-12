@@ -64,5 +64,8 @@
   },
   {
     "Scope": "Devices:Connect"
+  },
+  {
+    "Scope": "Devices:Shell"
   }
 ]

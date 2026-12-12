@@ -76,10 +76,6 @@
     "When": "Always"
   },
   {
-    "Feature": "DurableMemorySpaces",
-    "When": "Always"
-  },
-  {
     "Feature": "SourceBackedMemory",
     "When": "Always"
   },
@@ -265,6 +261,10 @@
   },
   {
     "Feature": "FolderWorkspaces",
+    "When": "Always"
+  },
+  {
+    "Feature": "SessionMessages",
     "When": "Always"
   }
 ]

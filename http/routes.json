@@ -112,6 +112,94 @@
     "Devices:Connect"
   ],
   [
+    "/Api/V3/Transfers",
+    "get",
+    "ListTransfers",
+    null,
+    "TransferList",
+    "Sessions:Read"
+  ],
+  [
+    "/Api/V3/Transfers/{TransferId}",
+    "get",
+    "GetTransfer",
+    null,
+    "TransferView",
+    "Sessions:Read"
+  ],
+  [
+    "/Api/V3/Devices/{DeviceId}/Transfers/{TransferId}",
+    "get",
+    "TransferProgress",
+    null,
+    "TransferProgress",
+    "Devices:Connect"
+  ],
+  [
+    "/Api/V3/Devices/{DeviceId}/Transfers/{TransferId}/Report",
+    "post",
+    "ReportTransfer",
+    "TransferReport",
+    null,
+    "Devices:Connect"
+  ],
+  [
+    "/Api/V3/Devices/{DeviceId}/Shells",
+    "post",
+    "OpenShell",
+    "DeviceShellStart",
+    "DeviceShellView",
+    "Devices:Shell"
+  ],
+  [
+    "/Api/V3/Devices/{DeviceId}/Shells",
+    "get",
+    "ListShells",
+    null,
+    "DeviceShellList",
+    "Devices:Shell"
+  ],
+  [
+    "/Api/V3/Devices/{DeviceId}/Shells/{ShellId}",
+    "post",
+    "OperateShell",
+    "DeviceShellOperation",
+    "DeviceShellView",
+    "Devices:Shell"
+  ],
+  [
+    "/Api/V3/Devices/{DeviceId}/Transfers/{TransferId}/Bridge",
+    "get",
+    "BridgeTransfer",
+    null,
+    null,
+    "Devices:Connect"
+  ],
+  [
+    "/Api/V3/Devices/{DeviceId}/Transfers/{TransferId}/Chunks/{File}/{Chunk}",
+    "put",
+    "UploadTransferChunk",
+    "binary",
+    "TransferChunk",
+    "Devices:Connect"
+  ],
+  [
+    "/Api/V3/Devices/{DeviceId}/Transfers/{TransferId}/Chunks/{File}/{Chunk}",
+    "get",
+    "DownloadTransferChunk",
+    null,
+    null,
+    "Devices:Connect"
+  ],
+  [
+    "/Api/V3/Devices/{DeviceId}/Transfers/{TransferId}/Chunks/{File}/{Chunk}",
+    "post",
+    "AcknowledgeTransferChunk",
+    "TransferChunkReceipt",
+    "TransferChunk",
+    "Devices:Connect"
+  ],
+  [
     "/Api/V3/Workspaces/{WorkspaceId}/Worktrees",
     "get",
     "ListWorktrees",
@@ -888,6 +976,14 @@
     "Memory:Write"
   ],
   [
+    "/Api/V3/Memory/Entries/Write",
+    "post",
+    "WriteMemoryEntry",
+    "MemoryEntryWriteOperation",
+    "MemoryEntryResult",
+    "Memory:Write"
+  ],
+  [
     "/Api/V3/Memory/Backfill",
     "post",
     "BackfillMemory",
@@ -1486,6 +1582,14 @@
     "ApprovalModeUpdate",
     "SessionApprovalMode",
     "Approvals:Auto"
+  ],
+  [
+    "/Api/V3/Sessions/{SessionId}/Messages",
+    "post",
+    "SetSessionMessages",
+    "SessionMessagesUpdate",
+    "SessionView",
+    "Sessions:Write"
   ],
   [
     "/Api/V3/PermissionRules",

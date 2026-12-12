@@ -36,10 +36,6 @@
     "Type": "AgentDefinition"
   },
   {
-    "Kind": "MemorySpaces",
-    "Type": "MemorySpaceDefinition"
-  },
-  {
     "Kind": "MemoryArchives",
     "Type": "MemoryArchiveDefinition"
   },
