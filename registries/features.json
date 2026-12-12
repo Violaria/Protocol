@@ -270,5 +270,13 @@
   {
     "Feature": "SessionMessages",
     "When": "Always"
+  },
+  {
+    "Feature": "SandboxInventory",
+    "When": "Always"
+  },
+  {
+    "Feature": "SandboxControl",
+    "When": "Always"
   }
 ]

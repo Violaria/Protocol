@@ -486,6 +486,57 @@
         "Shell.Lost",
         "Session.NotStarted"
       ]
+    },
+    {
+      "Class": "Conflict",
+      "Codes": [
+        "Sandbox.StaleGeneration",
+        "Sandbox.Busy",
+        "Sandbox.OperationConflict",
+        "Sandbox.ApprovalExpired"
+      ]
+    },
+    {
+      "Class": "Forbidden",
+      "Codes": [
+        "Sandbox.NotGranted"
+      ]
+    },
+    {
+      "Class": "NotFound",
+      "Codes": [
+        "Sandbox.NotFound"
+      ]
+    },
+    {
+      "Class": "Limit",
+      "Codes": [
+        "Sandbox.Capacity"
+      ]
+    },
+    {
+      "Class": "Unsupported",
+      "Codes": [
+        "Sandbox.Unsupported"
+      ]
+    },
+    {
+      "Class": "Unavailable",
+      "Codes": [
+        "Sandbox.Unavailable"
+      ]
+    },
+    {
+      "Class": "Conflict",
+      "Codes": [
+        "Sandbox.RequestExpired"
+      ]
+    },
+    {
+      "Class": "Invalid",
+      "Codes": [
+        "Sandbox.Invalid"
+      ]
     }
   ],
   "Default": "Invalid",

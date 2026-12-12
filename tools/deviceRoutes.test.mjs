@@ -41,3 +41,9 @@ test('request limits, success codes and all fault statuses are preserved', () =>
     if (Exclusive) assert.deepEqual(entry.security, []);
   }
 });
+
+test('live connection evidence belongs only to management', () => {
+  const row = HttpRoutes.find((entry) => entry[2] === 'ListDeviceConnections');
+  assert.deepEqual(row.slice(0, 6), ['/Api/V3/DeviceConnections', 'get', 'ListDeviceConnections', null, 'DeviceConnections', 'Sessions:Read']);
+  assert.ok(!DeviceRoutes.some((entry) => entry.Http[2] === 'ListDeviceConnections'));
+});

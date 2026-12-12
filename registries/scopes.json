@@ -67,5 +67,11 @@
   },
   {
     "Scope": "Devices:Shell"
+  },
+  {
+    "Scope": "Sandboxes:Manage"
+  },
+  {
+    "Scope": "Sandboxes:Use"
   }
 ]

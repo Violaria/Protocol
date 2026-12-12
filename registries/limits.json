@@ -57,5 +57,18 @@
   "DeviceHelloProofBytes": 8192,
   "DeviceBindingBytes": 32,
   "DeviceReplyBytes": 4194304,
-  "TransferChunkBytes": 8388608
+  "TransferChunkBytes": 8388608,
+  "SandboxInventoryEntries": 128,
+  "SandboxGrants": 64,
+  "SandboxCpus": 256,
+  "SandboxMemoryMiB": 1048576,
+  "SandboxDiskGiB": 16384,
+  "SandboxManagerFrameBytes": 262144,
+  "SandboxManagerRequestMilliseconds": 30000,
+  "SandboxManagerConnections": 16,
+  "SandboxManagerLedgerEntries": 100000,
+  "SandboxLeaseSeconds": 86400,
+  "SandboxExportBytes": 2097152,
+  "SandboxApprovalSeconds": 60,
+  "SandboxSweepSeconds": 15
 }
