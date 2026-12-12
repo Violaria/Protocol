@@ -1168,6 +1168,13 @@
             }
           }
         },
+        "x-device-endpoint": {
+          "Exclusive": false,
+          "Caller": "Pairing",
+          "RequestLimit": "RequestBytes",
+          "Success": 200,
+          "RequestBytes": 1048576
+        },
         "requestBody": {
           "required": true,
           "content": {
@@ -1182,7 +1189,7 @@
     },
     "/Api/V3/Devices/{DeviceId}": {
       "patch": {
-        "operationId": "RenameDevice",
+        "operationId": "UpdateDevice",
         "security": [
           {
             "bearer": [
@@ -1428,7 +1435,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/DeviceRename"
+                "$ref": "#/components/schemas/DeviceUpdate"
               }
             }
           }
@@ -1918,6 +1925,13 @@
               }
             }
           }
+        },
+        "x-device-endpoint": {
+          "Exclusive": false,
+          "Caller": "Member",
+          "RequestLimit": "RequestBytes",
+          "Success": 200,
+          "RequestBytes": 1048576
         },
         "requestBody": {
           "required": true,
@@ -2674,6 +2688,13 @@
             }
           }
         },
+        "x-device-endpoint": {
+          "Exclusive": false,
+          "Caller": "Member",
+          "RequestLimit": "RequestBytes",
+          "Success": 200,
+          "RequestBytes": 1048576
+        },
         "requestBody": {
           "required": true,
           "content": {
@@ -2968,6 +2989,21 @@
             "schema": {
               "const": "3.0"
             }
+          },
+          {
+            "in": "query",
+            "name": "Host",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "Recall",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
           }
         ],
         "responses": {
@@ -3179,6 +3215,13 @@
               }
             }
           }
+        },
+        "x-device-endpoint": {
+          "Exclusive": false,
+          "Caller": "Member",
+          "RequestLimit": null,
+          "Success": 200,
+          "RequestBytes": 0
         }
       }
     },
@@ -3430,6 +3473,13 @@
               }
             }
           }
+        },
+        "x-device-endpoint": {
+          "Exclusive": false,
+          "Caller": "Member",
+          "RequestLimit": "DeviceReplyBytes",
+          "Success": 200,
+          "RequestBytes": 4194304
         },
         "requestBody": {
           "required": true,
@@ -4175,6 +4225,13 @@
               }
             }
           }
+        },
+        "x-device-endpoint": {
+          "Exclusive": false,
+          "Caller": "Participant",
+          "RequestLimit": null,
+          "Success": 200,
+          "RequestBytes": 0
         }
       }
     },
@@ -4426,6 +4483,13 @@
               }
             }
           }
+        },
+        "x-device-endpoint": {
+          "Exclusive": false,
+          "Caller": "Participant",
+          "RequestLimit": "RequestBytes",
+          "Success": 200,
+          "RequestBytes": 1048576
         },
         "requestBody": {
           "required": true,
@@ -5242,13 +5306,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "Successful response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
+          "101": {
+            "description": "Switching Protocols"
           },
           "400": {
             "description": "Fault class Invalid",
@@ -5448,6 +5507,13 @@
               }
             }
           }
+        },
+        "x-device-endpoint": {
+          "Exclusive": false,
+          "Caller": "Participant",
+          "RequestLimit": null,
+          "Success": 101,
+          "RequestBytes": 0
         }
       }
     },
@@ -5717,6 +5783,13 @@
               }
             }
           }
+        },
+        "x-device-endpoint": {
+          "Exclusive": false,
+          "Caller": "Source",
+          "RequestLimit": "TransferChunkBytes",
+          "Success": 200,
+          "RequestBytes": 8388608
         },
         "requestBody": {
           "required": true,
@@ -5993,6 +6066,13 @@
               }
             }
           }
+        },
+        "x-device-endpoint": {
+          "Exclusive": false,
+          "Caller": "Destination",
+          "RequestLimit": null,
+          "Success": 200,
+          "RequestBytes": 0
         }
       },
       "post": {
@@ -6260,6 +6340,13 @@
               }
             }
           }
+        },
+        "x-device-endpoint": {
+          "Exclusive": false,
+          "Caller": "Destination",
+          "RequestLimit": "RequestBytes",
+          "Success": 200,
+          "RequestBytes": 1048576
         },
         "requestBody": {
           "required": true,
@@ -50661,6 +50748,1046 @@
           }
         }
       }
+    },
+    "/Api/V3/DeviceEndpoint/Hello": {
+      "post": {
+        "operationId": "DeviceHello",
+        "security": [],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Armillary-Protocol",
+            "required": true,
+            "schema": {
+              "const": "3.0"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceHelloProof"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fault class Invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fault class Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fault class Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fault class NotFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fault class Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fault class Limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fault class Internal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Fault class Unsupported",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Fault class Upstream",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Fault class Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Fault class Timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-device-endpoint": {
+          "Exclusive": true,
+          "Caller": "Hello",
+          "RequestLimit": "DeviceHelloBytes",
+          "Success": 200,
+          "RequestBytes": 512
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeviceHello"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Api/V3/DeviceEndpoint/Carrier": {
+      "get": {
+        "operationId": "OpenDeviceCarrier",
+        "security": [],
+        "parameters": [],
+        "responses": {
+          "101": {
+            "description": "Switching Protocols"
+          },
+          "400": {
+            "description": "Fault class Invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fault class Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fault class Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fault class NotFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fault class Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fault class Limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fault class Internal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Fault class Unsupported",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Fault class Upstream",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Fault class Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Fault class Timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-device-endpoint": {
+          "Exclusive": true,
+          "Caller": "Carrier",
+          "RequestLimit": null,
+          "Success": 101,
+          "RequestBytes": 0
+        }
+      }
+    },
+    "/Api/V3/DevicePairings": {
+      "post": {
+        "operationId": "IssueDevicePairing",
+        "security": [
+          {
+            "bearer": [
+              "Devices:Join"
+            ]
+          },
+          {
+            "sessionCookie": [
+              "Devices:Join"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Armillary-Protocol",
+            "required": true,
+            "schema": {
+              "const": "3.0"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DevicePairingIssued"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fault class Invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fault class Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fault class Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fault class NotFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fault class Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fault class Limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fault class Internal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Fault class Unsupported",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Fault class Upstream",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Fault class Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Fault class Timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DevicePairingIssue"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Api/V3/DevicePairings/{PairingId}": {
+      "delete": {
+        "operationId": "RevokeDevicePairing",
+        "security": [
+          {
+            "bearer": [
+              "Devices:Join"
+            ]
+          },
+          {
+            "sessionCookie": [
+              "Devices:Join"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "PairingId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Armillary-Protocol",
+            "required": true,
+            "schema": {
+              "const": "3.0"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DevicePairingRevoked"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fault class Invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fault class Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fault class Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fault class NotFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fault class Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fault class Limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fault class Internal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Fault class Unsupported",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Fault class Upstream",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Fault class Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Fault class Timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/models": {
+      "get": {
+        "operationId": "CompatListModels",
+        "x-armillary-compatibility": "openai",
+        "security": [
+          {
+            "bearer": [
+              "Models:Read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OpenAI compatible response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "armillary": {
+                            "$ref": "#/components/schemas/CompatModel"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/chat/completions": {
+      "post": {
+        "operationId": "CompatChatCompletion",
+        "x-armillary-compatibility": "openai",
+        "security": [
+          {
+            "bearer": [
+              "Calls:Write"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OpenAI compatible response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "armillary": {
+                      "$ref": "#/components/schemas/CompatCall"
+                    }
+                  }
+                }
+              },
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "armillary": {
+                    "$ref": "#/components/schemas/CompatControls"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -51178,10 +52305,7 @@
           },
           "ModelRoute": {
             "$ref": "#/components/schemas/ConfigRef",
-            "description": "The route every call of the primary model goes through. A recipe names either modelRoute or modelBinding."
-          },
-          "ModelBinding": {
-            "$ref": "#/components/schemas/ConfigRef"
+            "description": "The route every call of the primary model goes through."
           },
           "Prompts": {
             "type": "object",
@@ -51306,6 +52430,7 @@
         "required": [
           "Id",
           "Revision",
+          "ModelRoute",
           "Prompts",
           "Permissions",
           "Budget"
@@ -56930,10 +58055,95 @@
             "type": "integer",
             "minimum": 1,
             "maximum": 20
+          },
+          "Exact": {
+            "type": "boolean",
+            "description": "Find the query verbatim in the files of a base the Host indexes itself, instead of by meaning."
           }
         },
         "required": [
           "Query"
+        ],
+        "additionalProperties": false
+      },
+      "KnowledgeReadInput": {
+        "type": "object",
+        "properties": {
+          "Base": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Which knowledge base to read. May be omitted when the Session has one."
+          },
+          "Path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "The file, as a passage's location names it."
+          },
+          "StartLine": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "EndLine": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "Path"
+        ],
+        "additionalProperties": false
+      },
+      "KnowledgeReadResult": {
+        "type": "object",
+        "properties": {
+          "Base": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "Path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "StartLine": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "EndLine": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "TotalLines": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "Text": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "Truncated": {
+            "type": "boolean"
+          },
+          "Url": {
+            "type": "string",
+            "maxLength": 1024
+          },
+          "Untrusted": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "Base",
+          "Path",
+          "StartLine",
+          "EndLine",
+          "TotalLines",
+          "Text",
+          "Untrusted"
         ],
         "additionalProperties": false
       },
@@ -57133,10 +58343,7 @@
           },
           "ModelRoute": {
             "$ref": "#/components/schemas/ConfigRef",
-            "description": "The route every call of the agent goes through. A definition names either modelRoute or modelBinding."
-          },
-          "ModelBinding": {
-            "$ref": "#/components/schemas/ConfigRef"
+            "description": "The route every call of the agent goes through."
           },
           "Prompt": {
             "$ref": "#/components/schemas/PromptBinding"
@@ -57210,6 +58417,7 @@
         "required": [
           "Id",
           "Revision",
+          "ModelRoute",
           "Prompt",
           "Tools",
           "Delegates",
@@ -59559,6 +60767,14 @@
           },
           "Score": {
             "type": "number"
+          },
+          "StartLine": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "EndLine": {
+            "type": "integer",
+            "minimum": 1
           }
         },
         "required": [
@@ -63663,6 +64879,13 @@
             "minLength": 1,
             "maxLength": 128,
             "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$"
+          },
+          "Budgets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GatewayBudgetBalance"
+            },
+            "maxItems": 10000
           }
         },
         "required": [
@@ -67617,8 +68840,7 @@
                 "properties": {
                   "Kind": {
                     "enum": [
-                      "Artifact",
-                      "NativeTool"
+                      "Artifact"
                     ]
                   }
                 },
@@ -67629,6 +68851,14 @@
             },
             "minItems": 1,
             "maxItems": 256
+          },
+          "Images": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ModelCallImage"
+            },
+            "maxItems": 16,
+            "minItems": 1
           }
         },
         "required": [
@@ -67647,7 +68877,20 @@
           "Messages": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ModelCallMessage"
+              "$ref": "#/components/schemas/ModelCallMessage",
+              "properties": {
+                "Blocks": {
+                  "items": {
+                    "not": {
+                      "properties": {
+                        "Kind": {
+                          "const": "NativeTool"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
             },
             "minItems": 1,
             "maxItems": 1024
@@ -70108,10 +71351,7 @@
         "properties": {
           "ModelRoute": {
             "$ref": "#/components/schemas/ConfigRef",
-            "description": "The route every call of the primary model goes through. A recipe names either modelRoute or modelBinding."
-          },
-          "ModelBinding": {
-            "$ref": "#/components/schemas/ConfigRef"
+            "description": "The route every call of the primary model goes through."
           },
           "Prompts": {
             "type": "object",
@@ -70234,6 +71474,7 @@
           }
         },
         "required": [
+          "ModelRoute",
           "Prompts",
           "Permissions",
           "Budget"
@@ -71903,6 +73144,29 @@
           "Windows"
         ]
       },
+      "DeviceProcessor": {
+        "type": "object",
+        "properties": {
+          "Model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "Cores": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "Threads": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "Model"
+        ],
+        "additionalProperties": false,
+        "description": "A processor in one socket of a device."
+      },
       "DeviceJoin": {
         "type": "object",
         "properties": {
@@ -71929,7 +73193,7 @@
           "Platform"
         ],
         "additionalProperties": false,
-        "description": "A device asks to join the Host with its operator's key."
+        "description": "Join with an operator key on management or a single-use pairing credential on the device endpoint."
       },
       "DeviceJoined": {
         "type": "object",
@@ -72050,6 +73314,10 @@
             "minLength": 1,
             "maxLength": 128
           },
+          "Icon": {
+            "$ref": "#/components/schemas/DeviceIcon",
+            "description": "The icon its operator chose; absent until one is chosen."
+          },
           "Platform": {
             "$ref": "#/components/schemas/DevicePlatform"
           },
@@ -72138,7 +73406,8 @@
           "Describe",
           "Run",
           "Observe",
-          "Shell"
+          "Shell",
+          "Recall"
         ]
       },
       "DeviceCall": {
@@ -72169,7 +73438,7 @@
           "Kind"
         ],
         "additionalProperties": false,
-        "description": "Work for a device. A cancel names the ID of the call it ends and nothing else."
+        "description": "Work for a device. Cancel and Recall carry only the original call ID and their kind."
       },
       "DeviceReply": {
         "type": "object",
@@ -72264,20 +73533,22 @@
         ],
         "additionalProperties": false
       },
-      "DeviceRename": {
+      "DeviceUpdate": {
         "type": "object",
         "properties": {
           "Name": {
             "type": "string",
             "minLength": 1,
             "maxLength": 128
+          },
+          "Icon": {
+            "$ref": "#/components/schemas/DeviceIcon"
           }
         },
-        "required": [
-          "Name"
-        ],
+        "required": [],
+        "minProperties": 1,
         "additionalProperties": false,
-        "description": "The new name of a device, unique among the devices of its principal."
+        "description": "A new name, unique among the devices of its principal, a new icon, or both."
       },
       "DeviceFolder": {
         "type": "object",
@@ -72341,6 +73612,24 @@
         "additionalProperties": false,
         "description": "A GPU of a device."
       },
+      "DeviceIcon": {
+        "type": "string",
+        "enum": [
+          "Desktop",
+          "Workstation",
+          "Laptop",
+          "Tablet",
+          "Server",
+          "Cloud",
+          "MiniPc",
+          "SingleBoard",
+          "Nas",
+          "Router",
+          "VirtualMachine",
+          "Container"
+        ],
+        "description": "What a device is, as its operator chose to show it."
+      },
       "DeviceProgram": {
         "type": "object",
         "properties": {
@@ -72373,6 +73662,53 @@
         "additionalProperties": false,
         "description": "A program the operator of a device registered for remote commands."
       },
+      "DeviceAdapter": {
+        "type": "object",
+        "properties": {
+          "Name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "description": "The adapter's name on the device, such as `eth0` or `Ethernet`."
+          },
+          "Model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "Kind": {
+            "$ref": "#/components/schemas/DeviceAdapterKind"
+          },
+          "SpeedMbps": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "The link speed in megabits per second."
+          },
+          "Addresses": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "maxItems": 16,
+            "description": "Its IP addresses, without loopback, link-local and unspecified ones."
+          }
+        },
+        "required": [
+          "Name",
+          "Addresses"
+        ],
+        "additionalProperties": false,
+        "description": "A connected physical network adapter of a device."
+      },
+      "DeviceAdapterKind": {
+        "type": "string",
+        "enum": [
+          "Wired",
+          "Wireless"
+        ]
+      },
       "DeviceCapabilities": {
         "type": "object",
         "properties": {
@@ -72386,11 +73722,23 @@
           },
           "Cpus": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "The hardware threads this device's processes may use."
+          },
+          "Processors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeviceProcessor"
+            },
+            "maxItems": 16,
+            "description": "One item per processor socket."
           },
           "MemoryBytes": {
             "type": "integer",
             "minimum": 0
+          },
+          "Memory": {
+            "$ref": "#/components/schemas/DeviceMemory"
           },
           "Gpus": {
             "type": "array",
@@ -72398,6 +73746,22 @@
               "$ref": "#/components/schemas/DeviceGpu"
             },
             "maxItems": 16
+          },
+          "Adapters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeviceAdapter"
+            },
+            "maxItems": 16,
+            "description": "The connected physical network adapters."
+          },
+          "Disks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeviceDisk"
+            },
+            "maxItems": 32,
+            "description": "The physical disks attached to the device."
           },
           "Programs": {
             "type": "array",
@@ -72418,6 +73782,72 @@
         ],
         "additionalProperties": false,
         "description": "What a device reports about itself; an item it cannot find out is absent."
+      },
+      "DeviceMemory": {
+        "type": "object",
+        "properties": {
+          "Kind": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "Module": {
+            "$ref": "#/components/schemas/DeviceMemoryModule"
+          },
+          "Modules": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "SpeedMts": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [],
+        "additionalProperties": false,
+        "description": "The memory of a device: its generation, such as DDR5, its module type, how many modules are installed and the speed they run at."
+      },
+      "DeviceMemoryModule": {
+        "type": "string",
+        "enum": [
+          "Rdimm",
+          "Lrdimm",
+          "Udimm",
+          "SoDimm"
+        ],
+        "description": "The kind of memory module: registered, load-reduced, unbuffered or small-outline."
+      },
+      "DeviceDisk": {
+        "type": "object",
+        "properties": {
+          "Model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "Bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "Kind": {
+            "$ref": "#/components/schemas/DeviceDiskKind"
+          }
+        },
+        "required": [
+          "Model"
+        ],
+        "additionalProperties": false,
+        "description": "A physical disk of a device."
+      },
+      "DeviceDiskKind": {
+        "type": "string",
+        "enum": [
+          "Nvme",
+          "Ssd",
+          "Hdd",
+          "Usb"
+        ],
+        "description": "`Usb` for a disk attached by USB, whatever it holds."
       },
       "DeviceProgramView": {
         "type": "object",
@@ -73409,6 +74839,587 @@
           "WorkspaceId",
           "OperationId",
           "Entry"
+        ],
+        "additionalProperties": false
+      },
+      "GatewayBudgetBalance": {
+        "type": "object",
+        "properties": {
+          "Group": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$"
+          },
+          "LimitId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$"
+          },
+          "Used": {
+            "type": "string",
+            "maxLength": 38,
+            "pattern": "^(0|[1-9][0-9]{0,17})(\\.[0-9]{1,18})?$"
+          },
+          "Held": {
+            "type": "string",
+            "maxLength": 38,
+            "pattern": "^(0|[1-9][0-9]{0,17})(\\.[0-9]{1,18})?$"
+          },
+          "Remaining": {
+            "type": "string",
+            "maxLength": 38,
+            "pattern": "^(0|[1-9][0-9]{0,17})(\\.[0-9]{1,18})?$"
+          },
+          "PeriodStartUnixMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "PeriodEndUnixMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "Group",
+          "LimitId",
+          "Used",
+          "Held",
+          "Remaining",
+          "PeriodStartUnixMs",
+          "PeriodEndUnixMs"
+        ],
+        "additionalProperties": false
+      },
+      "ModelCallImage": {
+        "type": "object",
+        "properties": {
+          "Block": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 255,
+            "description": "Index of the empty text block to replace with this imported image."
+          },
+          "Url": {
+            "type": "string",
+            "pattern": "^(https://|data:image/(png|jpeg);base64,)",
+            "maxLength": 11184864
+          }
+        },
+        "required": [
+          "Block",
+          "Url"
+        ],
+        "additionalProperties": false
+      },
+      "DeviceHello": {
+        "type": "object",
+        "properties": {
+          "Version": {
+            "$ref": "#/components/schemas/ProtocolVersion"
+          },
+          "Challenge": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64,
+            "pattern": "^[0-9a-f]+$"
+          },
+          "Capabilities": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 0
+          }
+        },
+        "required": [
+          "Version",
+          "Challenge",
+          "Capabilities"
+        ],
+        "additionalProperties": false
+      },
+      "DeviceHost": {
+        "type": "object",
+        "properties": {
+          "HostId": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "Capabilities": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 0
+          }
+        },
+        "required": [
+          "HostId",
+          "Capabilities"
+        ],
+        "additionalProperties": false
+      },
+      "DeviceHelloProof": {
+        "type": "object",
+        "properties": {
+          "Host": {
+            "$ref": "#/components/schemas/DeviceHost"
+          },
+          "Ed25519": {
+            "type": "string",
+            "minLength": 128,
+            "maxLength": 128,
+            "pattern": "^[0-9a-f]+$"
+          },
+          "MlDsa65": {
+            "type": "string",
+            "minLength": 6618,
+            "maxLength": 6618,
+            "pattern": "^[0-9a-f]+$"
+          }
+        },
+        "required": [
+          "Host",
+          "Ed25519",
+          "MlDsa65"
+        ],
+        "additionalProperties": false
+      },
+      "DeviceCarrier": {
+        "type": "string",
+        "enum": [
+          "Tcp",
+          "WebSocket"
+        ]
+      },
+      "DeviceEndpointConfig": {
+        "type": "object",
+        "properties": {
+          "Bind": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "CertificateChain": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "PrivateKeyRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "IdentityRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "PairingSeconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 900
+          },
+          "AllowWebSocket": {
+            "type": "boolean"
+          },
+          "PairingAttemptsPerMinute": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 120
+          }
+        },
+        "required": [
+          "Bind",
+          "CertificateChain",
+          "PrivateKeyRef",
+          "IdentityRef",
+          "PairingSeconds",
+          "PairingAttemptsPerMinute"
+        ],
+        "additionalProperties": false
+      },
+      "DeviceEndpointAddress": {
+        "type": "object",
+        "properties": {
+          "Carrier": {
+            "$ref": "#/components/schemas/DeviceCarrier"
+          },
+          "Host": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "Port": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65535
+          }
+        },
+        "required": [
+          "Carrier",
+          "Host",
+          "Port"
+        ],
+        "additionalProperties": false
+      },
+      "DeviceEndpointTrust": {
+        "type": "object",
+        "properties": {
+          "HostId": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "Ed25519": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64,
+            "pattern": "^[0-9a-f]+$"
+          },
+          "MlDsa65": {
+            "type": "string",
+            "minLength": 3904,
+            "maxLength": 3904,
+            "pattern": "^[0-9a-f]+$"
+          },
+          "SpkiSha256": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64,
+            "pattern": "^[0-9a-f]+$"
+          }
+        },
+        "required": [
+          "HostId",
+          "Ed25519",
+          "MlDsa65"
+        ],
+        "additionalProperties": false
+      },
+      "DeviceEndpointProfile": {
+        "type": "object",
+        "properties": {
+          "Address": {
+            "$ref": "#/components/schemas/DeviceEndpointAddress"
+          },
+          "Trust": {
+            "$ref": "#/components/schemas/DeviceEndpointTrust"
+          }
+        },
+        "required": [
+          "Address",
+          "Trust"
+        ],
+        "additionalProperties": false
+      },
+      "DeviceConnectionStatus": {
+        "type": "object",
+        "properties": {
+          "Address": {
+            "$ref": "#/components/schemas/DeviceEndpointAddress"
+          },
+          "HostId": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "Version": {
+            "$ref": "#/components/schemas/ProtocolVersion"
+          },
+          "TlsVersion": {
+            "type": "string",
+            "enum": [
+              "1.3"
+            ]
+          },
+          "KeyExchange": {
+            "type": "string",
+            "enum": [
+              "X25519MLKEM768"
+            ]
+          },
+          "Alpn": {
+            "type": "string",
+            "enum": [
+              "armillary-device/1"
+            ]
+          },
+          "HostVerified": {
+            "type": "boolean"
+          },
+          "ProxyTlsVerified": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "Address",
+          "HostId",
+          "Version",
+          "TlsVersion",
+          "KeyExchange",
+          "Alpn",
+          "HostVerified",
+          "ProxyTlsVerified"
+        ],
+        "additionalProperties": false
+      },
+      "DevicePairingPurpose": {
+        "type": "string",
+        "enum": [
+          "New",
+          "Rejoin"
+        ]
+      },
+      "DevicePairingIssue": {
+        "type": "object",
+        "properties": {
+          "Purpose": {
+            "$ref": "#/components/schemas/DevicePairingPurpose"
+          },
+          "Rejoin": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+            "description": "The ID the device had on this Host; a device of the caller's principal keeps it."
+          }
+        },
+        "required": [
+          "Purpose"
+        ],
+        "additionalProperties": false,
+        "if": {
+          "properties": {
+            "Purpose": {
+              "const": "Rejoin"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "Rejoin"
+          ]
+        },
+        "else": {
+          "not": {
+            "required": [
+              "Rejoin"
+            ]
+          }
+        }
+      },
+      "DevicePairingIssued": {
+        "type": "object",
+        "properties": {
+          "PairingId": {
+            "type": "string",
+            "minLength": 16,
+            "maxLength": 16,
+            "pattern": "^[0-9a-f]+$"
+          },
+          "HostId": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "Target": {
+            "$ref": "#/components/schemas/DevicePairingIssue"
+          },
+          "ExpiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "Credential": {
+            "type": "string",
+            "pattern": "^arm_pair_[0-9a-f]{16}_[0-9a-f]{64}$",
+            "minLength": 90,
+            "maxLength": 90
+          }
+        },
+        "required": [
+          "PairingId",
+          "HostId",
+          "Target",
+          "ExpiresAt",
+          "Credential"
+        ],
+        "additionalProperties": false
+      },
+      "DevicePairingRevoked": {
+        "type": "object",
+        "properties": {
+          "PairingId": {
+            "type": "string",
+            "minLength": 16,
+            "maxLength": 16,
+            "pattern": "^[0-9a-f]+$"
+          }
+        },
+        "required": [
+          "PairingId"
+        ],
+        "additionalProperties": false
+      },
+      "CompatControls": {
+        "type": "object",
+        "properties": {
+          "controls": {
+            "type": "object",
+            "maxProperties": 32,
+            "propertyNames": {
+              "pattern": "^[a-z][A-Za-z0-9]{0,63}$"
+            },
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean"
+                  ]
+                },
+                {
+                  "type": "array",
+                  "maxItems": 16,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                }
+              ]
+            },
+            "description": "Values for controls the selected model declares; each value must match its control contract."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "CompatModel": {
+        "type": "object",
+        "properties": {
+          "Revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "Aliases": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$"
+            },
+            "maxItems": 32
+          },
+          "Capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 64
+          },
+          "ContextTokens": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "MaxOutputTokens": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "Inputs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ModelCallInput"
+            },
+            "uniqueItems": true
+          },
+          "Controls": {
+            "type": "object",
+            "maxProperties": 32,
+            "propertyNames": {
+              "pattern": "^[a-z][A-Za-z0-9]{0,63}$"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ModelControlContract"
+            }
+          }
+        },
+        "required": [
+          "Revision",
+          "Aliases",
+          "Capabilities",
+          "ContextTokens",
+          "MaxOutputTokens",
+          "Inputs",
+          "Controls"
+        ],
+        "additionalProperties": false
+      },
+      "CompatCall": {
+        "type": "object",
+        "properties": {
+          "CallId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$"
+          },
+          "Route": {
+            "$ref": "#/components/schemas/VersionRef"
+          },
+          "Candidate": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$"
+          },
+          "ProviderModel": {
+            "type": "string"
+          },
+          "StopReason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ProviderTools": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NativeToolActivity"
+            }
+          },
+          "Cost": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GatewayCost"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "NotApplied": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Standard request fields the chosen route does not offer."
+          }
+        },
+        "required": [
+          "CallId",
+          "Route",
+          "Candidate",
+          "ProviderModel",
+          "StopReason",
+          "ProviderTools",
+          "Cost",
+          "NotApplied"
         ],
         "additionalProperties": false
       }

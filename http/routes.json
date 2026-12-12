@@ -37,13 +37,18 @@
     "JoinDevice",
     "DeviceJoin",
     "DeviceJoined",
-    "Devices:Join"
+    "Devices:Join",
+    {
+      "Caller": "Pairing",
+      "RequestLimit": "RequestBytes",
+      "Success": 200
+    }
   ],
   [
     "/Api/V3/Devices/{DeviceId}",
     "patch",
-    "RenameDevice",
-    "DeviceRename",
+    "UpdateDevice",
+    "DeviceUpdate",
     "DeviceView",
     "Sessions:Write"
   ],
@@ -61,7 +66,12 @@
     "RenewDeviceLease",
     "DeviceLease",
     "DeviceView",
-    "Devices:Connect"
+    "Devices:Connect",
+    {
+      "Caller": "Member",
+      "RequestLimit": "RequestBytes",
+      "Success": 200
+    }
   ],
   [
     "/Api/V3/Devices/{DeviceId}/Revoke",
@@ -85,7 +95,12 @@
     "OpenFolder",
     "FolderOpen",
     "Folder",
-    "Devices:Connect"
+    "Devices:Connect",
+    {
+      "Caller": "Member",
+      "RequestLimit": "RequestBytes",
+      "Success": 200
+    }
   ],
   [
     "/Api/V3/Devices/{DeviceId}/Folders/{FolderId}",
@@ -101,7 +116,12 @@
     "DeviceCalls",
     null,
     "SSE",
-    "Devices:Connect"
+    "Devices:Connect",
+    {
+      "Caller": "Member",
+      "RequestLimit": null,
+      "Success": 200
+    }
   ],
   [
     "/Api/V3/Devices/{DeviceId}/Calls/{CallId}/Reply",
@@ -109,7 +129,12 @@
     "ReplyDeviceCall",
     "DeviceReply",
     null,
-    "Devices:Connect"
+    "Devices:Connect",
+    {
+      "Caller": "Member",
+      "RequestLimit": "DeviceReplyBytes",
+      "Success": 200
+    }
   ],
   [
     "/Api/V3/Transfers",
@@ -133,7 +158,12 @@
     "TransferProgress",
     null,
     "TransferProgress",
-    "Devices:Connect"
+    "Devices:Connect",
+    {
+      "Caller": "Participant",
+      "RequestLimit": null,
+      "Success": 200
+    }
   ],
   [
     "/Api/V3/Devices/{DeviceId}/Transfers/{TransferId}/Report",
@@ -141,7 +171,12 @@
     "ReportTransfer",
     "TransferReport",
     null,
-    "Devices:Connect"
+    "Devices:Connect",
+    {
+      "Caller": "Participant",
+      "RequestLimit": "RequestBytes",
+      "Success": 200
+    }
   ],
   [
     "/Api/V3/Devices/{DeviceId}/Shells",
@@ -173,7 +208,12 @@
     "BridgeTransfer",
     null,
     null,
-    "Devices:Connect"
+    "Devices:Connect",
+    {
+      "Caller": "Participant",
+      "RequestLimit": null,
+      "Success": 101
+    }
   ],
   [
     "/Api/V3/Devices/{DeviceId}/Transfers/{TransferId}/Chunks/{File}/{Chunk}",
@@ -181,7 +221,12 @@
     "UploadTransferChunk",
     "binary",
     "TransferChunk",
-    "Devices:Connect"
+    "Devices:Connect",
+    {
+      "Caller": "Source",
+      "RequestLimit": "TransferChunkBytes",
+      "Success": 200
+    }
   ],
   [
     "/Api/V3/Devices/{DeviceId}/Transfers/{TransferId}/Chunks/{File}/{Chunk}",
@@ -189,7 +234,12 @@
     "DownloadTransferChunk",
     null,
     null,
-    "Devices:Connect"
+    "Devices:Connect",
+    {
+      "Caller": "Destination",
+      "RequestLimit": null,
+      "Success": 200
+    }
   ],
   [
     "/Api/V3/Devices/{DeviceId}/Transfers/{TransferId}/Chunks/{File}/{Chunk}",
@@ -197,7 +247,12 @@
     "AcknowledgeTransferChunk",
     "TransferChunkReceipt",
     "TransferChunk",
-    "Devices:Connect"
+    "Devices:Connect",
+    {
+      "Caller": "Destination",
+      "RequestLimit": "RequestBytes",
+      "Success": 200
+    }
   ],
   [
     "/Api/V3/Workspaces/{WorkspaceId}/Worktrees",
@@ -1614,5 +1669,49 @@
     null,
     null,
     "Approvals:Write"
+  ],
+  [
+    "/Api/V3/DeviceEndpoint/Hello",
+    "post",
+    "DeviceHello",
+    "DeviceHello",
+    "DeviceHelloProof",
+    null,
+    {
+      "Caller": "Hello",
+      "RequestLimit": "DeviceHelloBytes",
+      "Success": 200,
+      "Exclusive": true
+    }
+  ],
+  [
+    "/Api/V3/DeviceEndpoint/Carrier",
+    "get",
+    "OpenDeviceCarrier",
+    null,
+    null,
+    null,
+    {
+      "Caller": "Carrier",
+      "RequestLimit": null,
+      "Success": 101,
+      "Exclusive": true
+    }
+  ],
+  [
+    "/Api/V3/DevicePairings",
+    "post",
+    "IssueDevicePairing",
+    "DevicePairingIssue",
+    "DevicePairingIssued",
+    "Devices:Join"
+  ],
+  [
+    "/Api/V3/DevicePairings/{PairingId}",
+    "delete",
+    "RevokeDevicePairing",
+    null,
+    "DevicePairingRevoked",
+    "Devices:Join"
   ]
 ]

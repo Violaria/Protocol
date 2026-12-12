@@ -6,6 +6,7 @@ Validation constraints are checked by the bundled JSON Schema at ingress.
 """
 
 from pathlib import Path
+from deviceRoutes import split_routes
 import hashlib
 import json
 import re
@@ -130,9 +131,16 @@ for name, v in defs.items():
         ts += [f'export type {name} = ' + ' | '.join(json.dumps(x) for x in v['enum']) + ';']
     elif v['type'] == 'object':
         derives = 'Clone, PartialEq, serde::Serialize, serde::Deserialize'
-        if name != 'GatewayCredentialWrite':
+        redact = name in {'GatewayCredentialWrite', 'DevicePairingIssued', 'DeviceJoined'}
+        if not redact:
             derives = 'Debug, ' + derives
-        rust += [f'#[derive({derives})]', f'pub struct {name} {{']
+        rust.append(f'#[derive({derives})]')
+        if name.startswith(('DevicePairing', 'DeviceEndpoint', 'DeviceHello')) or name in {
+            'DeviceHost',
+            'DeviceConnectionStatus',
+        }:
+            rust.append('#[serde(deny_unknown_fields)]')
+        rust.append(f'pub struct {name} {{')
         ts += [f'export interface {name} {{']
         for field, spec in v['properties'].items():
             rt, tt = types(spec)
@@ -145,21 +153,23 @@ for name, v in defs.items():
             ts += [f'  {field}{"?" if optional else ""}: {tt};']
         rust += ['}']
         ts += ['}']
-        if name == 'GatewayCredentialWrite':
+        if redact:
             rust += [
-                'impl std::fmt::Debug for GatewayCredentialWrite {',
+                f'impl std::fmt::Debug for {name} {{',
                 "    fn fmt(&self, F: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {",
-                '        F.write_str("GatewayCredentialWrite { [redacted] }")',
+                f'        F.write_str("{name} {{ [redacted] }}")',
                 '    }',
                 '}',
             ]
     else:
         raise ValueError(name)
-routes = json.loads((ROOT / 'http/routes.json').read_text())
+manifest = json.loads((ROOT / 'http/routes.json').read_text())
+limits = registry('limits')
+routes, device_routes = split_routes(manifest, limits, defs)
 prefix = protocol['Prefix'] + '/'
-assert all(path.startswith(prefix) for path, *_ in routes)
-assert len({(path, method) for path, method, *_ in routes}) == len(routes)
-assert len({operation for _, _, operation, *_ in routes}) == len(routes)
+assert all(path.startswith(prefix) for path, *_ in manifest)
+assert len({(path, method) for path, method, *_ in manifest}) == len(manifest)
+assert len({operation for _, _, operation, *_ in manifest}) == len(manifest)
 # Every route names the scope it requires; a null scope admits any authenticated identity.
 scopes = [row['Scope'] for row in registry('scopes')]
 assert defs['Scope']['enum'] == scopes
@@ -197,6 +207,9 @@ def constant(name, rows, columns):
 
 
 TEXT = '&str'
+compat = json.loads((ROOT / 'http/compatibility.json').read_text())['Routes']
+assert all(path.startswith('/v1/') and scope in scopes for path, _, _, scope in compat)
+constant('CompatibilityRoutes', compat, [TEXT, TEXT, TEXT, TEXT])
 constant('MemoryOperations', operations('Memory'), [TEXT, TEXT, TEXT, TEXT])
 constant('GatewayOperations', operations('Gateway'), [TEXT, TEXT, TEXT, TEXT])
 rust += [
@@ -212,14 +225,40 @@ rust += [
     '}',
     'pub const HttpRoutes: &[Route] = &[',
 ]
-for path, method, operation, request, response, scope in routes:
-    rust.append(
-        f'    Route {{ Path: {json.dumps(path)}, Method: {json.dumps(method)}, Operation: {json.dumps(operation)}, '
-        f'Request: {cell(request, True)}, Response: {cell(response, True)}, Scope: {cell(scope, True)} }},'
+
+
+def route_literal(row):
+    path, method, operation, request, response, scope = row
+    return (
+        f'Route {{ Path: {json.dumps(path)}, Method: {json.dumps(method)}, Operation: {json.dumps(operation)}, '
+        f'Request: {cell(request, True)}, Response: {cell(response, True)}, Scope: {cell(scope, True)} }}'
     )
+
+
+rust.extend('    ' + route_literal(row) + ',' for row in routes)
 rust.append('];')
 ts.append('export const HttpRoutes = ' + json.dumps(routes) + ' as const;')
 js.append('export const HttpRoutes = ' + json.dumps(routes) + ';')
+rust += [
+    '#[derive(Clone, Copy, Debug, PartialEq, Eq)]',
+    'pub enum DeviceCaller {' + ','.join(sorted({row['Caller'] for row in device_routes})) + '}',
+    'pub struct DeviceRoute {',
+    '    pub Http: Route,',
+    '    pub Caller: DeviceCaller,',
+    '    pub RequestBytes: u64,',
+    '    pub Success: u16,',
+    '}',
+    'pub const DeviceRoutes: &[DeviceRoute] = &[',
+]
+for entry in device_routes:
+    limit = 'Limit' + entry['RequestLimit'] if entry['RequestLimit'] else '0'
+    rust.append(
+        f'DeviceRoute {{ Http: {route_literal(entry["Http"])}, Caller: DeviceCaller::{entry["Caller"]}, '
+        f'RequestBytes: {limit}, Success: {entry["Success"]} }},'
+    )
+rust.append('];')
+ts.append('export const DeviceRoutes = ' + json.dumps(device_routes) + ' as const;')
+js.append('export const DeviceRoutes = ' + json.dumps(device_routes) + ';')
 rust.append('pub const Scopes: &[&str] = &[' + ', '.join(json.dumps(scope) for scope in scopes) + '];')
 ts.append('export const Scopes = ' + json.dumps(scopes) + ' as const;')
 js.append('export const Scopes = ' + json.dumps(scopes) + ';')
@@ -246,7 +285,11 @@ ts.append(
     'export const ProtocolHeaders = ' + json.dumps({row['Name']: row['Header'] for row in headers}) + ' as const;'
 )
 js.append('export const ProtocolHeaders = ' + json.dumps({row['Name']: row['Header'] for row in headers}) + ';')
-limits = registry('limits')
+transport = registry('deviceTransport')
+for name, value in transport.items():
+    rust.append(f'pub const DeviceTransport{name}: &str = {json.dumps(value)};')
+ts.append('export const DeviceTransport = ' + json.dumps(transport) + ' as const;')
+js.append('export const DeviceTransport = ' + json.dumps(transport) + ';')
 # An observer outlasts several keep-alives before it declares the stream lost.
 assert limits['EventIdleMilliseconds'] >= 2 * limits['EventKeepAliveMilliseconds']
 assert limits['ReconnectInitialMilliseconds'] <= limits['ReconnectLimitMilliseconds']
@@ -317,6 +360,7 @@ outputs = {
     'bindings/rust/fixtures.json': (ROOT / 'fixtures/wire.json').read_text(),
     'bindings/rust/commands.json': (ROOT / 'fixtures/commands.json').read_text(),
     # Notification examples shared by both clients.
+    'bindings/rust/deviceHello.json': (ROOT / 'fixtures/deviceHello.json').read_text(),
     'bindings/rust/attentionNotifications.json': (ROOT / 'fixtures/attentionNotifications.json').read_text(),
     'bindings/typescript/attentionNotifications.json': (ROOT / 'fixtures/attentionNotifications.json').read_text(),
 }

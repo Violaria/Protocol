@@ -49,6 +49,7 @@
     {
       "Class": "Limit",
       "Codes": [
+        "Device.HelloLimit",
         "Attachment.Limit",
         "Transfer.QuotaFull"
       ]
@@ -70,6 +71,8 @@
     {
       "Class": "Invalid",
       "Codes": [
+        "Device.InvalidEndpoint",
+        "Device.InvalidHello",
         "Pty.Request",
         "Pty.Identity",
         "Pty.Cursor",
@@ -145,6 +148,7 @@
         "Auth.KeyInvalid",
         "Auth.KeyExpired",
         "Auth.KeyRevoked",
+        "Device.PairingInvalid",
         "Device.Revoked",
         "Device.LeaseExpired",
         "Auth.PrincipalDisabled",

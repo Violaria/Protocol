@@ -1,0 +1,177 @@
+{
+  "Routes": [
+    [
+      "/v1/models",
+      "get",
+      "CompatListModels",
+      "Models:Read"
+    ],
+    [
+      "/v1/chat/completions",
+      "post",
+      "CompatChatCompletion",
+      "Calls:Write"
+    ]
+  ],
+  "Schemas": {
+    "CompatControls": {
+      "type": "object",
+      "properties": {
+        "controls": {
+          "type": "object",
+          "maxProperties": 32,
+          "propertyNames": {
+            "pattern": "^[a-z][A-Za-z0-9]{0,63}$"
+          },
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              },
+              {
+                "type": "array",
+                "maxItems": 16,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              }
+            ]
+          },
+          "description": "Values for controls the selected model declares; each value must match its control contract."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "CompatModel": {
+      "type": "object",
+      "properties": {
+        "Revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "Aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$"
+          },
+          "maxItems": 32
+        },
+        "Capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 64
+        },
+        "ContextTokens": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "MaxOutputTokens": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "Inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/ModelCallInput"
+          },
+          "uniqueItems": true
+        },
+        "Controls": {
+          "type": "object",
+          "maxProperties": 32,
+          "propertyNames": {
+            "pattern": "^[a-z][A-Za-z0-9]{0,63}$"
+          },
+          "additionalProperties": {
+            "$ref": "#/components/schemas/ModelControlContract"
+          }
+        }
+      },
+      "required": [
+        "Revision",
+        "Aliases",
+        "Capabilities",
+        "ContextTokens",
+        "MaxOutputTokens",
+        "Inputs",
+        "Controls"
+      ],
+      "additionalProperties": false
+    },
+    "CompatCall": {
+      "type": "object",
+      "properties": {
+        "CallId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$"
+        },
+        "Route": {
+          "$ref": "#/components/schemas/VersionRef"
+        },
+        "Candidate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$"
+        },
+        "ProviderModel": {
+          "type": "string"
+        },
+        "StopReason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ProviderTools": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/NativeToolActivity"
+          }
+        },
+        "Cost": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/GatewayCost"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "NotApplied": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Standard request fields the chosen route does not offer."
+        }
+      },
+      "required": [
+        "CallId",
+        "Route",
+        "Candidate",
+        "ProviderModel",
+        "StopReason",
+        "ProviderTools",
+        "Cost",
+        "NotApplied"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

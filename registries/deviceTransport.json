@@ -1,0 +1,8 @@
+{
+  "Alpn": "armillary-device/1",
+  "WebSocketProtocol": "armillary-device-v1",
+  "KeyExchange": "X25519MLKEM768",
+  "BindingLabel": "EXPORTER-Channel-Binding",
+  "ProofPurpose": "Armillary.DeviceHello.Host.V1",
+  "Role": "DeviceEndpoint"
+}

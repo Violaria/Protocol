@@ -49,5 +49,13 @@
   "TerminalRenderBytes": 1048576,
   "TerminalPollMilliseconds": 250,
   "TerminalScrollbackLines": 0,
-  "ExternalTerminalStatusBytes": 512
+  "ExternalTerminalStatusBytes": 512,
+  "DeviceCarrierFrameBytes": 32768,
+  "DeviceCarrierQueueBytes": 65536,
+  "DeviceCarrierIdleSeconds": 120,
+  "DeviceHelloBytes": 512,
+  "DeviceHelloProofBytes": 8192,
+  "DeviceBindingBytes": 32,
+  "DeviceReplyBytes": 4194304,
+  "TransferChunkBytes": 8388608
 }

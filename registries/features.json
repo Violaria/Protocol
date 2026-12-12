@@ -260,6 +260,10 @@
     "When": "Always"
   },
   {
+    "Feature": "DeviceRecall",
+    "When": "Always"
+  },
+  {
     "Feature": "FolderWorkspaces",
     "When": "Always"
   },

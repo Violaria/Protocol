@@ -46,6 +46,8 @@ tool calls and when an Agent stops, and what they may decide.
 
 Permission rules define what a Host approves without asking.
 
+Device connection proofs define the signed record and independent test vector.
+
 Use Rust 1.99.1, Python 3 and Node 22.18 or newer:
 
 ```sh
