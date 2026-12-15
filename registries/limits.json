@@ -66,9 +66,19 @@
   "SandboxManagerFrameBytes": 262144,
   "SandboxManagerRequestMilliseconds": 30000,
   "SandboxManagerConnections": 16,
+  "SandboxRelayConnections": 384,
+  "SandboxRelayHandshakeSeconds": 60,
   "SandboxManagerLedgerEntries": 100000,
   "SandboxLeaseSeconds": 86400,
   "SandboxExportBytes": 2097152,
   "SandboxApprovalSeconds": 60,
-  "SandboxSweepSeconds": 15
+  "SandboxSweepSeconds": 15,
+  "PhonesPerDevice": 16,
+  "PhoneApplications": 16,
+  "PhoneElements": 256,
+  "PhoneProbeBytes": 16384,
+  "PhoneProbeSeconds": 5,
+  "PhoneLeaseSeconds": 60,
+  "PhoneCandidateSeconds": 300,
+  "PhoneDirectorySize": 1024
 }

@@ -73,5 +73,17 @@
   },
   {
     "Scope": "Sandboxes:Use"
+  },
+  {
+    "Scope": "Phones:Read"
+  },
+  {
+    "Scope": "Phones:Manage"
+  },
+  {
+    "Scope": "Phones:Control"
+  },
+  {
+    "Scope": "Phones:Use"
   }
 ]

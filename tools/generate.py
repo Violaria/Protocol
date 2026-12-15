@@ -48,7 +48,7 @@ def types(v):
     if t == 'boolean':
         return 'bool', 'boolean'
     if t == 'integer':
-        return 'u64', 'number'
+        return ('i64' if v.get('minimum', 0) < 0 else 'u64'), 'number'
     if t == 'number':
         return 'f64', 'number'
     if t == 'array':
@@ -262,6 +262,11 @@ js.append('export const DeviceRoutes = ' + json.dumps(device_routes) + ';')
 rust.append('pub const Scopes: &[&str] = &[' + ', '.join(json.dumps(scope) for scope in scopes) + '];')
 ts.append('export const Scopes = ' + json.dumps(scopes) + ' as const;')
 js.append('export const Scopes = ' + json.dumps(scopes) + ';')
+delegation = registry('delegationTools')
+assert delegation and len(set(delegation)) == len(delegation)
+rust.append('pub const DelegationTools: &[&str] = &' + json.dumps(delegation) + ';')
+ts.append('export const DelegationTools = ' + json.dumps(delegation) + ' as const;')
+js.append('export const DelegationTools = ' + json.dumps(delegation) + ';')
 kinds = registry('configurationKinds')
 assert all(row['Type'] in defs for row in kinds)
 constant('ConfigurationKinds', [(row['Kind'], row['Type']) for row in kinds], [TEXT, TEXT])

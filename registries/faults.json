@@ -25,6 +25,10 @@
       "Status": 413
     },
     {
+      "Class": "RateLimited",
+      "Status": 429
+    },
+    {
       "Class": "Internal",
       "Status": 500
     },
@@ -46,6 +50,29 @@
     }
   ],
   "Rules": [
+    {
+      "Class": "Invalid",
+      "Codes": [
+        "Tensor.Contract",
+        "Tensor.Input",
+        "Tensor.ByteCount"
+      ]
+    },
+    {
+      "Class": "Upstream",
+      "Codes": [
+        "Tensor.Header",
+        "Tensor.Response",
+        "Tensor.OutputSize",
+        "Tensor.Metadata"
+      ]
+    },
+    {
+      "Class": "RateLimited",
+      "Codes": [
+        "Gateway.RateLimited"
+      ]
+    },
     {
       "Class": "Limit",
       "Codes": [
@@ -463,6 +490,7 @@
       "Class": "Forbidden",
       "Codes": [
         "Device.NotGranted",
+        "Workspace.ReadOnly",
         "Shell.Disabled",
         "Session.MessagesOff",
         "Session.NotPeer"
@@ -537,12 +565,40 @@
       "Codes": [
         "Sandbox.Invalid"
       ]
+    },
+    {
+      "Class": "Invalid",
+      "Codes": [
+        "Phone.Invalid"
+      ]
+    },
+    {
+      "Class": "Conflict",
+      "Codes": [
+        "Phone.Busy",
+        "Phone.Stale",
+        "Phone.Duplicate"
+      ]
+    },
+    {
+      "Class": "Forbidden",
+      "Codes": [
+        "Phone.Denied",
+        "Phone.Protected"
+      ]
+    },
+    {
+      "Class": "Unavailable",
+      "Codes": [
+        "Phone.Offline"
+      ]
     }
   ],
   "Default": "Invalid",
   "Retryable": [
     "Trigger.Busy",
     "Server.Stopping",
-    "Transfer.QuotaFull"
+    "Transfer.QuotaFull",
+    "Gateway.RateLimited"
   ]
 }

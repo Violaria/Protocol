@@ -58,5 +58,17 @@
   {
     "Kind": "Hooks",
     "Type": "HookDefinition"
+  },
+  {
+    "Kind": "GlobalSettings",
+    "Type": "SettingsLayer"
+  },
+  {
+    "Kind": "UserSettings",
+    "Type": "SettingsLayer"
+  },
+  {
+    "Kind": "WorkspaceSettings",
+    "Type": "SettingsLayer"
   }
 ]

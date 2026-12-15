@@ -74,6 +74,14 @@
     }
   ],
   [
+    "/Api/V3/Devices/{DeviceId}/PhoneHandoff",
+    "post",
+    "PhoneHandoff",
+    "PhoneHandoffRequest",
+    "PhoneHandoffView",
+    "Approvals:Write"
+  ],
+  [
     "/Api/V3/Devices/{DeviceId}/Revoke",
     "post",
     "RevokeDevice",
@@ -108,6 +116,22 @@
     "DeleteFolder",
     null,
     null,
+    "Sessions:Write"
+  ],
+  [
+    "/Api/V3/Devices/{DeviceId}/Folders/{FolderId}/Name",
+    "put",
+    "NameFolder",
+    "FolderName",
+    "Folder",
+    "Sessions:Write"
+  ],
+  [
+    "/Api/V3/Devices/{DeviceId}/Folders/{FolderId}/Mode",
+    "put",
+    "SetFolderMode",
+    "FolderModeChange",
+    "Folder",
     "Sessions:Write"
   ],
   [
@@ -511,6 +535,22 @@
     "Sessions:Write"
   ],
   [
+    "/Api/V3/Sessions/{SessionId}/Tensors",
+    "post",
+    "ImportTensor",
+    "binary",
+    "ArtifactRef",
+    "Sessions:Write"
+  ],
+  [
+    "/Api/V3/Sessions/{SessionId}/TensorTrials",
+    "post",
+    "TrialTensor",
+    "TensorTrialRequest",
+    "TensorTrialResult",
+    "Configuration:Write"
+  ],
+  [
     "/Api/V3/Artifacts/{ArtifactId}",
     "get",
     "GetArtifact",
@@ -621,6 +661,14 @@
     "JobReconcileRequest",
     "JobView",
     "Sessions:Write"
+  ],
+  [
+    "/Api/V3/Services",
+    "get",
+    "ListServices",
+    null,
+    "ServiceDirectory",
+    "Configuration:Read"
   ],
   [
     "/Api/V3/Drivers",
@@ -1247,6 +1295,14 @@
     "Configuration:Write"
   ],
   [
+    "/Api/V3/Gateway/Models/Change",
+    "post",
+    "GatewayModelsChange",
+    "GatewayModelChange",
+    "GatewayModelChangeResult",
+    "Configuration:Write"
+  ],
+  [
     "/Api/V3/Gateway/Catalog/List",
     "post",
     "GatewayCatalogList",
@@ -1276,6 +1332,14 @@
     "GatewayRostersList",
     "GatewayRosterQuery",
     "GatewayCatalogPage",
+    "Gateway:Read"
+  ],
+  [
+    "/Api/V3/Gateway/Rates/List",
+    "post",
+    "GatewayRatesList",
+    "GatewayRateQuery",
+    "GatewayRatePage",
     "Gateway:Read"
   ],
   [
@@ -1793,5 +1857,141 @@
     null,
     "DeviceConnections",
     "Sessions:Read"
+  ],
+  [
+    "/Api/V3/Gateway/PriceBooks/Read",
+    "post",
+    "GatewayPriceBooksRead",
+    "GatewayPriceBookRead",
+    "GatewayPriceBook",
+    "Gateway:Read"
+  ],
+  [
+    "/Api/V3/Gateway/PriceBooks/Quote",
+    "post",
+    "GatewayPriceBooksQuote",
+    "GatewayPriceQuoteRequest",
+    "GatewayPriceQuote",
+    "Gateway:Read"
+  ],
+  [
+    "/Api/V3/Gateway/Billing/Read",
+    "post",
+    "GatewayBillingRead",
+    "GatewayBillingRead",
+    "GatewayBillingSettings",
+    "Gateway:Read"
+  ],
+  [
+    "/Api/V3/Gateway/Billing/Publish",
+    "post",
+    "GatewayBillingPublish",
+    "GatewayBillingRule",
+    "GatewayBillingRule",
+    "Configuration:Write"
+  ],
+  [
+    "/Api/V3/Gateway/Billing/Review",
+    "post",
+    "GatewayBillingReview",
+    "GatewayPricingRange",
+    "GatewayPricingReview",
+    "Gateway:Read"
+  ],
+  [
+    "/Api/V3/Gateway/Billing/Reestimate",
+    "post",
+    "GatewayBillingReestimate",
+    "GatewayPricingRange",
+    "GatewayPricingReview",
+    "Configuration:Write"
+  ],
+  [
+    "/Api/V3/Gateway/Billing/Exchange",
+    "post",
+    "GatewayBillingExchange",
+    "GatewayCurrencyPair",
+    "GatewayBillingRule",
+    "Gateway:Read"
+  ],
+  [
+    "/Api/V3/Gateway/Billing/Subscribe",
+    "post",
+    "GatewayBillingSubscribe",
+    "GatewayCurrencyPair",
+    "GatewayBillingRule",
+    "Configuration:Write"
+  ],
+  [
+    "/Api/V3/Phones",
+    "get",
+    "ListPhoneResources",
+    null,
+    "PhoneDirectory",
+    "Phones:Read"
+  ],
+  [
+    "/Api/V3/Phones/{PhoneId}",
+    "get",
+    "GetPhoneResource",
+    null,
+    "PhoneResource",
+    "Phones:Read"
+  ],
+  [
+    "/Api/V3/Phones/{PhoneId}/Screen",
+    "get",
+    "ReadPhoneScreen",
+    null,
+    "PhoneScreenFrame",
+    "Phones:Read"
+  ],
+  [
+    "/Api/V3/Phones",
+    "post",
+    "ClaimPhone",
+    "PhoneClaim",
+    "PhoneResource",
+    "Phones:Manage"
+  ],
+  [
+    "/Api/V3/Phones/{PhoneId}/Retire",
+    "post",
+    "RetirePhone",
+    "PhoneRetire",
+    "PhoneResource",
+    "Phones:Manage"
+  ],
+  [
+    "/Api/V3/Phones/{PhoneId}/Rebind",
+    "post",
+    "RebindPhone",
+    "PhoneRebind",
+    "PhoneResource",
+    "Phones:Manage"
+  ],
+  [
+    "/Api/V3/Phones/{PhoneId}/Handoff",
+    "post",
+    "ControlPhone",
+    "PhoneHandoffRequest",
+    "PhoneHandoffView",
+    "Phones:Control"
+  ],
+  [
+    "/Api/V3/Phones/Scan",
+    "post",
+    "ScanPhones",
+    "PhoneScan",
+    "PhoneScanResult",
+    "Phones:Manage"
+  ],
+  [
+    "/Api/V3/Phones/Register",
+    "post",
+    "RegisterPhone",
+    "PhoneSelection",
+    "PhoneCandidate",
+    "Phones:Manage"
   ]
 ]

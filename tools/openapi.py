@@ -30,6 +30,23 @@ for route in manifest:
         parameters.append(
             {'in': 'header', 'name': 'Armillary-Protocol', 'required': True, 'schema': {'const': protocol['Version']}}
         )
+    if operation in (
+        'ListModels',
+        'GetModel',
+        'CreateModelCall',
+        'PreviewModelCall',
+        'GetModelCall',
+        'ModelCallEvents',
+        'CancelModelCall',
+    ):
+        parameters.append(
+            {
+                'in': 'header',
+                'name': 'Armillary-Via',
+                'schema': {'type': 'string'},
+                'description': 'Ordered, comma-separated forwarding Host IDs. Maximum four hops.',
+            }
+        )
     if operation == 'DeviceCalls':
         parameters.extend(
             [

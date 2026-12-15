@@ -11,3 +11,7 @@ test('absence codes preserve not-found authorization responses',()=>{
 test('a platform the Host cannot use is unsupported',()=>{
   for(const code of ['Platform.Unsupported','Platform.Sandbox']) assert.equal(ClassifyFault(code),'Unsupported');
 });
+
+test('local gateway admission has its own throttling fault',()=>{
+  assert.equal(ClassifyFault('Gateway.RateLimited'),'RateLimited');
+});
