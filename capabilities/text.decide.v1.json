@@ -1,0 +1,273 @@
+{
+  "Id": "Text.Decide",
+  "Revision": 1,
+  "Version": "1.0.0",
+  "Streaming": false,
+  "SideEffect": "None",
+  "InputSchema": {
+    "type": "object",
+    "properties": {
+      "State": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32768
+      },
+      "Images": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 4,
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "Questions": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 16,
+        "items": {
+          "type": "object",
+          "properties": {
+            "Name": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "Kind": {
+              "type": "string",
+              "enum": [
+                "Binary",
+                "Choice",
+                "Score",
+                "Box"
+              ]
+            },
+            "Question": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            "Options": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 16,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "Name": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+                  },
+                  "Description": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  }
+                },
+                "required": [
+                  "Name"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "Image": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            }
+          },
+          "required": [
+            "Name",
+            "Kind",
+            "Question"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "Kind": {
+                    "enum": [
+                      "Choice",
+                      "Score"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "Options"
+                ],
+                "not": {
+                  "required": [
+                    "Image"
+                  ]
+                }
+              },
+              "else": {
+                "not": {
+                  "required": [
+                    "Options"
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "Kind": {
+                    "const": "Score"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "Options": {
+                    "maxItems": 10
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "Kind": {
+                    "const": "Binary"
+                  }
+                }
+              },
+              "then": {
+                "not": {
+                  "required": [
+                    "Image"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "required": [
+      "State",
+      "Questions"
+    ],
+    "additionalProperties": false
+  },
+  "ParametersSchema": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  },
+  "OutputSchema": {
+    "type": "object",
+    "properties": {
+      "Answers": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 16,
+        "items": {
+          "type": "object",
+          "properties": {
+            "Name": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "Kind": {
+              "type": "string",
+              "enum": [
+                "Binary",
+                "Choice",
+                "Score",
+                "Box"
+              ]
+            },
+            "Outcome": {
+              "type": "string",
+              "enum": [
+                "Answered",
+                "Refused"
+              ]
+            },
+            "Probability": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "Choice": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "Probabilities": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 16,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "Name": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+                  },
+                  "Probability": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "Name",
+                  "Probability"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "Box": {
+              "type": "object",
+              "properties": {
+                "Left": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "Top": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "Right": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "Bottom": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "Left",
+                "Top",
+                "Right",
+                "Bottom"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "Name",
+            "Kind",
+            "Outcome"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "Answers"
+    ],
+    "additionalProperties": false
+  }
+}

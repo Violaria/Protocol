@@ -543,12 +543,20 @@
     "Sessions:Write"
   ],
   [
-    "/Api/V3/Sessions/{SessionId}/TensorTrials",
+    "/Api/V3/Sessions/{SessionId}/CapabilityTrials",
     "post",
-    "TrialTensor",
-    "TensorTrialRequest",
-    "TensorTrialResult",
+    "TrialCapability",
+    "CapabilityTrialRequest",
+    "CapabilityTrialResult",
     "Configuration:Write"
+  ],
+  [
+    "/Api/V3/Sessions/{SessionId}/Voice",
+    "get",
+    "OpenVoice",
+    null,
+    "WebSocket",
+    "Sessions:Write"
   ],
   [
     "/Api/V3/Artifacts/{ArtifactId}",

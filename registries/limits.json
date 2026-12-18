@@ -80,5 +80,9 @@
   "PhoneProbeSeconds": 5,
   "PhoneLeaseSeconds": 60,
   "PhoneCandidateSeconds": 300,
-  "PhoneDirectorySize": 1024
+  "PhoneDirectorySize": 1024,
+  "VoiceInputSampleRate": 16000,
+  "VoiceFrameBytes": 65536,
+  "VoiceUtteranceSeconds": 60,
+  "VoiceTurnTextBytes": 65536
 }

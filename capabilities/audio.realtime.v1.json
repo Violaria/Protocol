@@ -1,0 +1,58 @@
+{
+  "Id": "Audio.Realtime",
+  "Revision": 1,
+  "Version": "1.0.0",
+  "Streaming": false,
+  "SideEffect": "None",
+  "InputSchema": {
+    "type": "object",
+    "properties": {
+      "Link": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{32}$"
+      },
+      "Instructions": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "Voice": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+      }
+    },
+    "required": [
+      "Link"
+    ],
+    "additionalProperties": false
+  },
+  "ParametersSchema": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  },
+  "OutputSchema": {
+    "type": "object",
+    "properties": {
+      "Turns": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "InputSeconds": {
+        "type": "number",
+        "minimum": 0
+      },
+      "OutputSeconds": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "required": [
+      "Turns",
+      "InputSeconds",
+      "OutputSeconds"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -24,6 +24,7 @@ const OPEN = new Map([
   ['ToolResult.Content', 'tool result'],
   ['JobOutcome.Content', 'job result'],
   ['JobPlan.Input', 'job input'],
+  ['CapabilityTrialRequest.Input', 'capability input, checked against the capability schema'],
   ['JobPlan.Prepared', 'prepared job input'],
   ['JobInteractionRequest.Operation', 'executor-validated interaction'],
   ['JobInteractionReceipt.Value', 'executor interaction receipt'],

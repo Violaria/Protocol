@@ -295,6 +295,11 @@ for name, value in transport.items():
     rust.append(f'pub const DeviceTransport{name}: &str = {json.dumps(value)};')
 ts.append('export const DeviceTransport = ' + json.dumps(transport) + ' as const;')
 js.append('export const DeviceTransport = ' + json.dumps(transport) + ';')
+voice = registry('voiceTransport')
+for name, value in voice.items():
+    rust.append(f'pub const VoiceTransport{name}: &str = {json.dumps(value)};')
+ts.append('export const VoiceTransport = ' + json.dumps(voice) + ' as const;')
+js.append('export const VoiceTransport = ' + json.dumps(voice) + ';')
 # An observer outlasts several keep-alives before it declares the stream lost.
 assert limits['EventIdleMilliseconds'] >= 2 * limits['EventKeepAliveMilliseconds']
 assert limits['ReconnectInitialMilliseconds'] <= limits['ReconnectLimitMilliseconds']

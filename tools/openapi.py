@@ -141,6 +141,8 @@ for route in manifest:
     success = {'description': 'Successful response'}
     if response == 'SSE':
         success['content'] = {'text/event-stream': {'schema': {'type': 'string'}}}
+    elif response == 'WebSocket':
+        pass
     elif response:
         success['content'] = {'application/json': {'schema': {'$ref': f'#/components/schemas/{response}'}}}
     else:
@@ -157,7 +159,7 @@ for route in manifest:
         }
     }
     # Every fault class has one status; an operation can answer with any of them.
-    status = device['Success'] if device else 200
+    status = device['Success'] if device else 101 if response == 'WebSocket' else 200
     if status == 101:
         success = {'description': 'Switching Protocols'}
     responses = {str(status): success}
