@@ -1,6 +1,6 @@
 # Armillary Protocol
 
-[Armillary 总览](https://github.com/Violaria/Armillary/blob/main/README.md) · [内核](https://github.com/Violaria/Kernel/blob/main/README.md) · [服务端](https://github.com/Violaria/Server/blob/main/README.md) · [客户端](https://github.com/Violaria/Client/blob/main/README.md)
+[Armillary 总览](https://gitlab.rothmary.com/Armillary/Armillary/-/blob/main/README.md) · [内核](https://gitlab.rothmary.com/Armillary/Kernel/-/blob/main/README.md) · [服务端](https://gitlab.rothmary.com/Armillary/Server/-/blob/main/README.md) · [客户端](https://gitlab.rothmary.com/Armillary/Client/-/blob/main/README.md)
 
 **Protocol 3.0** 定义 Armillarium、原生客户端、网页与外部应用交换的消息。路由、Schema 和注册表共同生成 Rust 与 TypeScript 绑定。实例实际开放的能力由 `GET /Api/V3/Meta` 和调用方授权共同决定。
 
@@ -16,13 +16,13 @@
 | 实例能力、限额和错误分类 | [features.json](registries/features.json) · [limits.json](registries/limits.json) · [faults.json](registries/faults.json) |
 | 客户端生成与校验 | [OpenAPI](http/openapi.json) · [Rust](bindings/rust) · [TypeScript](bindings/typescript) |
 
-请求头 `Armillary-Protocol` 的值为 `3.0`，原生路径前缀为 `/Api/V3`。路径和字段名区分大小写。例如模型请求的字段是 `Messages`。OpenAPI 的 `info.version` 使用 `3.0.0`，不能直接当作请求头的值。
+请求头 `Armillary-Protocol` 的值为 `3.0`，原生路径前缀为 `/Api/V3`。路径和字段名区分大小写。例如模型请求的字段是 `Messages`。OpenAPI 的 `info.version` 使用 `3.0.0`。
 
 ### 契约与实例能力
 
-- **模型与配方**　路由向应用提供模型标识，配方限定可调参数。模型结果可以包含候选或异步作业。字段出现在 Schema 中并不保证当前实例已启用相应能力。
+- **模型与配方**　路由向应用提供模型标识，配方限定可调参数。模型结果可以包含候选或异步作业。
 - **会话与通知**　关注状态按主体和会话维护。两种语言的客户端可使用[共享测试向量](fixtures/attentionNotifications.json)核对通知行为。
-- **调研服务**　`GET /Api/V3/Research/Capabilities` 返回可用的服务商配置结构和网络出口引用名。是否允许智能体调用调研工具还取决于会话配置。
+- **调研服务**　`GET /Api/V3/Research/Capabilities` 返回可用的服务商配置结构和网络出口引用名。
 
 ## 应用接口
 
@@ -82,9 +82,9 @@ Armillarium 以主体为单位管理账号和应用的授权。设备配对凭�
 <details>
 <summary>查看控制台如何展示主体、Key ID 和资源授权</summary>
 
-![临时主体的密钥标识、作用域与资源范围](images/readme/grants.png)
+![临时主体的密钥标识、作用域与资源范围](docs/images/readme/grants.png)
 
-演示实例仅展示密钥标识。标识用于查找和吊销密钥，无法作为请求凭据。
+密钥标识用于查找和吊销密钥。
 
 </details>
 
@@ -98,19 +98,18 @@ Armillarium 以主体为单位管理账号和应用的授权。设备配对凭�
 
 设备凭据只用于相应设备的成员操作。设备任务的 `CallId` 关联一次派发和回执，模型事件游标记录读取位置。网络断开后应按各自的标识恢复。
 
-[地址与连接管理](https://github.com/Violaria/Client/blob/main/README.md#异地设备接入)由客户端负责，[订阅授权与回执归属](https://github.com/Violaria/Server/blob/main/README.md#设备调度与执行结果)由服务端负责。
+[地址与连接管理](https://gitlab.rothmary.com/Armillary/Client/-/blob/main/README.md#异地设备接入)由客户端负责，[订阅授权与回执归属](https://gitlab.rothmary.com/Armillary/Server/-/blob/main/README.md#设备调度与执行结果)由服务端负责。
 
 ### 身份核验与一次性配对
 
 1. **建立加密连接**　设备专用连接采用 TLS 1.3 和 `X25519MLKEM768` 混合密钥协商。
    - 经 WSS 反向代理时，节点与 Armillarium 之间仍有一层独立的 TLS 连接。
-   - 代理可观察连接地址、流量大小与时间，无法从转发的密文中读取设备凭据、命令正文或文件内容。
 2. **核验服务身份**　节点使用从可信渠道取得的服务标识与公钥，核对每次连接的 `DeviceHello`。
    - Ed25519 和 ML-DSA-65 两份签名均绑定当前连接和随机挑战。
    - 两项验证均通过后，节点才提交配对凭据或设备凭据。
 3. **首次配对**　管理端签发的一次性配对授权最长有效 15 分钟。设备兑换后取得自己的凭据，操作者的管理密钥留在管理端。管理者可以单独撤销未使用的配对授权或已签发的设备凭据。
 
-跨语言实现可对照 [DeviceHello 测试向量](fixtures/deviceHello.json) 逐项核对挑战、连接绑定、签名记录及证明。该向量仅用于验证序列化和签名兼容性。
+跨语言实现可对照 [DeviceHello 测试向量](fixtures/deviceHello.json) 逐项核对挑战、连接绑定、签名记录及证明。
 
 ## 构建与验证
 
@@ -124,6 +123,8 @@ npm test
 cargo test --locked
 ```
 
-修改契约时先更新 Schema、路由或注册表，再运行 `python3 tools/generate.py` 和 `python3 tools/openapi.py`，检查生成差异及共享样例。提交后用 [release.py](tools/release.py) 导出绑定。消费方按同一 Protocol 修订和 Schema 摘要核对制品，不依赖相邻仓库的工作目录。
+修改契约时先更新 Schema、路由或注册表，再运行 `python3 tools/generate.py` 和 `python3 tools/openapi.py`，检查生成差异及共享样例。提交后用 [release.py](tools/release.py) 导出绑定。消费方按同一 Protocol 修订和 Schema 摘要核对制品。
 
-这份公开源码快照仅包含筛选后的实现与资料。
+## 行为约定
+
+[应用接口](https://gitlab.rothmary.com/Armillary/Protocol/-/blob/main/semantics/clientApi.md) · [模型结果](https://gitlab.rothmary.com/Armillary/Protocol/-/blob/main/semantics/modelResults.md) · [模型网关](https://gitlab.rothmary.com/Armillary/Protocol/-/blob/main/semantics/modelGateway.md) · [关注与通知](https://gitlab.rothmary.com/Armillary/Protocol/-/blob/main/semantics/attention.md) · [原文与索引](https://gitlab.rothmary.com/Armillary/Protocol/-/blob/main/semantics/sourceMemory.md) · [权限规则](https://gitlab.rothmary.com/Armillary/Protocol/-/blob/main/semantics/permissionRules.md) · [工具 Hook](https://gitlab.rothmary.com/Armillary/Protocol/-/blob/main/semantics/agentHooks.md) · [设备连接](https://gitlab.rothmary.com/Armillary/Protocol/-/blob/main/semantics/deviceEndpoint.md) · [握手证明](https://gitlab.rothmary.com/Armillary/Protocol/-/blob/main/semantics/deviceHello.md)

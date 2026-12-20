@@ -3178,9 +3178,9 @@
         }
       }
     },
-    "/Api/V3/Devices/{DeviceId}/Folders/{FolderId}": {
-      "delete": {
-        "operationId": "DeleteFolder",
+    "/Api/V3/Devices/{DeviceId}/Folders/{FolderId}/Unmount": {
+      "post": {
+        "operationId": "UnmountFolder",
         "security": [
           {
             "bearer": [
@@ -3225,6 +3225,277 @@
             "content": {
               "application/json": {
                 "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Fault class Invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fault class Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fault class Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fault class NotFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fault class Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fault class Limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fault class RateLimited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fault class Internal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Fault class Unsupported",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Fault class Upstream",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Fault class Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Fault class Timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Api/V3/Devices/{DeviceId}/Folders/{FolderId}/Mount": {
+      "post": {
+        "operationId": "MountFolder",
+        "security": [
+          {
+            "bearer": [
+              "Sessions:Write"
+            ]
+          },
+          {
+            "sessionCookie": [
+              "Sessions:Write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "DeviceId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "FolderId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Armillary-Protocol",
+            "required": true,
+            "schema": {
+              "const": "3.0"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Folder"
+                }
               }
             }
           },
@@ -67883,6 +68154,10 @@
           },
           "Attributes": {
             "$ref": "#/components/schemas/ToolAttributes"
+          },
+          "Freeform": {
+            "$ref": "#/components/schemas/FreeformFormat",
+            "description": "A tool whose single input is text in this grammar. InputSchema then has one string property Input; a driver whose provider accepts grammar tools sends the grammar, every other driver the function form."
           }
         },
         "required": [
@@ -67991,6 +68266,9 @@
           },
           {
             "$ref": "#/components/schemas/PhoneToolPreview"
+          },
+          {
+            "$ref": "#/components/schemas/PatchToolPreview"
           }
         ]
       },
@@ -68053,6 +68331,9 @@
           },
           {
             "$ref": "#/components/schemas/PhoneEffectReceipt"
+          },
+          {
+            "$ref": "#/components/schemas/PatchEffectReceipt"
           }
         ]
       },
@@ -68218,6 +68499,12 @@
             "minimum": 1,
             "maximum": 64
           },
+          "Process": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "A background process that is still running when the call returns; the Process tool reads and stops it."
+          },
           "Stdout": {
             "type": "string",
             "maxLength": 65536
@@ -68264,6 +68551,25 @@
             "not": {
               "required": [
                 "ExitCode"
+              ]
+            }
+          },
+          {
+            "required": [
+              "Process"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "ExitCode"
+                  ]
+                },
+                {
+                  "required": [
+                    "Signal"
+                  ]
+                }
               ]
             }
           }
@@ -72222,22 +72528,22 @@
           "MaxTurns": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 32
+            "maximum": 512
           },
           "MaxOutputTokens": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 131072
+            "maximum": 1048576
           },
           "TimeoutSeconds": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 3600
+            "maximum": 14400
           },
           "MaxTokensPerTurn": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 16384
+            "maximum": 65536
           }
         },
         "required": [
@@ -87549,6 +87855,11 @@
           "DeviceMode": {
             "$ref": "#/components/schemas/FolderMode",
             "description": "The mode the device mounted it in; read-write when absent."
+          },
+          "Unmounted": {
+            "type": "boolean",
+            "const": true,
+            "description": "The folder is unmounted: its Sessions are kept and cannot use it until it is mounted again; mounted when absent."
           }
         },
         "required": [
@@ -87892,6 +88203,11 @@
           "DeviceMode": {
             "$ref": "#/components/schemas/FolderMode",
             "description": "The mode the device mounted it in; read-write when absent."
+          },
+          "Unmounted": {
+            "type": "boolean",
+            "const": true,
+            "description": "The folder is unmounted: its Sessions are kept and cannot use it until it is mounted again; mounted when absent."
           }
         },
         "required": [
@@ -95403,6 +95719,205 @@
           "Turns",
           "InputSeconds",
           "OutputSeconds"
+        ],
+        "additionalProperties": false
+      },
+      "FreeformFormat": {
+        "type": "object",
+        "properties": {
+          "Syntax": {
+            "type": "string",
+            "enum": [
+              "Lark",
+              "Regex"
+            ]
+          },
+          "Definition": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 65536
+          }
+        },
+        "required": [
+          "Syntax",
+          "Definition"
+        ],
+        "additionalProperties": false
+      },
+      "PatchFileChange": {
+        "type": "object",
+        "properties": {
+          "Path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "Operation": {
+            "type": "string",
+            "enum": [
+              "Create",
+              "Edit",
+              "Delete"
+            ]
+          },
+          "MoveTo": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "BeforeVersion": {
+            "type": "string",
+            "pattern": "^(Missing|[0-9a-f]{64})$"
+          },
+          "BeforeSha256": {
+            "type": "string",
+            "pattern": "^([0-9a-f]{64})?$"
+          },
+          "AfterSha256": {
+            "type": "string",
+            "pattern": "^([0-9a-f]{64})?$"
+          },
+          "BeforeSize": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)$"
+          },
+          "AfterSize": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)$"
+          }
+        },
+        "required": [
+          "Path",
+          "Operation",
+          "BeforeVersion",
+          "BeforeSha256",
+          "AfterSha256",
+          "BeforeSize",
+          "AfterSize"
+        ],
+        "additionalProperties": false
+      },
+      "PatchPreview": {
+        "type": "object",
+        "properties": {
+          "Changes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "items": {
+              "$ref": "#/components/schemas/PatchFileChange"
+            }
+          },
+          "Diff": {
+            "type": "string",
+            "maxLength": 600000
+          }
+        },
+        "required": [
+          "Changes",
+          "Diff"
+        ],
+        "additionalProperties": false
+      },
+      "PatchToolPreview": {
+        "type": "object",
+        "properties": {
+          "Kind": {
+            "type": "string",
+            "enum": [
+              "Patch"
+            ]
+          },
+          "Digest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "Patch": {
+            "$ref": "#/components/schemas/PatchPreview"
+          }
+        },
+        "required": [
+          "Kind",
+          "Digest",
+          "Patch"
+        ],
+        "additionalProperties": false
+      },
+      "PatchFileOutcome": {
+        "type": "object",
+        "properties": {
+          "Path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "Outcome": {
+            "type": "string",
+            "enum": [
+              "Created",
+              "Edited",
+              "Deleted"
+            ]
+          },
+          "AfterVersion": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "The version of the file as written; absent for a deleted file."
+          }
+        },
+        "required": [
+          "Path",
+          "Outcome"
+        ],
+        "additionalProperties": false
+      },
+      "PatchReceipt": {
+        "type": "object",
+        "properties": {
+          "Preview": {
+            "$ref": "#/components/schemas/ToolPreview"
+          },
+          "Files": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 128,
+            "items": {
+              "$ref": "#/components/schemas/PatchFileOutcome"
+            }
+          }
+        },
+        "required": [
+          "Preview",
+          "Files"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "properties": {
+              "Preview": {
+                "$ref": "#/components/schemas/PatchToolPreview"
+              }
+            }
+          }
+        ],
+        "description": "Confirms that every file of the approved patch was written."
+      },
+      "PatchEffectReceipt": {
+        "type": "object",
+        "properties": {
+          "Kind": {
+            "type": "string",
+            "enum": [
+              "Patch"
+            ]
+          },
+          "Patch": {
+            "$ref": "#/components/schemas/PatchReceipt"
+          }
+        },
+        "required": [
+          "Kind",
+          "Patch"
         ],
         "additionalProperties": false
       },

@@ -111,11 +111,19 @@
     }
   ],
   [
-    "/Api/V3/Devices/{DeviceId}/Folders/{FolderId}",
-    "delete",
-    "DeleteFolder",
+    "/Api/V3/Devices/{DeviceId}/Folders/{FolderId}/Unmount",
+    "post",
+    "UnmountFolder",
     null,
     null,
+    "Sessions:Write"
+  ],
+  [
+    "/Api/V3/Devices/{DeviceId}/Folders/{FolderId}/Mount",
+    "post",
+    "MountFolder",
+    null,
+    "Folder",
     "Sessions:Write"
   ],
   [
