@@ -1535,6 +1535,14 @@
     "Recipes:Read"
   ],
   [
+    "/Api/V3/Recipes/{Recipe}/Avatar",
+    "get",
+    "GetRecipeAvatar",
+    null,
+    null,
+    "Recipes:Read"
+  ],
+  [
     "/Api/V3/Recipes/{Recipe}/Runs",
     "post",
     "CreateRecipeRun",
