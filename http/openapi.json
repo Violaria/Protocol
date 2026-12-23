@@ -50502,6 +50502,536 @@
         }
       }
     },
+    "/Api/V3/Prompts/Preview": {
+      "post": {
+        "operationId": "PreviewPrompt",
+        "security": [
+          {
+            "bearer": [
+              "Configuration:Read"
+            ]
+          },
+          {
+            "sessionCookie": [
+              "Configuration:Read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Armillary-Protocol",
+            "required": true,
+            "schema": {
+              "const": "3.0"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PromptPreview"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fault class Invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fault class Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fault class Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fault class NotFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fault class Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fault class Limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fault class RateLimited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fault class Internal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Fault class Unsupported",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Fault class Upstream",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Fault class Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Fault class Timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PromptPreviewRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Api/V3/Prompts/Documents": {
+      "post": {
+        "operationId": "ListPromptDocuments",
+        "security": [
+          {
+            "bearer": [
+              "Configuration:Read"
+            ]
+          },
+          {
+            "sessionCookie": [
+              "Configuration:Read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Armillary-Protocol",
+            "required": true,
+            "schema": {
+              "const": "3.0"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PromptDocumentList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fault class Invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fault class Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fault class Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fault class NotFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fault class Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fault class Limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fault class RateLimited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fault class Internal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Fault class Unsupported",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Fault class Upstream",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Fault class Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Fault class Timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "Error"
+                  ],
+                  "properties": {
+                    "Error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PromptDocumentsRequest"
+              }
+            }
+          }
+        }
+      }
+    },
     "/Api/V3/Principals": {
       "get": {
         "operationId": "ListPrincipals",
@@ -66135,6 +66665,82 @@
             }
           }
         ]
+      },
+      "PromptPreviewRequest": {
+        "type": "object",
+        "description": "A prompt binding to render as a Session would read it now; variables keep their placeholders.",
+        "properties": {
+          "Purpose": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "Binding": {
+            "$ref": "#/components/schemas/PromptBinding"
+          }
+        },
+        "required": [
+          "Purpose",
+          "Binding"
+        ],
+        "additionalProperties": false
+      },
+      "PromptPreview": {
+        "type": "object",
+        "description": "The text a prompt binding renders, and the text of each of its parts in order.",
+        "properties": {
+          "Content": {
+            "type": "string"
+          },
+          "Parts": {
+            "type": "array",
+            "maxItems": 16,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "Content",
+          "Parts"
+        ],
+        "additionalProperties": false
+      },
+      "PromptDocumentsRequest": {
+        "type": "object",
+        "description": "A knowledge base whose files a document part of a prompt may name.",
+        "properties": {
+          "Base": {
+            "$ref": "#/components/schemas/ConfigRef"
+          }
+        },
+        "required": [
+          "Base"
+        ],
+        "additionalProperties": false
+      },
+      "PromptDocumentList": {
+        "type": "object",
+        "description": "The files of a knowledge base a document part may name, by path, and whether the list stopped at its limit.",
+        "properties": {
+          "Paths": {
+            "type": "array",
+            "maxItems": 5000,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            }
+          },
+          "Truncated": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "Paths",
+          "Truncated"
+        ],
+        "additionalProperties": false
       },
       "PromptSnapshot": {
         "type": "object",

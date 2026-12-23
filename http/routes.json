@@ -1551,6 +1551,22 @@
     "Sessions:Write"
   ],
   [
+    "/Api/V3/Prompts/Preview",
+    "post",
+    "PreviewPrompt",
+    "PromptPreviewRequest",
+    "PromptPreview",
+    "Configuration:Read"
+  ],
+  [
+    "/Api/V3/Prompts/Documents",
+    "post",
+    "ListPromptDocuments",
+    "PromptDocumentsRequest",
+    "PromptDocumentList",
+    "Configuration:Read"
+  ],
+  [
     "/Api/V3/Principals",
     "get",
     "ListPrincipals",
